@@ -1,0 +1,21 @@
+{
+  "name": "tstr-linter-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "workspaces": ["packages/*"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "bun run --filter '*' build",
+    "test": "bun run --filter '*' test",
+    "typecheck": "node node_modules/typescript7/bin/tsc -b",
+    "check:rules": "bun scripts/check-rules.ts",
+    "check": "bun run typecheck && bun run check:rules && bun run test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "npm:typescript@^6.0.3",
+    "typescript7": "npm:typescript@^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
