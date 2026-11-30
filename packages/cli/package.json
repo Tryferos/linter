@@ -1,0 +1,21 @@
+{
+  "name": "@tstr/cli",
+  "version": "0.0.0",
+  "description": "Interactive setup for @tstr/linter (oxlint, ESLint, or both)",
+  "type": "module",
+  "license": "MIT",
+  "files": ["dist"],
+  "bin": { "tstr-lint": "./dist/index.mjs" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run --passWithNoTests",
+    "dev": "bun src/index.ts"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0"
+  },
+  "devDependencies": {
+    "tsdown": "^0.23.7"
+  }
+}
