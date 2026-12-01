@@ -6,43 +6,54 @@ Opinionated lint rules for TypeScript codebases. One plugin runs in both **oxlin
 
 ```sh
 bun add -d @tstr/linter oxlint
-# or: npm i -D @tstr/linter oxlint
+# design-system preset: also add @shadcn/lint
 ```
 
-## oxlint
+## Presets
+
+Each preset covers one concern. Extend the ones you want; anything you don't import is never loaded.
+
+| Preset | Enables | Extra install |
+| ------ | ------- | ------------- |
+| `tstr` | every `tstr/*` rule | none |
+| `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks) | `@shadcn/lint` |
+
+### oxlint
 
 ```ts
 // oxlint.config.ts
 import { defineConfig } from "oxlint";
+import tstr from "@tstr/linter/oxlint/tstr";
+import designSystem from "@tstr/linter/oxlint/design-system";
 
-export default defineConfig({
-  jsPlugins: ["@tstr/linter"],
-  rules: {
-    "tstr/no-utility-types": "error",
-    "tstr/root-config-without-rules": "error",
-  },
-});
+export default defineConfig({ extends: [tstr, designSystem] });
 ```
 
-## ESLint
+### ESLint
 
 ```ts
 // eslint.config.ts
-import tstr from "@tstr/linter";
 import tseslint from "typescript-eslint";
+import tstr from "@tstr/linter/eslint/tstr";
+import designSystem from "@tstr/linter/eslint/design-system";
 
 export default [
-  {
-    files: ["**/*.ts", "**/*.tsx"],
-    languageOptions: { parser: tseslint.parser },
-    plugins: { tstr },
-    rules: {
-      "tstr/no-utility-types": "error",
-      "tstr/root-config-without-rules": "error",
-    },
-  },
+  { files: ["**/*.ts", "**/*.tsx"], languageOptions: { parser: tseslint.parser } },
+  ...tstr,
+  ...designSystem,
 ];
 ```
+
+To change a rule's options, put an override in an intent-named file and extend it after the preset, so the root config stays rules-free (see [`root-config-without-rules`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/root-config-without-rules/root-config-without-rules.md)):
+
+```ts
+// lint/environment.ts
+export const environment = { rules: { "tstr/no-process-env": ["error", { allowedFiles: ["src/config/env.ts"] }] } };
+```
+
+### Without presets
+
+The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, or `plugins: { tstr }` with `import tstr from "@tstr/linter"` in ESLint, then enable rules individually.
 
 ## Rules
 
