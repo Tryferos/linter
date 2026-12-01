@@ -15,7 +15,9 @@ Each preset covers one concern. Extend the ones you want; anything you don't imp
 
 | Preset | Enables | Extra install |
 | ------ | ------- | ------------- |
-| `tstr` | every `tstr/*` rule | none |
+| `types` | `no-type-casts`, `no-utility-types`, `no-enum` | none |
+| `maintaining` | `no-literal-http-status`, `no-literal-duration`, `no-process-env`, `no-raw-fetch` | none |
+| `meta` | `root-config-without-rules` | none |
 | `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks) | `@shadcn/lint` |
 
 ### oxlint
@@ -23,10 +25,12 @@ Each preset covers one concern. Extend the ones you want; anything you don't imp
 ```ts
 // oxlint.config.ts
 import { defineConfig } from "oxlint";
-import tstr from "@tstr/linter/oxlint/tstr";
+import types from "@tstr/linter/oxlint/types";
+import maintaining from "@tstr/linter/oxlint/maintaining";
+import meta from "@tstr/linter/oxlint/meta";
 import designSystem from "@tstr/linter/oxlint/design-system";
 
-export default defineConfig({ extends: [tstr, designSystem] });
+export default defineConfig({ extends: [types, maintaining, meta, designSystem] });
 ```
 
 ### ESLint
@@ -34,12 +38,16 @@ export default defineConfig({ extends: [tstr, designSystem] });
 ```ts
 // eslint.config.ts
 import tseslint from "typescript-eslint";
-import tstr from "@tstr/linter/eslint/tstr";
+import types from "@tstr/linter/eslint/types";
+import maintaining from "@tstr/linter/eslint/maintaining";
+import meta from "@tstr/linter/eslint/meta";
 import designSystem from "@tstr/linter/eslint/design-system";
 
 export default [
   { files: ["**/*.ts", "**/*.tsx"], languageOptions: { parser: tseslint.parser } },
-  ...tstr,
+  ...types,
+  ...maintaining,
+  ...meta,
   ...designSystem,
 ];
 ```
