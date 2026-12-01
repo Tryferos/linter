@@ -1,4 +1,5 @@
 import { noEnum } from "./no-enum/no-enum.ts";
+import { noLiteralHttpStatus } from "./no-literal-http-status/no-literal-http-status.ts";
 import { noProcessEnv } from "./no-process-env/no-process-env.ts";
 import { noRawFetch } from "./no-raw-fetch/no-raw-fetch.ts";
 import { noTypeCasts } from "./no-type-casts/no-type-casts.ts";
@@ -7,6 +8,7 @@ import { rootConfigWithoutRules } from "./root-config-without-rules/root-config-
 
 export const rules = {
   "no-enum": noEnum,
+  "no-literal-http-status": noLiteralHttpStatus,
   "no-process-env": noProcessEnv,
   "no-raw-fetch": noRawFetch,
   "no-type-casts": noTypeCasts,
