@@ -16,7 +16,10 @@ export const noTypeCasts = createRule<Options, MessageIds>({
   name: "no-type-casts",
   meta: {
     type: "suggestion",
-    docs: { description: "Disallow type assertions (`x as T`, `<T>x`); narrow with type guards or `satisfies` instead." },
+    docs: {
+      category: "types",
+      description: "Disallow type assertions (`x as T`, `<T>x`); narrow with type guards or `satisfies` instead.",
+    },
     messages: {
       noTypeCast: "Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.",
     },

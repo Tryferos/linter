@@ -22,7 +22,10 @@ export const noLiteralHttpStatus = createRule<Options, MessageIds>({
   name: "no-literal-http-status",
   meta: {
     type: "suggestion",
-    docs: { description: "Disallow numeric HTTP status literals; use named constants from a shared module." },
+    docs: {
+      category: "maintaining",
+      description: "Disallow numeric HTTP status literals; use named constants from a shared module.",
+    },
     messages: {
       noLiteralHttpStatus: "Replace `{{value}}` with a named HTTP status constant from your shared module.",
     },

@@ -22,6 +22,7 @@ export const rootConfigWithoutRules = createRule<Options, MessageIds>({
   meta: {
     type: "suggestion",
     docs: {
+      category: "meta",
       description: "Disallow inline rules in the root lint config; group rules in intent-named files and extend them.",
     },
     messages: {

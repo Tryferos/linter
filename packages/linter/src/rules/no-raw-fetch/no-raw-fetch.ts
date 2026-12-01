@@ -20,7 +20,10 @@ export const noRawFetch = createRule<Options, MessageIds>({
   name: "no-raw-fetch",
   meta: {
     type: "suggestion",
-    docs: { description: "Disallow calling the global `fetch` outside the API client module." },
+    docs: {
+      category: "maintaining",
+      description: "Disallow calling the global `fetch` outside the API client module.",
+    },
     messages: {
       noRawFetch: "Don't call `fetch` directly. Go through the API client in {{allowedFiles}}.",
     },

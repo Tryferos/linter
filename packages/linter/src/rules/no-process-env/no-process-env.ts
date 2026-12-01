@@ -18,7 +18,10 @@ export const noProcessEnv = createRule<Options, MessageIds>({
   name: "no-process-env",
   meta: {
     type: "suggestion",
-    docs: { description: "Disallow `process.env` and `import.meta.env` outside the environment module." },
+    docs: {
+      category: "maintaining",
+      description: "Disallow `process.env` and `import.meta.env` outside the environment module.",
+    },
     messages: {
       noProcessEnv: "Read environment variables only in {{allowedFiles}}, then import the typed values from there.",
     },

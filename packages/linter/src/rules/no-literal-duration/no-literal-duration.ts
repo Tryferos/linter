@@ -35,7 +35,10 @@ export const noLiteralDuration = createRule<Options, MessageIds>({
   name: "no-literal-duration",
   meta: {
     type: "suggestion",
-    docs: { description: "Disallow numeric duration literals; use named durations from a shared module." },
+    docs: {
+      category: "maintaining",
+      description: "Disallow numeric duration literals; use named durations from a shared module.",
+    },
     messages: {
       noLiteralDuration: "Replace `{{value}}` with a named duration from your shared module.",
     },

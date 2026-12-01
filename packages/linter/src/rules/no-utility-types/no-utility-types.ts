@@ -10,7 +10,10 @@ export const noUtilityTypes = createRule<Options, MessageIds>({
   name: "no-utility-types",
   meta: {
     type: "suggestion",
-    docs: { description: "Disallow TypeScript utility types; declare explicit types instead." },
+    docs: {
+      category: "types",
+      description: "Disallow TypeScript utility types; declare explicit types instead.",
+    },
     messages: {
       noUtilityType: "Avoid `{{name}}<...>`. Declare an explicit, named type instead.",
     },
