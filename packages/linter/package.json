@@ -44,10 +44,14 @@
     "@typescript-eslint/utils": "^8.74.0"
   },
   "peerDependencies": {
+    "@shadcn/lint": "^0.2.5",
     "eslint": "^9.0.0 || ^10.0.0",
     "oxlint": "^1.96.0"
   },
   "peerDependenciesMeta": {
+    "@shadcn/lint": {
+      "optional": true
+    },
     "eslint": {
       "optional": true
     },
@@ -56,6 +60,7 @@
     }
   },
   "devDependencies": {
+    "@shadcn/lint": "^0.2.5",
     "@typescript-eslint/parser": "^8.74.0",
     "@typescript-eslint/rule-tester": "^8.74.0",
     "eslint": "^10.16.0",
