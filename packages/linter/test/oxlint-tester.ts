@@ -56,7 +56,6 @@ function collectInto(results: CaseResult[], name: string, rule: OxlintRule, case
 function runInProcess(name: string, rule: OxlintRule, cases: RuleCases<string, JsonValue[]>): void {
   RuleTester.describe = describe;
   RuleTester.it = it;
-  RuleTester.itOnly = it.only;
   new RuleTester(testerConfig).run(name, rule, cases);
 }
 

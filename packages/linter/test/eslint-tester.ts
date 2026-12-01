@@ -11,7 +11,6 @@ export function runEslintCases<MessageIds extends string, Options extends JsonVa
   RuleTester.afterAll = afterAll;
   RuleTester.describe = describe;
   RuleTester.it = it;
-  RuleTester.itOnly = it.only;
   describe("eslint", () => {
     new RuleTester().run(name, rule, cases);
   });
