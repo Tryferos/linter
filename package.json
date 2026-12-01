@@ -3,16 +3,25 @@
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.5",
-  "workspaces": ["packages/*"],
-  "engines": { "node": ">=22" },
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "bun run --filter '*' build",
     "test": "bun run --filter '*' test",
     "typecheck": "node node_modules/typescript7/bin/tsc -b",
     "check:rules": "bun scripts/check-rules.ts",
-    "check": "bun run typecheck && bun run check:rules && bun run test"
+    "check": "bun run typecheck && bun run check:rules && bun run test",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "bun run build && changeset publish"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^2.0.0",
+    "@changesets/cli": "^3.1.0",
     "@types/node": "^22.0.0",
     "typescript": "npm:typescript@^6.0.3",
     "typescript7": "npm:typescript@^7.0.2",
