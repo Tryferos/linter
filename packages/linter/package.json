@@ -31,6 +31,14 @@
       "types": "./dist/index.d.mts",
       "default": "./dist/index.mjs"
     },
+    "./oxlint/tstr": {
+      "types": "./dist/oxlint/tstr.d.mts",
+      "default": "./dist/oxlint/tstr.mjs"
+    },
+    "./eslint/tstr": {
+      "types": "./dist/eslint/tstr.d.mts",
+      "default": "./dist/eslint/tstr.mjs"
+    },
     "./package.json": "./package.json"
   },
   "engines": {
