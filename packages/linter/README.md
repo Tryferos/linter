@@ -59,6 +59,19 @@ To change a rule's options, put an override in an intent-named file and extend i
 export const environment = { rules: { "tstr/no-process-env": ["error", { allowedFiles: ["src/config/env.ts"] }] } };
 ```
 
+In oxlint, order and placement matter:
+
+- Extend override files **after** the presets they change. A preset extended later resets earlier rule options to its defaults. ESLint keeps them either way.
+- Put `settings` (e.g. `settings.shadcn` for `design-system`) in the root config. oxlint ignores `settings` inside extended configs. ESLint accepts them in any config object.
+
+```ts
+// oxlint.config.ts
+export default defineConfig({
+  extends: [designSystem, designSystemOverrides],
+  settings: { shadcn: { ui: "@/components/ui" } },
+});
+```
+
 ### Without presets
 
 The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, or `plugins: { tstr }` with `import tstr from "@tstr/linter"` in ESLint, then enable rules individually.
