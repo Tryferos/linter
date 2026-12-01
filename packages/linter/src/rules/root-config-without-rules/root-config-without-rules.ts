@@ -1,6 +1,7 @@
 import { basename } from "node:path";
-import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
+import { AST_NODE_TYPES } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
+import { getPropertyKeyName } from "../../utils/static-name.ts";
 
 const DEFAULT_CONFIG_FILES = [
   "oxlint.config.ts",
@@ -15,13 +16,6 @@ const DEFAULT_CONFIG_FILES = [
 
 type Options = [{ configFiles?: string[] }];
 type MessageIds = "inlineRules";
-
-function getKeyName(property: TSESTree.Property): string | null {
-  if (property.computed) return null;
-  if (property.key.type === AST_NODE_TYPES.Identifier) return property.key.name;
-  if (property.key.type === AST_NODE_TYPES.Literal && typeof property.key.value === "string") return property.key.value;
-  return null;
-}
 
 export const rootConfigWithoutRules = createRule<Options, MessageIds>({
   name: "root-config-without-rules",
@@ -47,7 +41,7 @@ export const rootConfigWithoutRules = createRule<Options, MessageIds>({
     if (!configFiles.includes(basename(context.filename))) return {};
     return {
       Property(node) {
-        if (getKeyName(node) !== "rules") return;
+        if (getPropertyKeyName(node) !== "rules") return;
         if (node.value.type !== AST_NODE_TYPES.ObjectExpression) return;
         const hasInlineRule = node.value.properties.some((entry) => entry.type === AST_NODE_TYPES.Property);
         if (!hasInlineRule) return;
