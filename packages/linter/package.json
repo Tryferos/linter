@@ -35,9 +35,17 @@
       "types": "./dist/oxlint/tstr.d.mts",
       "default": "./dist/oxlint/tstr.mjs"
     },
+    "./oxlint/design-system": {
+      "types": "./dist/oxlint/design-system.d.mts",
+      "default": "./dist/oxlint/design-system.mjs"
+    },
     "./eslint/tstr": {
       "types": "./dist/eslint/tstr.d.mts",
       "default": "./dist/eslint/tstr.mjs"
+    },
+    "./eslint/design-system": {
+      "types": "./dist/eslint/design-system.d.mts",
+      "default": "./dist/eslint/design-system.mjs"
     },
     "./package.json": "./package.json"
   },
