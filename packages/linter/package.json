@@ -4,12 +4,38 @@
   "description": "Opinionated TypeScript lint rules and presets for oxlint and ESLint",
   "type": "module",
   "license": "MIT",
-  "files": ["dist"],
+  "author": "Tryferos",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tryferos/linter.git",
+    "directory": "packages/linter"
+  },
+  "homepage": "https://github.com/Tryferos/linter/tree/main/packages/linter#readme",
+  "bugs": "https://github.com/Tryferos/linter/issues",
+  "keywords": [
+    "oxlint",
+    "eslint",
+    "eslint-plugin",
+    "oxlint-plugin",
+    "typescript",
+    "lint"
+  ],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
-    ".": { "types": "./dist/index.d.mts", "default": "./dist/index.mjs" },
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
     "./package.json": "./package.json"
   },
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsdown",
     "test": "vitest run"
@@ -22,8 +48,12 @@
     "oxlint": "^1.96.0"
   },
   "peerDependenciesMeta": {
-    "eslint": { "optional": true },
-    "oxlint": { "optional": true }
+    "eslint": {
+      "optional": true
+    },
+    "oxlint": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@typescript-eslint/parser": "^8.74.0",
