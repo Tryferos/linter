@@ -1,6 +1,6 @@
 import type { RuleModule } from "@typescript-eslint/utils/ts-eslint";
 import { runEslintCases } from "./eslint-tester.ts";
-import { runOxlintCases } from "./oxlint-tester.ts";
+import { isCollectingResults, runOxlintCases } from "./oxlint-tester.ts";
 import type { JsonValue, RuleCases } from "./rule-cases.ts";
 
 export function runRuleCases<MessageIds extends string, Options extends JsonValue[]>(
@@ -9,5 +9,5 @@ export function runRuleCases<MessageIds extends string, Options extends JsonValu
   cases: RuleCases<MessageIds, Options>,
 ): void {
   runOxlintCases(name, rule, cases);
-  runEslintCases(name, rule, cases);
+  if (!isCollectingResults()) runEslintCases(name, rule, cases);
 }

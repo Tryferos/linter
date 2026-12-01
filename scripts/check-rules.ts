@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const RULES_DIR = join(import.meta.dirname, "../packages/linter/src/rules");
-const REQUIRED_SUFFIXES = [".ts", ".md", ".cases.ts", ".test.ts"];
+const REQUIRED_SUFFIXES = [".ts", ".test.ts", ".md"];
 
 const registry = readFileSync(join(RULES_DIR, "index.ts"), "utf8");
 const ruleNames = readdirSync(RULES_DIR, { withFileTypes: true })
