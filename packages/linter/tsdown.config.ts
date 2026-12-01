@@ -3,9 +3,13 @@ import { defineConfig } from "tsdown";
 export const config = defineConfig({
   entry: {
     index: "src/index.ts",
-    "oxlint/tstr": "src/presets/oxlint/tstr.ts",
+    "oxlint/types": "src/presets/oxlint/types.ts",
+    "oxlint/maintaining": "src/presets/oxlint/maintaining.ts",
+    "oxlint/meta": "src/presets/oxlint/meta.ts",
     "oxlint/design-system": "src/presets/oxlint/design-system.ts",
-    "eslint/tstr": "src/presets/eslint/tstr.ts",
+    "eslint/types": "src/presets/eslint/types.ts",
+    "eslint/maintaining": "src/presets/eslint/maintaining.ts",
+    "eslint/meta": "src/presets/eslint/meta.ts",
     "eslint/design-system": "src/presets/eslint/design-system.ts",
   },
   format: "esm",

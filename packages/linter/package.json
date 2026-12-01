@@ -31,17 +31,33 @@
       "types": "./dist/index.d.mts",
       "default": "./dist/index.mjs"
     },
-    "./oxlint/tstr": {
-      "types": "./dist/oxlint/tstr.d.mts",
-      "default": "./dist/oxlint/tstr.mjs"
+    "./oxlint/types": {
+      "types": "./dist/oxlint/types.d.mts",
+      "default": "./dist/oxlint/types.mjs"
+    },
+    "./oxlint/maintaining": {
+      "types": "./dist/oxlint/maintaining.d.mts",
+      "default": "./dist/oxlint/maintaining.mjs"
+    },
+    "./oxlint/meta": {
+      "types": "./dist/oxlint/meta.d.mts",
+      "default": "./dist/oxlint/meta.mjs"
     },
     "./oxlint/design-system": {
       "types": "./dist/oxlint/design-system.d.mts",
       "default": "./dist/oxlint/design-system.mjs"
     },
-    "./eslint/tstr": {
-      "types": "./dist/eslint/tstr.d.mts",
-      "default": "./dist/eslint/tstr.mjs"
+    "./eslint/types": {
+      "types": "./dist/eslint/types.d.mts",
+      "default": "./dist/eslint/types.mjs"
+    },
+    "./eslint/maintaining": {
+      "types": "./dist/eslint/maintaining.d.mts",
+      "default": "./dist/eslint/maintaining.mjs"
+    },
+    "./eslint/meta": {
+      "types": "./dist/eslint/meta.d.mts",
+      "default": "./dist/eslint/meta.mjs"
     },
     "./eslint/design-system": {
       "types": "./dist/eslint/design-system.d.mts",

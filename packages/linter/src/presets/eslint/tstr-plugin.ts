@@ -1,6 +1,5 @@
-import type { ESLint, Linter } from "eslint";
+import type { ESLint } from "eslint";
 import { plugin } from "../../index.ts";
-import { tstrRules } from "../tstr-rules.ts";
 
 /**
  * Rules are authored against typescript-eslint's types, which ESLint's own `Plugin` type doesn't accept
@@ -12,12 +11,4 @@ function isEslintPlugin(value: unknown): value is ESLint.Plugin {
 
 if (!isEslintPlugin(plugin)) throw new TypeError("@tstr/linter plugin is malformed");
 
-export const tstr: Linter.Config[] = [
-  {
-    name: "tstr/tstr",
-    plugins: { tstr: plugin },
-    rules: tstrRules,
-  },
-];
-
-export default tstr;
+export const tstrPlugin: ESLint.Plugin = plugin;

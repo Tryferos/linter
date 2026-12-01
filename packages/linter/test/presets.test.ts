@@ -2,21 +2,27 @@ import { plugin as shadcn } from "@shadcn/lint";
 import { describe, expect, it } from "vitest";
 import { rules } from "../src/rules/index.ts";
 import { designSystem as eslintDesignSystem } from "../src/presets/eslint/design-system.ts";
-import { tstr as eslintTstr } from "../src/presets/eslint/tstr.ts";
+import { maintaining as eslintMaintaining } from "../src/presets/eslint/maintaining.ts";
+import { meta as eslintMeta } from "../src/presets/eslint/meta.ts";
+import { types as eslintTypes } from "../src/presets/eslint/types.ts";
 import { designSystem as oxlintDesignSystem } from "../src/presets/oxlint/design-system.ts";
-import { tstr as oxlintTstr } from "../src/presets/oxlint/tstr.ts";
+import { maintaining as oxlintMaintaining } from "../src/presets/oxlint/maintaining.ts";
+import { meta as oxlintMeta } from "../src/presets/oxlint/meta.ts";
+import { types as oxlintTypes } from "../src/presets/oxlint/types.ts";
 
 const SHADCN_PREFIX = "shadcn/";
 
-describe("tstr preset", () => {
-  const expected = Object.keys(rules).map((name) => `tstr/${name}`);
+describe("intent presets", () => {
+  const allRules = Object.keys(rules).map((name) => `tstr/${name}`).toSorted();
 
-  it("enables every tstr rule in oxlint", () => {
-    expect(Object.keys(oxlintTstr.rules ?? {})).toEqual(expected);
+  it("enable every tstr rule exactly once in oxlint", () => {
+    const enabled = [oxlintTypes, oxlintMaintaining, oxlintMeta].flatMap((preset) => Object.keys(preset.rules ?? {}));
+    expect(enabled.toSorted()).toEqual(allRules);
   });
 
-  it("enables every tstr rule in ESLint", () => {
-    expect(Object.keys(eslintTstr[0]?.rules ?? {})).toEqual(expected);
+  it("enable every tstr rule exactly once in ESLint", () => {
+    const enabled = [eslintTypes, eslintMaintaining, eslintMeta].flatMap((preset) => Object.keys(preset[0]?.rules ?? {}));
+    expect(enabled.toSorted()).toEqual(allRules);
   });
 });
 
