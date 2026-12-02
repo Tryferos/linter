@@ -1,0 +1,190 @@
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { ESLint, type Linter } from "eslint";
+import type { OxlintConfig } from "oxlint";
+import tseslint from "typescript-eslint";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { explicitBehavior as eslintExplicitBehavior } from "../src/presets/eslint/explicit-behavior.ts";
+import { modernSyntax as eslintModernSyntax } from "../src/presets/eslint/modern-syntax.ts";
+import { modularCode as eslintModularCode } from "../src/presets/eslint/modular-code.ts";
+import { namedValues as eslintNamedValues } from "../src/presets/eslint/named-values.ts";
+import { reactCompiler as eslintReactCompiler } from "../src/presets/eslint/react-compiler.ts";
+import { strictTypes as eslintStrictTypes } from "../src/presets/eslint/strict-types.ts";
+import { explicitBehavior as oxlintExplicitBehavior } from "../src/presets/oxlint/explicit-behavior.ts";
+import { modernSyntax as oxlintModernSyntax } from "../src/presets/oxlint/modern-syntax.ts";
+import { modularCode as oxlintModularCode } from "../src/presets/oxlint/modular-code.ts";
+import { namedValues as oxlintNamedValues } from "../src/presets/oxlint/named-values.ts";
+import { reactCompiler as oxlintReactCompiler } from "../src/presets/oxlint/react-compiler.ts";
+import { compilerCoveredRules, strictTypesRules } from "../src/presets/oxlint/strict-types-rules.ts";
+import { strictTypes as oxlintStrictTypes } from "../src/presets/oxlint/strict-types.ts";
+
+interface PresetCase {
+  name: string;
+  oxlint: OxlintConfig;
+  eslint: Linter.Config[];
+  code: string;
+  oxlintRules: string[];
+  eslintRules: string[];
+}
+
+const FIXTURE = "fixture.tsx";
+const PACKAGE_ROOT = join(import.meta.dirname, "..");
+const OXLINT_BIN = join(dirname(createRequire(import.meta.url).resolve("oxlint/package.json")), "bin/oxlint");
+
+const presetCases: PresetCase[] = [
+  {
+    name: "strict-types",
+    oxlint: oxlintStrictTypes,
+    eslint: eslintStrictTypes,
+    code: `
+      type Props = { title: string };
+      async function save(props: Props): Promise<string> { return await Promise.resolve(props.title); }
+      save({ title: "a" });
+      void save({ title: "b" });
+      export const parsed = JSON.parse("{}") as Props;
+    `,
+    oxlintRules: ["typescript(no-floating-promises)", "typescript(no-unsafe-type-assertion)"],
+    eslintRules: ["@typescript-eslint/no-floating-promises", "@typescript-eslint/no-unsafe-type-assertion"],
+  },
+  {
+    name: "explicit-behavior",
+    oxlint: oxlintExplicitBehavior,
+    eslint: eslintExplicitBehavior,
+    code: `
+      export const isSame = (a: unknown, b: unknown) => a == b;
+      export const save = <button>Save</button>;
+      export const close = <button type="button">Close</button>;
+    `,
+    oxlintRules: ["eslint(eqeqeq)", "react(button-has-type)"],
+    eslintRules: ["@eslint-react/dom-no-missing-button-type", "eqeqeq"],
+  },
+  {
+    name: "modern-syntax",
+    oxlint: oxlintModernSyntax,
+    eslint: eslintModernSyntax,
+    code: `
+      const roles = ["admin", "editor", "author"];
+      export const hasRole = (role: string) => roles.includes(role);
+      export const isRole = (role: string) => !roles.includes(role);
+      export const wrap = (role: string) => ({ role: role });
+      export const dashed = (text: string) => text.replace(/ /g, "-");
+    `,
+    oxlintRules: ["eslint(object-shorthand)", "unicorn(prefer-set-has)", "unicorn(prefer-string-replace-all)"],
+    eslintRules: ["object-shorthand", "unicorn/prefer-set-has", "unicorn/prefer-string-replace-all"],
+  },
+  {
+    name: "modular-code",
+    oxlint: oxlintModularCode,
+    eslint: eslintModularCode,
+    code: `
+      export function nested(a: boolean, b: boolean, c: boolean, d: boolean) {
+        if (a) { if (b) { if (c) { if (d) { return a ? 1 : b ? 2 : 3; } } } }
+        return 0;
+      }
+    `,
+    oxlintRules: [
+      "eslint(max-depth)",
+      "eslint(max-params)",
+      "eslint(no-nested-ternary)",
+      "sonarjs(cognitive-complexity)",
+    ],
+    eslintRules: ["max-depth", "max-params", "no-nested-ternary", "sonarjs/cognitive-complexity"],
+  },
+  {
+    name: "named-values",
+    oxlint: oxlintNamedValues,
+    eslint: eslintNamedValues,
+    code: `
+      type Size = 2 | 4;
+      const maxItems = 12;
+      export const isFull = (items: Size[]) => items.length - 1 > maxItems;
+      export const isLong = (items: Size[]) => items.length > 42;
+    `,
+    oxlintRules: ["eslint(no-magic-numbers)"],
+    eslintRules: ["@typescript-eslint/no-magic-numbers"],
+  },
+  {
+    name: "react-compiler",
+    oxlint: oxlintReactCompiler,
+    eslint: eslintReactCompiler,
+    code: `import { useMemo, useState } from "react"; export const hooks = [useMemo, useState];`,
+    oxlintRules: ["eslint(no-restricted-imports)"],
+    eslintRules: ["no-restricted-imports"],
+  },
+];
+
+let projectDir = "";
+
+beforeAll(() => {
+  projectDir = mkdtempSync(join(PACKAGE_ROOT, ".preset-test-"));
+  const tsconfig = { compilerOptions: { strict: true, jsx: "preserve", lib: ["es2023"], types: [] }, include: [FIXTURE] };
+  writeFileSync(join(projectDir, "tsconfig.json"), JSON.stringify(tsconfig));
+});
+
+afterAll(() => {
+  rmSync(projectDir, { recursive: true, force: true });
+});
+
+function uniqueSorted(names: string[]): string[] {
+  return [...new Set(names)].toSorted();
+}
+
+function runOxlint(preset: OxlintConfig): string[] {
+  const config = { ...preset, categories: { correctness: "off" } };
+  writeFileSync(join(projectDir, "oxlintrc.json"), JSON.stringify(config));
+  const { stdout, stderr } = spawnSync(
+    process.execPath,
+    [OXLINT_BIN, "-c", "oxlintrc.json", "--format", "json", FIXTURE],
+    { cwd: projectDir, encoding: "utf8" },
+  );
+  if (!stdout.startsWith("{")) throw new Error(`oxlint failed:\n${stdout}${stderr}`);
+  const report: { diagnostics: { code: string }[] } = JSON.parse(stdout);
+  return uniqueSorted(report.diagnostics.map(({ code }) => code));
+}
+
+async function runEslint(preset: Linter.Config[]): Promise<string[]> {
+  const parserConfig: Linter.Config = {
+    files: ["**/*.tsx"],
+    languageOptions: { parser: tseslint.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
+  };
+  const eslint = new ESLint({
+    cwd: projectDir,
+    overrideConfigFile: true,
+    overrideConfig: [parserConfig, ...preset],
+  });
+  const [result] = await eslint.lintFiles([FIXTURE]);
+  return uniqueSorted((result?.messages ?? []).map(({ ruleId, message }) => ruleId ?? message));
+}
+
+describe.each(presetCases)("$name preset", ({ oxlint, eslint, code, oxlintRules, eslintRules }) => {
+  beforeAll(() => {
+    writeFileSync(join(projectDir, FIXTURE), code);
+  });
+
+  it("reports in oxlint", () => {
+    expect(runOxlint(oxlint)).toEqual(oxlintRules);
+  });
+
+  it("reports in ESLint", async () => {
+    expect(await runEslint(eslint)).toEqual(eslintRules);
+  });
+});
+
+describe("strict-types rule list for oxlint", () => {
+  const RULES_ONLY_OFF_IN_ESLINT = ["no-dupe-args", "no-new-symbol", "no-return-await"];
+  const PROJECT_CHOICE = "consistent-type-definitions";
+  const ADDED_RULES = ["no-unsafe-type-assertion", "no-void"];
+
+  const baseName = (rule: string) => rule.replace(/^(@typescript-eslint|typescript)\//, "");
+
+  it("matches typescript-eslint's strict and stylistic presets", () => {
+    const upstream = [...tseslint.configs.strictTypeChecked, ...tseslint.configs.stylisticTypeChecked]
+      .flatMap((config) => Object.keys(config.rules ?? {}))
+      .map(baseName)
+      .filter((rule) => rule !== PROJECT_CHOICE && !RULES_ONLY_OFF_IN_ESLINT.includes(rule));
+    const listed = Object.keys({ ...strictTypesRules, ...compilerCoveredRules }).map(baseName);
+    expect(uniqueSorted(listed)).toEqual(uniqueSorted([...upstream, ...ADDED_RULES]));
+  });
+});

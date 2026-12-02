@@ -23,6 +23,20 @@ Each preset covers one concern. Extend the ones you want; anything you don't imp
 | `models` | `model-namespace-import`, `no-model-classes` | none |
 | `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `scroll-area-only` | `@shadcn/lint` |
 
+These presets only configure built-in and third-party rules:
+
+| Preset | Enables | Extra install (oxlint) | Extra install (ESLint) |
+| ------ | ------- | ---------------------- | ---------------------- |
+| `strict-types` | typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked` rules, no unsafe type assertions, no `void` expressions | `oxlint-tsgolint` | `typescript-eslint` |
+| `explicit-behavior` | `===` only, explicit `type` on every `<button>` | none | `@eslint-react/eslint-plugin` |
+| `modern-syntax` | property shorthand, `replaceAll`, `Set` for membership checks | none | `eslint-plugin-unicorn` |
+| `modular-code` | limits on complexity (10), nesting (3), parameters (3), file length (300) and function length (100), no nested ternaries, no parameter reassignment | `eslint-plugin-sonarjs` | `eslint-plugin-sonarjs` |
+| `named-values` | no magic numbers except `0`, `1` and `-1` | none | `typescript-eslint` |
+| `react-compiler` | no `useMemo`, `useCallback` or `memo` imports from React | none | none |
+
+- `strict-types` is type-aware, so it needs a `tsconfig.json` that covers the linted files. It leaves `consistent-type-definitions` (`type` or `interface`) to you.
+- `react-compiler` uses `no-restricted-imports`. Setting that rule again in your own config replaces the preset's list instead of adding to it.
+
 ### oxlint
 
 ```ts
@@ -69,6 +83,15 @@ To change a rule's options, put an override in an intent-named file and extend i
 ```ts
 // lint/environment.ts
 export const environment = { rules: { "tstr/no-process-env": ["error", { allowedFiles: ["src/config/env.ts"] }] } };
+```
+
+To relax a preset for some files, such as generated shadcn components, use `overrides` in oxlint or a config object with `files` in ESLint:
+
+```ts
+// lint/ui-components.ts
+export const uiComponents = {
+  overrides: [{ files: ["src/components/ui/**"], rules: { "no-magic-numbers": "off", "max-lines": "off" } }],
+};
 ```
 
 In oxlint, order and placement matter:

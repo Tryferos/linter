@@ -59,6 +59,30 @@
       "types": "./dist/oxlint/design-system.d.mts",
       "default": "./dist/oxlint/design-system.mjs"
     },
+    "./oxlint/strict-types": {
+      "types": "./dist/oxlint/strict-types.d.mts",
+      "default": "./dist/oxlint/strict-types.mjs"
+    },
+    "./oxlint/explicit-behavior": {
+      "types": "./dist/oxlint/explicit-behavior.d.mts",
+      "default": "./dist/oxlint/explicit-behavior.mjs"
+    },
+    "./oxlint/modern-syntax": {
+      "types": "./dist/oxlint/modern-syntax.d.mts",
+      "default": "./dist/oxlint/modern-syntax.mjs"
+    },
+    "./oxlint/modular-code": {
+      "types": "./dist/oxlint/modular-code.d.mts",
+      "default": "./dist/oxlint/modular-code.mjs"
+    },
+    "./oxlint/named-values": {
+      "types": "./dist/oxlint/named-values.d.mts",
+      "default": "./dist/oxlint/named-values.mjs"
+    },
+    "./oxlint/react-compiler": {
+      "types": "./dist/oxlint/react-compiler.d.mts",
+      "default": "./dist/oxlint/react-compiler.mjs"
+    },
     "./eslint/types": {
       "types": "./dist/eslint/types.d.mts",
       "default": "./dist/eslint/types.mjs"
@@ -87,6 +111,30 @@
       "types": "./dist/eslint/design-system.d.mts",
       "default": "./dist/eslint/design-system.mjs"
     },
+    "./eslint/strict-types": {
+      "types": "./dist/eslint/strict-types.d.mts",
+      "default": "./dist/eslint/strict-types.mjs"
+    },
+    "./eslint/explicit-behavior": {
+      "types": "./dist/eslint/explicit-behavior.d.mts",
+      "default": "./dist/eslint/explicit-behavior.mjs"
+    },
+    "./eslint/modern-syntax": {
+      "types": "./dist/eslint/modern-syntax.d.mts",
+      "default": "./dist/eslint/modern-syntax.mjs"
+    },
+    "./eslint/modular-code": {
+      "types": "./dist/eslint/modular-code.d.mts",
+      "default": "./dist/eslint/modular-code.mjs"
+    },
+    "./eslint/named-values": {
+      "types": "./dist/eslint/named-values.d.mts",
+      "default": "./dist/eslint/named-values.mjs"
+    },
+    "./eslint/react-compiler": {
+      "types": "./dist/eslint/react-compiler.d.mts",
+      "default": "./dist/eslint/react-compiler.mjs"
+    },
     "./package.json": "./package.json"
   },
   "engines": {
@@ -100,27 +148,52 @@
     "@typescript-eslint/utils": "^8.74.0"
   },
   "peerDependencies": {
+    "@eslint-react/eslint-plugin": "^5.0.0",
     "@shadcn/lint": "^0.2.5",
     "eslint": "^9.0.0 || ^10.0.0",
-    "oxlint": "^1.96.0"
+    "eslint-plugin-sonarjs": "^4.0.0",
+    "eslint-plugin-unicorn": ">=60.0.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": ">=7.0.2008",
+    "typescript-eslint": "^8.0.0"
   },
   "peerDependenciesMeta": {
+    "@eslint-react/eslint-plugin": {
+      "optional": true
+    },
     "@shadcn/lint": {
       "optional": true
     },
     "eslint": {
       "optional": true
     },
+    "eslint-plugin-sonarjs": {
+      "optional": true
+    },
+    "eslint-plugin-unicorn": {
+      "optional": true
+    },
     "oxlint": {
+      "optional": true
+    },
+    "oxlint-tsgolint": {
+      "optional": true
+    },
+    "typescript-eslint": {
       "optional": true
     }
   },
   "devDependencies": {
+    "@eslint-react/eslint-plugin": "^5.30.7",
     "@shadcn/lint": "^0.2.5",
     "@typescript-eslint/parser": "^8.74.0",
     "@typescript-eslint/rule-tester": "^8.74.0",
     "eslint": "^10.16.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "eslint-plugin-unicorn": "^80.0.0",
     "oxlint": "^1.96.0",
-    "tsdown": "^0.23.7"
+    "oxlint-tsgolint": "^7.0.2009",
+    "tsdown": "^0.23.7",
+    "typescript-eslint": "^8.74.0"
   }
 }
