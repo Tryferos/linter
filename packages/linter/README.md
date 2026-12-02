@@ -34,7 +34,7 @@ These presets only configure built-in and third-party rules:
 | `named-values` | no magic numbers except `0`, `1` and `-1` | none | `typescript-eslint` |
 | `react-compiler` | no `useMemo`, `useCallback` or `memo` imports from React | none | none |
 
-- `strict-types` is type-aware, so it needs a `tsconfig.json` that covers the linted files. It leaves `consistent-type-definitions` (`type` or `interface`) to you.
+- `strict-types` is type-aware, so it needs a `tsconfig.json` that covers the linted files. It leaves `consistent-type-definitions` (`type` or `interface`) and `consistent-indexed-object-style` (`Record` or index signature) to you; the `types` preset bans `Record`.
 - `react-compiler` uses `no-restricted-imports`. Setting that rule again in your own config replaces the preset's list instead of adding to it.
 
 ### oxlint

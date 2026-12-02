@@ -14,6 +14,7 @@ export const strictTypes: Linter.Config[] = [
       "no-void": ["error", { allowAsStatement: true }],
       "@typescript-eslint/no-unsafe-type-assertion": "error",
       "@typescript-eslint/consistent-type-definitions": "off",
+      "@typescript-eslint/consistent-indexed-object-style": "off",
     },
   },
 ];

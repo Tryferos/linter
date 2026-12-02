@@ -105,7 +105,6 @@ export const strictTypesRules: PresetRules = {
   "typescript/ban-tslint-comment": "error",
   "typescript/class-literal-property-style": "error",
   "typescript/consistent-generic-constructors": "error",
-  "typescript/consistent-indexed-object-style": "error",
   "typescript/consistent-type-assertions": "error",
   "typescript/dot-notation": "error",
   "typescript/no-confusing-non-null-assertion": "error",

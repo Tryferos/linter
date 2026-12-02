@@ -40,6 +40,8 @@ const presetCases: PresetCase[] = [
     eslint: eslintStrictTypes,
     code: `
       type Props = { title: string };
+      export interface Labels { [name: string]: string }
+      export type Flags = { [name in "a" | "b"]: boolean };
       async function save(props: Props): Promise<string> { return await Promise.resolve(props.title); }
       save({ title: "a" });
       void save({ title: "b" });
@@ -174,7 +176,7 @@ describe.each(presetCases)("$name preset", ({ oxlint, eslint, code, oxlintRules,
 
 describe("strict-types rule list for oxlint", () => {
   const RULES_ONLY_OFF_IN_ESLINT = ["no-dupe-args", "no-new-symbol", "no-return-await"];
-  const PROJECT_CHOICE = "consistent-type-definitions";
+  const PROJECT_CHOICES = ["consistent-type-definitions", "consistent-indexed-object-style"];
   const ADDED_RULES = ["no-unsafe-type-assertion", "no-void"];
 
   const baseName = (rule: string) => rule.replace(/^(@typescript-eslint|typescript)\//, "");
@@ -183,7 +185,7 @@ describe("strict-types rule list for oxlint", () => {
     const upstream = [...tseslint.configs.strictTypeChecked, ...tseslint.configs.stylisticTypeChecked]
       .flatMap((config) => Object.keys(config.rules ?? {}))
       .map(baseName)
-      .filter((rule) => rule !== PROJECT_CHOICE && !RULES_ONLY_OFF_IN_ESLINT.includes(rule));
+      .filter((rule) => !PROJECT_CHOICES.includes(rule) && !RULES_ONLY_OFF_IN_ESLINT.includes(rule));
     const listed = Object.keys({ ...strictTypesRules, ...compilerCoveredRules }).map(baseName);
     expect(uniqueSorted(listed)).toEqual(uniqueSorted([...upstream, ...ADDED_RULES]));
   });
