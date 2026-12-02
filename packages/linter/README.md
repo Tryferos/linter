@@ -18,7 +18,7 @@ Each preset covers one concern. Extend the ones you want; anything you don't imp
 | `types` | `no-type-casts`, `no-utility-types`, `no-enum` | none |
 | `maintaining` | `no-literal-http-status`, `no-literal-duration`, `no-process-env`, `no-raw-fetch` | none |
 | `meta` | `root-config-without-rules` | none |
-| `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks) | `@shadcn/lint` |
+| `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `scroll-area-only` | `@shadcn/lint` |
 
 ### oxlint
 
@@ -88,6 +88,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`no-type-casts`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-type-casts/no-type-casts.md) | Disallow `as` / `<T>` type assertions | ✅ | ✅ |
 | [`no-utility-types`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-utility-types/no-utility-types.md) | Disallow TypeScript utility types; declare explicit types | ✅ | ✅ |
 | [`root-config-without-rules`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/root-config-without-rules/root-config-without-rules.md) | Disallow inline rules in the root lint config; extend intent-named files | ✅ | ✅ |
+| [`scroll-area-only`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/scroll-area-only/scroll-area-only.md) | Disallow `overflow-auto` / `overflow-scroll` classes; use the scroll area component | ✅ | ✅ |
 
 ## Requirements
 

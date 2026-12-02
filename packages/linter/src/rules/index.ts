@@ -6,6 +6,7 @@ import { noRawFetch } from "./no-raw-fetch/no-raw-fetch.ts";
 import { noTypeCasts } from "./no-type-casts/no-type-casts.ts";
 import { noUtilityTypes } from "./no-utility-types/no-utility-types.ts";
 import { rootConfigWithoutRules } from "./root-config-without-rules/root-config-without-rules.ts";
+import { scrollAreaOnly } from "./scroll-area-only/scroll-area-only.ts";
 
 export const rules = {
   "no-enum": noEnum,
@@ -16,4 +17,5 @@ export const rules = {
   "no-type-casts": noTypeCasts,
   "no-utility-types": noUtilityTypes,
   "root-config-without-rules": rootConfigWithoutRules,
+  "scroll-area-only": scrollAreaOnly,
 };

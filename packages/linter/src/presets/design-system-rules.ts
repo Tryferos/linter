@@ -1,3 +1,4 @@
+import { categoryRules } from "./category-rules.ts";
 import type { ErrorRules } from "./error-rules.ts";
 
 export const designSystemRules: ErrorRules = {
@@ -7,4 +8,5 @@ export const designSystemRules: ErrorRules = {
   "shadcn/no-inline-styles": "error",
   "shadcn/no-unknown-classes": "error",
   "shadcn/require-static-classes": "error",
+  ...categoryRules("design-system"),
 };

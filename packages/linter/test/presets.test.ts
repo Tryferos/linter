@@ -1,5 +1,6 @@
 import { plugin as shadcn } from "@shadcn/lint";
 import { describe, expect, it } from "vitest";
+import { plugin as tstr } from "../src/index.ts";
 import { rules } from "../src/rules/index.ts";
 import { designSystem as eslintDesignSystem } from "../src/presets/eslint/design-system.ts";
 import { maintaining as eslintMaintaining } from "../src/presets/eslint/maintaining.ts";
@@ -11,29 +12,62 @@ import { meta as oxlintMeta } from "../src/presets/oxlint/meta.ts";
 import { types as oxlintTypes } from "../src/presets/oxlint/types.ts";
 
 const SHADCN_PREFIX = "shadcn/";
+const TSTR_PREFIX = "tstr/";
+
+const oxlintPresets = {
+  types: oxlintTypes,
+  maintaining: oxlintMaintaining,
+  meta: oxlintMeta,
+  "design-system": oxlintDesignSystem,
+};
+
+const eslintPresets = {
+  types: eslintTypes,
+  maintaining: eslintMaintaining,
+  meta: eslintMeta,
+  "design-system": eslintDesignSystem,
+};
+
+function isTstrRule(name: string): boolean {
+  return name.startsWith(TSTR_PREFIX);
+}
 
 describe("intent presets", () => {
-  const allRules = Object.keys(rules).map((name) => `tstr/${name}`).toSorted();
+  const allRules = Object.keys(rules).map((name) => `${TSTR_PREFIX}${name}`).toSorted();
 
   it("enable every tstr rule exactly once in oxlint", () => {
-    const enabled = [oxlintTypes, oxlintMaintaining, oxlintMeta].flatMap((preset) => Object.keys(preset.rules ?? {}));
-    expect(enabled.toSorted()).toEqual(allRules);
+    const enabled = Object.values(oxlintPresets).flatMap((preset) => Object.keys(preset.rules ?? {}));
+    expect(enabled.filter(isTstrRule).toSorted()).toEqual(allRules);
   });
 
   it("enable every tstr rule exactly once in ESLint", () => {
-    const enabled = [eslintTypes, eslintMaintaining, eslintMeta].flatMap((preset) => Object.keys(preset[0]?.rules ?? {}));
-    expect(enabled.toSorted()).toEqual(allRules);
+    const enabled = Object.values(eslintPresets).flatMap((preset) => Object.keys(preset[0]?.rules ?? {}));
+    expect(enabled.filter(isTstrRule).toSorted()).toEqual(allRules);
+  });
+
+  it.each(Object.entries(oxlintPresets))("load the tstr plugin in oxlint %s", (_, preset) => {
+    expect(preset.jsPlugins).toContain("@tstr/linter");
+  });
+
+  it.each(Object.entries(eslintPresets))("load the tstr plugin in ESLint %s", (name, preset) => {
+    expect(preset[0]?.name).toBe(`${TSTR_PREFIX}${name}`);
+    expect(preset[0]?.plugins?.["tstr"]).toBe(tstr);
   });
 });
 
 describe("design-system preset", () => {
-  const shadcnRules = Object.keys(shadcn.rules).map((name) => `${SHADCN_PREFIX}${name}`);
+  const designSystemRules = [
+    ...Object.keys(shadcn.rules).map((name) => `${SHADCN_PREFIX}${name}`),
+    "tstr/scroll-area-only",
+  ].toSorted();
 
-  it("enables every @shadcn/lint rule in oxlint", () => {
-    expect(Object.keys(oxlintDesignSystem.rules ?? {}).toSorted()).toEqual(shadcnRules.toSorted());
+  it("enables every @shadcn/lint rule and scroll-area-only in oxlint", () => {
+    expect(Object.keys(oxlintDesignSystem.rules ?? {}).toSorted()).toEqual(designSystemRules);
+    expect(oxlintDesignSystem.jsPlugins).toContain("@shadcn/lint");
   });
 
-  it("enables every @shadcn/lint rule in ESLint", () => {
-    expect(Object.keys(eslintDesignSystem[0]?.rules ?? {}).toSorted()).toEqual(shadcnRules.toSorted());
+  it("enables every @shadcn/lint rule and scroll-area-only in ESLint", () => {
+    expect(Object.keys(eslintDesignSystem[0]?.rules ?? {}).toSorted()).toEqual(designSystemRules);
+    expect(eslintDesignSystem[0]?.plugins?.["shadcn"]).toBe(shadcn);
   });
 });
