@@ -1,5 +1,25 @@
 # @tstr/linter
 
+## 0.3.0
+
+### Minor Changes
+
+- [`b9244c4`](https://github.com/Tryferos/linter/commit/b9244c46abc91e00920ec775c7aeef28057ef296) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `components` preset for oxlint and ESLint with the `main-component-first`, `props-above-component` and `no-inline-type-operators` rules. They check `.tsx` files in `components` folders; change the folders with `componentFolders`. shadcn's `components/ui` is skipped by default; change that with `ignoredFolders`.
+
+- [`0a478b6`](https://github.com/Tryferos/linter/commit/0a478b6ec1f15d6d6622a3a579a9b5d55a25bdb3) Thanks [@Tryferos](https://github.com/Tryferos)! - Add presets that configure built-in and third-party rules for oxlint and ESLint: `strict-types`, `explicit-behavior`, `modern-syntax`, `modular-code`, `named-values` and `react-compiler`. The plugins they use are optional peer dependencies, listed per preset in the README.
+
+- [`fa89b43`](https://github.com/Tryferos/linter/commit/fa89b43ee5c0181344f6b61ef5502aed22eccca4) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `scroll-area-only` rule to the `design-system` preset. It reports `overflow-auto` and `overflow-scroll` classes outside `components/ui`.
+
+- [`b1aafd7`](https://github.com/Tryferos/linter/commit/b1aafd792b293129a545d1734586f61a811f100a) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `allowedFiles` option to `no-literal-duration`, so the shared module that defines the durations is not reported.
+
+- [`defb15c`](https://github.com/Tryferos/linter/commit/defb15ceaf24feddec76deedcbdb7bafebf47fba) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `models` preset for oxlint and ESLint with the `model-namespace-import` and `no-model-classes` rules for `models/**/*.model.ts` files.
+
+- [`e132ce4`](https://github.com/Tryferos/linter/commit/e132ce40694999675321f1f19912aab49e039273) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `naming` preset for oxlint and ESLint with the `identifier-casing` rule: camelCase or PascalCase for values, PascalCase for types.
+
+- [`5604cd6`](https://github.com/Tryferos/linter/commit/5604cd6f9e37208f46e4328e78f7a5bb54d86064) Thanks [@Tryferos](https://github.com/Tryferos)! - Add intent presets for oxlint (`@tstr/linter/oxlint/*`) and ESLint (`@tstr/linter/eslint/*`): `types`, `maintaining`, `meta` and `design-system`. `design-system` enables every `@shadcn/lint` rule and needs `@shadcn/lint` installed.
+
+- [`d47f07e`](https://github.com/Tryferos/linter/commit/d47f07e0d5122cac35099a60aa3dbe87ff722e21) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `bannedKeys` option to `root-config-without-rules`, to also report top-level keys such as `overrides` and `jsPlugins` in the root config.
+
 ## 0.2.0
 
 ### Minor Changes
