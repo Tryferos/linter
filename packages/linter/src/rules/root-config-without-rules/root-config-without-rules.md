@@ -51,6 +51,24 @@ Spreading rules from an intent file (`rules: { ...correctness.rules }`) and empt
 ## Options
 
 ```ts
-{ configFiles?: string[] } // basenames treated as root configs.
-// default: oxlint.config.{ts,mts,js,mjs}, eslint.config.{ts,mts,js,mjs}
+{
+  configFiles?: string[]; // basenames treated as root configs. default: oxlint.config.{ts,mts,js,mjs}, eslint.config.{ts,mts,js,mjs}
+  bannedKeys?: string[];  // default: none. Top-level config keys to report, whatever their value
+}
 ```
+
+Use `bannedKeys` to move more than rules out of the root config:
+
+```ts
+"tstr/root-config-without-rules": ["error", { bannedKeys: ["overrides", "jsPlugins"] }]
+```
+
+```ts
+// ❌ oxlint.config.ts
+export default defineConfig({ extends: [correctness], overrides: [tests] });
+
+// ✅ oxlint.config.ts
+export default defineConfig({ extends: [correctness, tests] });
+```
+
+Keys are checked in config objects written directly in the default export: a plain object, `defineConfig(...)` arguments and flat config array elements. The same key nested deeper, such as inside `settings`, is not reported.
