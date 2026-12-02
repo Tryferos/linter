@@ -55,6 +55,10 @@
       "types": "./dist/oxlint/models.d.mts",
       "default": "./dist/oxlint/models.mjs"
     },
+    "./oxlint/structure": {
+      "types": "./dist/oxlint/structure.d.mts",
+      "default": "./dist/oxlint/structure.mjs"
+    },
     "./oxlint/design-system": {
       "types": "./dist/oxlint/design-system.d.mts",
       "default": "./dist/oxlint/design-system.mjs"
@@ -106,6 +110,10 @@
     "./eslint/models": {
       "types": "./dist/eslint/models.d.mts",
       "default": "./dist/eslint/models.mjs"
+    },
+    "./eslint/structure": {
+      "types": "./dist/eslint/structure.d.mts",
+      "default": "./dist/eslint/structure.mjs"
     },
     "./eslint/design-system": {
       "types": "./dist/eslint/design-system.d.mts",

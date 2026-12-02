@@ -21,6 +21,7 @@ Each preset covers one concern. Extend the ones you want; anything you don't imp
 | `meta` | `root-config-without-rules` | none |
 | `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators` | none |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
+| `structure` | `file-kind-placement`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names` | none |
 | `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `scroll-area-only` | `@shadcn/lint` |
 
 These presets only configure built-in and third-party rules:
@@ -48,9 +49,10 @@ import maintaining from "@tstr/linter/oxlint/maintaining";
 import meta from "@tstr/linter/oxlint/meta";
 import components from "@tstr/linter/oxlint/components";
 import models from "@tstr/linter/oxlint/models";
+import structure from "@tstr/linter/oxlint/structure";
 import designSystem from "@tstr/linter/oxlint/design-system";
 
-export default defineConfig({ extends: [types, naming, maintaining, meta, components, models, designSystem] });
+export default defineConfig({ extends: [types, naming, maintaining, meta, components, models, structure, designSystem] });
 ```
 
 ### ESLint
@@ -64,6 +66,7 @@ import maintaining from "@tstr/linter/eslint/maintaining";
 import meta from "@tstr/linter/eslint/meta";
 import components from "@tstr/linter/eslint/components";
 import models from "@tstr/linter/eslint/models";
+import structure from "@tstr/linter/eslint/structure";
 import designSystem from "@tstr/linter/eslint/design-system";
 
 export default [
@@ -74,6 +77,7 @@ export default [
   ...meta,
   ...components,
   ...models,
+  ...structure,
   ...designSystem,
 ];
 ```
@@ -115,6 +119,8 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 
 | Rule | Description | oxlint | ESLint |
 | ---- | ----------- | :----: | :----: |
+| [`concern-folder-size`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/concern-folder-size/concern-folder-size.md) | Require at least two files in a concern folder | ✅ | ✅ |
+| [`file-kind-placement`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/file-kind-placement/file-kind-placement.md) | Keep components, hooks, functions and values in the folder of their kind | ✅ | ✅ |
 | [`identifier-casing`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/identifier-casing/identifier-casing.md) | Require camelCase or PascalCase for values, PascalCase for types | ✅ | ✅ |
 | [`main-component-first`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/main-component-first/main-component-first.md) | Start component files with the component they are named after; keep helpers small | ✅ | ✅ |
 | [`model-namespace-import`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/model-namespace-import/model-namespace-import.md) | Import and use models as a namespace named after the file | ✅ | ✅ |
@@ -130,6 +136,8 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`props-above-component`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/props-above-component/props-above-component.md) | Destructure component props, with their named type directly above | ✅ | ✅ |
 | [`root-config-without-rules`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/root-config-without-rules/root-config-without-rules.md) | Disallow inline rules in the root lint config; extend intent-named files | ✅ | ✅ |
 | [`scroll-area-only`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/scroll-area-only/scroll-area-only.md) | Disallow `overflow-auto` / `overflow-scroll` classes; use the scroll area component | ✅ | ✅ |
+| [`shared-component-names`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/shared-component-names/shared-component-names.md) | Require `.shared.tsx` on components used by two or more files | ✅ | ✅ |
+| [`single-use-file-grouping`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/single-use-file-grouping/single-use-file-grouping.md) | Group a file used only by one sibling into a folder with it | ✅ | ✅ |
 
 ## Requirements
 

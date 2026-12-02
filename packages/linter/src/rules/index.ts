@@ -1,3 +1,5 @@
+import { concernFolderSize } from "./concern-folder-size/concern-folder-size.ts";
+import { fileKindPlacement } from "./file-kind-placement/file-kind-placement.ts";
 import { identifierCasing } from "./identifier-casing/identifier-casing.ts";
 import { mainComponentFirst } from "./main-component-first/main-component-first.ts";
 import { modelNamespaceImport } from "./model-namespace-import/model-namespace-import.ts";
@@ -13,8 +15,12 @@ import { noUtilityTypes } from "./no-utility-types/no-utility-types.ts";
 import { propsAboveComponent } from "./props-above-component/props-above-component.ts";
 import { rootConfigWithoutRules } from "./root-config-without-rules/root-config-without-rules.ts";
 import { scrollAreaOnly } from "./scroll-area-only/scroll-area-only.ts";
+import { sharedComponentNames } from "./shared-component-names/shared-component-names.ts";
+import { singleUseFileGrouping } from "./single-use-file-grouping/single-use-file-grouping.ts";
 
 export const rules = {
+  "concern-folder-size": concernFolderSize,
+  "file-kind-placement": fileKindPlacement,
   "identifier-casing": identifierCasing,
   "main-component-first": mainComponentFirst,
   "model-namespace-import": modelNamespaceImport,
@@ -30,4 +36,6 @@ export const rules = {
   "props-above-component": propsAboveComponent,
   "root-config-without-rules": rootConfigWithoutRules,
   "scroll-area-only": scrollAreaOnly,
+  "shared-component-names": sharedComponentNames,
+  "single-use-file-grouping": singleUseFileGrouping,
 };

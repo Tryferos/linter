@@ -1,0 +1,29 @@
+import { runRuleCases } from "../../../test/run-rule-cases.ts";
+import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { FIXTURE_ROOT, fixtureFile } from "../../../test/structure-fixture.ts";
+import { concernFolderSize } from "./concern-folder-size.ts";
+
+const code = "export const value = 1;";
+const sourceRoot = FIXTURE_ROOT;
+
+const cases: RuleCasesFor<typeof concernFolderSize> = {
+  valid: [
+    { filename: fixtureFile("components/menu/Menu.tsx"), code, options: [{ sourceRoot }] },
+    { filename: fixtureFile("components/Logo.tsx"), code, options: [{ sourceRoot }] },
+    { filename: fixtureFile("components/ui/button.tsx"), code, options: [{ sourceRoot }] },
+    { filename: fixtureFile("components/load/Spinner.test.tsx"), code, options: [{ sourceRoot }] },
+    { filename: fixtureFile("components/load/Spinner.tsx"), code, options: [{ sourceRoot, kindFolders: ["hooks"] }] },
+    { filename: fixtureFile("components/missing/File.tsx"), code, options: [{ sourceRoot }] },
+    { filename: fixtureFile("components/load/Spinner.tsx"), code, options: [{ sourceRoot: fixtureFile("app") }] },
+  ],
+  invalid: [
+    {
+      filename: fixtureFile("components/load/Spinner.tsx"),
+      code,
+      options: [{ sourceRoot }],
+      errors: [{ messageId: "tooFew", data: { folder: "load", kind: "components" } }],
+    },
+  ],
+};
+
+runRuleCases("concern-folder-size", concernFolderSize, cases);

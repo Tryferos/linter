@@ -8,6 +8,7 @@ import { maintaining as eslintMaintaining } from "../src/presets/eslint/maintain
 import { meta as eslintMeta } from "../src/presets/eslint/meta.ts";
 import { models as eslintModels } from "../src/presets/eslint/models.ts";
 import { naming as eslintNaming } from "../src/presets/eslint/naming.ts";
+import { structure as eslintStructure } from "../src/presets/eslint/structure.ts";
 import { types as eslintTypes } from "../src/presets/eslint/types.ts";
 import { components as oxlintComponents } from "../src/presets/oxlint/components.ts";
 import { designSystem as oxlintDesignSystem } from "../src/presets/oxlint/design-system.ts";
@@ -15,6 +16,7 @@ import { maintaining as oxlintMaintaining } from "../src/presets/oxlint/maintain
 import { meta as oxlintMeta } from "../src/presets/oxlint/meta.ts";
 import { models as oxlintModels } from "../src/presets/oxlint/models.ts";
 import { naming as oxlintNaming } from "../src/presets/oxlint/naming.ts";
+import { structure as oxlintStructure } from "../src/presets/oxlint/structure.ts";
 import { types as oxlintTypes } from "../src/presets/oxlint/types.ts";
 
 const SHADCN_PREFIX = "shadcn/";
@@ -27,6 +29,7 @@ const oxlintPresets = {
   meta: oxlintMeta,
   components: oxlintComponents,
   models: oxlintModels,
+  structure: oxlintStructure,
   "design-system": oxlintDesignSystem,
 };
 
@@ -37,6 +40,7 @@ const eslintPresets = {
   meta: eslintMeta,
   components: eslintComponents,
   models: eslintModels,
+  structure: eslintStructure,
   "design-system": eslintDesignSystem,
 };
 
