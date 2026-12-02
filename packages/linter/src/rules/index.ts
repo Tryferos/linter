@@ -1,3 +1,4 @@
+import { identifierCasing } from "./identifier-casing/identifier-casing.ts";
 import { noEnum } from "./no-enum/no-enum.ts";
 import { noLiteralDuration } from "./no-literal-duration/no-literal-duration.ts";
 import { noLiteralHttpStatus } from "./no-literal-http-status/no-literal-http-status.ts";
@@ -9,6 +10,7 @@ import { rootConfigWithoutRules } from "./root-config-without-rules/root-config-
 import { scrollAreaOnly } from "./scroll-area-only/scroll-area-only.ts";
 
 export const rules = {
+  "identifier-casing": identifierCasing,
   "no-enum": noEnum,
   "no-literal-duration": noLiteralDuration,
   "no-literal-http-status": noLiteralHttpStatus,

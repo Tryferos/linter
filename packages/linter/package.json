@@ -35,6 +35,10 @@
       "types": "./dist/oxlint/types.d.mts",
       "default": "./dist/oxlint/types.mjs"
     },
+    "./oxlint/naming": {
+      "types": "./dist/oxlint/naming.d.mts",
+      "default": "./dist/oxlint/naming.mjs"
+    },
     "./oxlint/maintaining": {
       "types": "./dist/oxlint/maintaining.d.mts",
       "default": "./dist/oxlint/maintaining.mjs"
@@ -50,6 +54,10 @@
     "./eslint/types": {
       "types": "./dist/eslint/types.d.mts",
       "default": "./dist/eslint/types.mjs"
+    },
+    "./eslint/naming": {
+      "types": "./dist/eslint/naming.d.mts",
+      "default": "./dist/eslint/naming.mjs"
     },
     "./eslint/maintaining": {
       "types": "./dist/eslint/maintaining.d.mts",

@@ -5,10 +5,12 @@ import { rules } from "../src/rules/index.ts";
 import { designSystem as eslintDesignSystem } from "../src/presets/eslint/design-system.ts";
 import { maintaining as eslintMaintaining } from "../src/presets/eslint/maintaining.ts";
 import { meta as eslintMeta } from "../src/presets/eslint/meta.ts";
+import { naming as eslintNaming } from "../src/presets/eslint/naming.ts";
 import { types as eslintTypes } from "../src/presets/eslint/types.ts";
 import { designSystem as oxlintDesignSystem } from "../src/presets/oxlint/design-system.ts";
 import { maintaining as oxlintMaintaining } from "../src/presets/oxlint/maintaining.ts";
 import { meta as oxlintMeta } from "../src/presets/oxlint/meta.ts";
+import { naming as oxlintNaming } from "../src/presets/oxlint/naming.ts";
 import { types as oxlintTypes } from "../src/presets/oxlint/types.ts";
 
 const SHADCN_PREFIX = "shadcn/";
@@ -16,6 +18,7 @@ const TSTR_PREFIX = "tstr/";
 
 const oxlintPresets = {
   types: oxlintTypes,
+  naming: oxlintNaming,
   maintaining: oxlintMaintaining,
   meta: oxlintMeta,
   "design-system": oxlintDesignSystem,
@@ -23,6 +26,7 @@ const oxlintPresets = {
 
 const eslintPresets = {
   types: eslintTypes,
+  naming: eslintNaming,
   maintaining: eslintMaintaining,
   meta: eslintMeta,
   "design-system": eslintDesignSystem,

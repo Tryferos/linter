@@ -16,6 +16,7 @@ Each preset covers one concern. Extend the ones you want; anything you don't imp
 | Preset | Enables | Extra install |
 | ------ | ------- | ------------- |
 | `types` | `no-type-casts`, `no-utility-types`, `no-enum` | none |
+| `naming` | `identifier-casing` | none |
 | `maintaining` | `no-literal-http-status`, `no-literal-duration`, `no-process-env`, `no-raw-fetch` | none |
 | `meta` | `root-config-without-rules` | none |
 | `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `scroll-area-only` | `@shadcn/lint` |
@@ -26,11 +27,12 @@ Each preset covers one concern. Extend the ones you want; anything you don't imp
 // oxlint.config.ts
 import { defineConfig } from "oxlint";
 import types from "@tstr/linter/oxlint/types";
+import naming from "@tstr/linter/oxlint/naming";
 import maintaining from "@tstr/linter/oxlint/maintaining";
 import meta from "@tstr/linter/oxlint/meta";
 import designSystem from "@tstr/linter/oxlint/design-system";
 
-export default defineConfig({ extends: [types, maintaining, meta, designSystem] });
+export default defineConfig({ extends: [types, naming, maintaining, meta, designSystem] });
 ```
 
 ### ESLint
@@ -39,6 +41,7 @@ export default defineConfig({ extends: [types, maintaining, meta, designSystem] 
 // eslint.config.ts
 import tseslint from "typescript-eslint";
 import types from "@tstr/linter/eslint/types";
+import naming from "@tstr/linter/eslint/naming";
 import maintaining from "@tstr/linter/eslint/maintaining";
 import meta from "@tstr/linter/eslint/meta";
 import designSystem from "@tstr/linter/eslint/design-system";
@@ -46,6 +49,7 @@ import designSystem from "@tstr/linter/eslint/design-system";
 export default [
   { files: ["**/*.ts", "**/*.tsx"], languageOptions: { parser: tseslint.parser } },
   ...types,
+  ...naming,
   ...maintaining,
   ...meta,
   ...designSystem,
@@ -80,6 +84,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 
 | Rule | Description | oxlint | ESLint |
 | ---- | ----------- | :----: | :----: |
+| [`identifier-casing`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/identifier-casing/identifier-casing.md) | Require camelCase or PascalCase for values, PascalCase for types | ✅ | ✅ |
 | [`no-enum`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-enum/no-enum.md) | Disallow TypeScript enums; use `as const` objects or unions | ✅ | ✅ |
 | [`no-literal-duration`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-duration/no-literal-duration.md) | Disallow numeric duration literals; use shared named durations | ✅ | ✅ |
 | [`no-literal-http-status`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-http-status/no-literal-http-status.md) | Disallow numeric HTTP status literals; use shared named constants | ✅ | ✅ |
