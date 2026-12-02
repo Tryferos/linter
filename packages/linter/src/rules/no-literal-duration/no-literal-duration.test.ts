@@ -4,6 +4,8 @@ import { noLiteralDuration } from "./no-literal-duration.ts";
 
 const durationError = (value: string) => ({ messageId: "noLiteralDuration", data: { value } }) as const;
 
+const motionTokens = "export const motion = { fade: { duration: 0.3 } };";
+
 const cases: RuleCasesFor<typeof noLiteralDuration> = {
   valid: [
     "const transition = { duration: Duration.Fast };",
@@ -15,6 +17,12 @@ const cases: RuleCasesFor<typeof noLiteralDuration> = {
     { filename: "toast.tsx", code: "const toast = <Toast duration={Duration.Toast} />;" },
     { filename: "box.tsx", code: "const box = <Box width={300} />;" },
     { code: "const transition = { duration: 300 };", options: [{ properties: ["wait"] }] },
+    { filename: "src/data/motion.tokens.ts", code: motionTokens, options: [{ allowedFiles: ["motion.tokens.ts"] }] },
+    {
+      filename: "src/data/motion.tokens.ts",
+      code: "export const motion = { wait: 300 };",
+      options: [{ properties: ["wait"], allowedFiles: ["src/data/motion.tokens.ts"] }],
+    },
   ],
   invalid: [
     { code: "const transition = { duration: 300 };", errors: [durationError("300")] },
@@ -26,6 +34,13 @@ const cases: RuleCasesFor<typeof noLiteralDuration> = {
     { filename: "toast.tsx", code: "const toast = <Toast duration={300} />;", errors: [durationError("300")] },
     { code: "const options = { wait: 300 };", options: [{ properties: ["wait"] }], errors: [durationError("300")] },
     { code: "debounce(save, 500);", options: [{ functions: ["debounce"] }], errors: [durationError("500")] },
+    { filename: "src/data/motion.tokens.ts", code: motionTokens, errors: [durationError("0.3")] },
+    {
+      filename: "src/components/fade.ts",
+      code: `${motionTokens} setTimeout(close, 3000);`,
+      options: [{ allowedFiles: ["motion.tokens.ts"] }],
+      errors: [durationError("0.3"), durationError("3000")],
+    },
   ],
 };
 

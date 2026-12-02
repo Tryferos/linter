@@ -41,6 +41,7 @@ setTimeout(close, Duration.Toast);
 {
   properties?: string[]; // default: duration, delay, timeout, interval, debounce, throttle, staleTime, gcTime, ttl, maxAge
   functions?: string[];  // default: setTimeout, setInterval (second argument is checked)
+  allowedFiles?: string[]; // default: none. Files that define the durations
 }
 ```
 
@@ -48,4 +49,10 @@ setTimeout(close, Duration.Toast);
 
 ```ts
 "tstr/no-literal-duration": ["error", { properties: ["duration", "wait"], functions: ["setTimeout", "debounce"] }]
+```
+
+Nested tokens like `{ fade: { duration: 0.3 } }` are reported in the shared module too. List that module in `allowedFiles` to skip it. An entry matches a file whose path is equal to it or ends with `/<entry>`, so both `motion.tokens.ts` and `src/data/motion.tokens.ts` work.
+
+```ts
+"tstr/no-literal-duration": ["error", { allowedFiles: ["src/data/motion.tokens.ts"] }]
 ```

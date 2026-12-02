@@ -1,4 +1,5 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
+import { allowedFilesSchema, isAllowedFile } from "../../utils/allowed-files.ts";
 import { createRule } from "../../utils/create-rule.ts";
 import { getNumberLiteral } from "../../utils/number-literal.ts";
 import { getMemberName, getPropertyKeyName } from "../../utils/static-name.ts";
@@ -16,10 +17,11 @@ const DEFAULT_PROPERTIES = [
   "maxAge",
 ];
 const DEFAULT_FUNCTIONS = ["setTimeout", "setInterval"];
+const DEFAULT_ALLOWED_FILES: string[] = [];
 const GLOBAL_OBJECTS = new Set(["globalThis", "window", "self"]);
 const DURATION_ARGUMENT_INDEX = 1;
 
-type Options = [{ properties?: string[]; functions?: string[] }];
+type Options = [{ properties?: string[]; functions?: string[]; allowedFiles?: string[] }];
 type MessageIds = "noLiteralDuration";
 
 const namesSchema = { type: "array", items: { type: "string" }, uniqueItems: true } as const;
@@ -45,13 +47,19 @@ export const noLiteralDuration = createRule<Options, MessageIds>({
     schema: [
       {
         type: "object",
-        properties: { properties: namesSchema, functions: namesSchema },
+        properties: { properties: namesSchema, functions: namesSchema, allowedFiles: allowedFilesSchema },
         additionalProperties: false,
       },
     ],
   },
-  defaultOptions: [{ properties: DEFAULT_PROPERTIES, functions: DEFAULT_FUNCTIONS }],
-  create(context, [{ properties = DEFAULT_PROPERTIES, functions = DEFAULT_FUNCTIONS }]) {
+  defaultOptions: [
+    { properties: DEFAULT_PROPERTIES, functions: DEFAULT_FUNCTIONS, allowedFiles: DEFAULT_ALLOWED_FILES },
+  ],
+  create(
+    context,
+    [{ properties = DEFAULT_PROPERTIES, functions = DEFAULT_FUNCTIONS, allowedFiles = DEFAULT_ALLOWED_FILES }],
+  ) {
+    if (isAllowedFile(context.filename, allowedFiles)) return {};
     const propertyNames = new Set(properties);
     const functionNames = new Set(functions);
 
