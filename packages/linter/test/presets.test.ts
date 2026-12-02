@@ -6,12 +6,14 @@ import { components as eslintComponents } from "../src/presets/eslint/components
 import { designSystem as eslintDesignSystem } from "../src/presets/eslint/design-system.ts";
 import { maintaining as eslintMaintaining } from "../src/presets/eslint/maintaining.ts";
 import { meta as eslintMeta } from "../src/presets/eslint/meta.ts";
+import { models as eslintModels } from "../src/presets/eslint/models.ts";
 import { naming as eslintNaming } from "../src/presets/eslint/naming.ts";
 import { types as eslintTypes } from "../src/presets/eslint/types.ts";
 import { components as oxlintComponents } from "../src/presets/oxlint/components.ts";
 import { designSystem as oxlintDesignSystem } from "../src/presets/oxlint/design-system.ts";
 import { maintaining as oxlintMaintaining } from "../src/presets/oxlint/maintaining.ts";
 import { meta as oxlintMeta } from "../src/presets/oxlint/meta.ts";
+import { models as oxlintModels } from "../src/presets/oxlint/models.ts";
 import { naming as oxlintNaming } from "../src/presets/oxlint/naming.ts";
 import { types as oxlintTypes } from "../src/presets/oxlint/types.ts";
 
@@ -24,6 +26,7 @@ const oxlintPresets = {
   maintaining: oxlintMaintaining,
   meta: oxlintMeta,
   components: oxlintComponents,
+  models: oxlintModels,
   "design-system": oxlintDesignSystem,
 };
 
@@ -33,6 +36,7 @@ const eslintPresets = {
   maintaining: eslintMaintaining,
   meta: eslintMeta,
   components: eslintComponents,
+  models: eslintModels,
   "design-system": eslintDesignSystem,
 };
 
