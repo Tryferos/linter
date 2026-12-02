@@ -1,0 +1,80 @@
+import type { TSESTree } from "@typescript-eslint/utils";
+import { DEFAULT_COMPONENT_FOLDERS, getMainComponentName, isComponentFile } from "../../utils/component-files.ts";
+import { createRule } from "../../utils/create-rule.ts";
+import { DEFAULT_IGNORED_FOLDERS, foldersSchema } from "../../utils/folders.ts";
+import { getTopLevelFunctions } from "../../utils/top-level-declarations.ts";
+
+const DEFAULT_MAX_HELPER_LINES = 30;
+
+type Options = [{ componentFolders?: string[]; ignoredFolders?: string[]; maxHelperLines?: number }];
+type MessageIds = "mainFirst" | "smallHelpers";
+
+function countLines(node: TSESTree.Node): number {
+  return node.loc.end.line - node.loc.start.line + 1;
+}
+
+export const mainComponentFirst = createRule<Options, MessageIds>({
+  name: "main-component-first",
+  meta: {
+    type: "suggestion",
+    docs: {
+      category: "components",
+      description: "Require a component file to start with the exported component it is named after, and keep helpers small.",
+    },
+    messages: {
+      mainFirst: "Start the file with its exported component `{{component}}`. Helpers go after it.",
+      smallHelpers:
+        "`{{name}}` is {{lines}} lines. Helpers next to a component have at most {{max}} lines; move it to its own file.",
+    },
+    schema: [
+      {
+        type: "object",
+        properties: {
+          componentFolders: foldersSchema,
+          ignoredFolders: foldersSchema,
+          maxHelperLines: { type: "integer", minimum: 1 },
+        },
+        additionalProperties: false,
+      },
+    ],
+  },
+  defaultOptions: [
+    {
+      componentFolders: DEFAULT_COMPONENT_FOLDERS,
+      ignoredFolders: DEFAULT_IGNORED_FOLDERS,
+      maxHelperLines: DEFAULT_MAX_HELPER_LINES,
+    },
+  ],
+  create(
+    context,
+    [
+      {
+        componentFolders = DEFAULT_COMPONENT_FOLDERS,
+        ignoredFolders = DEFAULT_IGNORED_FOLDERS,
+        maxHelperLines = DEFAULT_MAX_HELPER_LINES,
+      },
+    ],
+  ) {
+    if (!isComponentFile(context.filename, { componentFolders, ignoredFolders })) return {};
+    const component = getMainComponentName(context.filename);
+
+    return {
+      Program(program) {
+        const [first, ...helpers] = program.body.flatMap(getTopLevelFunctions);
+        if (first !== undefined && (first.name !== component || !first.exported)) {
+          context.report({ node: first.node, messageId: "mainFirst", data: { component } });
+        }
+        for (const { name, node, exported } of helpers) {
+          const isPartOfComponent = exported && name.startsWith(component);
+          const lines = countLines(node);
+          if (isPartOfComponent || lines <= maxHelperLines) continue;
+          context.report({
+            node,
+            messageId: "smallHelpers",
+            data: { name, lines: String(lines), max: String(maxHelperLines) },
+          });
+        }
+      },
+    };
+  },
+});

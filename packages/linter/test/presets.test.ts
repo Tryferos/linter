@@ -2,11 +2,13 @@ import { plugin as shadcn } from "@shadcn/lint";
 import { describe, expect, it } from "vitest";
 import { plugin as tstr } from "../src/index.ts";
 import { rules } from "../src/rules/index.ts";
+import { components as eslintComponents } from "../src/presets/eslint/components.ts";
 import { designSystem as eslintDesignSystem } from "../src/presets/eslint/design-system.ts";
 import { maintaining as eslintMaintaining } from "../src/presets/eslint/maintaining.ts";
 import { meta as eslintMeta } from "../src/presets/eslint/meta.ts";
 import { naming as eslintNaming } from "../src/presets/eslint/naming.ts";
 import { types as eslintTypes } from "../src/presets/eslint/types.ts";
+import { components as oxlintComponents } from "../src/presets/oxlint/components.ts";
 import { designSystem as oxlintDesignSystem } from "../src/presets/oxlint/design-system.ts";
 import { maintaining as oxlintMaintaining } from "../src/presets/oxlint/maintaining.ts";
 import { meta as oxlintMeta } from "../src/presets/oxlint/meta.ts";
@@ -21,6 +23,7 @@ const oxlintPresets = {
   naming: oxlintNaming,
   maintaining: oxlintMaintaining,
   meta: oxlintMeta,
+  components: oxlintComponents,
   "design-system": oxlintDesignSystem,
 };
 
@@ -29,6 +32,7 @@ const eslintPresets = {
   naming: eslintNaming,
   maintaining: eslintMaintaining,
   meta: eslintMeta,
+  components: eslintComponents,
   "design-system": eslintDesignSystem,
 };
 

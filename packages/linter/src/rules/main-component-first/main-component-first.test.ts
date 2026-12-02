@@ -1,0 +1,65 @@
+import { runRuleCases } from "../../../test/run-rule-cases.ts";
+import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { mainComponentFirst } from "./main-component-first.ts";
+
+const filename = "src/components/Card.tsx";
+const mainFirst = { messageId: "mainFirst", data: { component: "Card" } } as const;
+const main = "export function Card() { return <Title />; }";
+
+function functionOfLines(declaration: string, lines: number): string {
+  return `${declaration} {${"\n".repeat(lines - 1)}}`;
+}
+
+function smallHelpers(name: string, lines: number, max: number) {
+  return { messageId: "smallHelpers", data: { name, lines: String(lines), max: String(max) } } as const;
+}
+
+const cases: RuleCasesFor<typeof mainComponentFirst> = {
+  valid: [
+    { filename, code: `${main}\nfunction Title() { return <h2 />; }` },
+    { filename, code: "export const Card = () => <div />;" },
+    { filename, code: "export default function Card() { return <div />; }" },
+    { filename, code: `type Props = { title: string };\nconst gap = 4;\n${main}` },
+    { filename, code: "export const gap = 4;" },
+    { filename: "src/components/Card.shared.tsx", code: main },
+    { filename, code: `${main}\n${functionOfLines("function format()", 30)}` },
+    { filename, code: `${main}\n${functionOfLines("export function CardTitle()", 31)}` },
+    { filename: "src/pages/Card.tsx", code: "function Title() {}" },
+    { filename: "src/components/card.ts", code: "function format() {}" },
+    { filename: "src/my-components/Card.tsx", code: "function Title() {}" },
+    { filename, code: "function Title() {}", options: [{ componentFolders: ["views"] }] },
+    { filename: "src/components/ui/button.tsx", code: "function Title() {}" },
+    { filename: "src/components/ui/button.tsx", code: "function Title() {}", options: [{ componentFolders: ["components"] }] },
+    { filename: "src/components/legacy/button.tsx", code: "function Title() {}", options: [{ ignoredFolders: ["components/legacy"] }] },
+  ],
+  invalid: [
+    {
+      filename: "src/components/ui/button.tsx",
+      code: "function Title() {}",
+      options: [{ ignoredFolders: [] }],
+      errors: [{ ...mainFirst, data: { component: "button" } }],
+    },
+    { filename, code: `function Title() { return <h2 />; }\n${main}`, errors: [mainFirst] },
+    { filename, code: "function Card() { return <div />; }\nexport { Card };", errors: [mainFirst] },
+    { filename, code: "export const Title = () => <h2 />;", errors: [mainFirst] },
+    { filename: "components/Card.tsx", code: "function Title() {}", errors: [mainFirst] },
+    { filename: "src\\components\\Card.tsx", code: "function Title() {}", errors: [mainFirst] },
+    { filename, code: `${main}\n${functionOfLines("function format()", 31)}`, errors: [smallHelpers("format", 31, 30)] },
+    { filename, code: `${main}\n${functionOfLines("function CardTitle()", 31)}`, errors: [smallHelpers("CardTitle", 31, 30)] },
+    { filename, code: `${main}\n${functionOfLines("export const format = () =>", 31)}`, errors: [smallHelpers("format", 31, 30)] },
+    {
+      filename,
+      code: `${main}\n${functionOfLines("function format()", 3)}`,
+      options: [{ maxHelperLines: 2 }],
+      errors: [smallHelpers("format", 3, 2)],
+    },
+    {
+      filename: "src/ui/views/Card.tsx",
+      code: `${main}\n${functionOfLines("function format()", 31)}`,
+      options: [{ componentFolders: ["ui/views"] }],
+      errors: [smallHelpers("format", 31, 30)],
+    },
+  ],
+};
+
+runRuleCases("main-component-first", mainComponentFirst, cases);

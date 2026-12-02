@@ -19,6 +19,7 @@ Each preset covers one concern. Extend the ones you want; anything you don't imp
 | `naming` | `identifier-casing` | none |
 | `maintaining` | `no-literal-http-status`, `no-literal-duration`, `no-process-env`, `no-raw-fetch` | none |
 | `meta` | `root-config-without-rules` | none |
+| `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators` | none |
 | `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `scroll-area-only` | `@shadcn/lint` |
 
 ### oxlint
@@ -30,9 +31,10 @@ import types from "@tstr/linter/oxlint/types";
 import naming from "@tstr/linter/oxlint/naming";
 import maintaining from "@tstr/linter/oxlint/maintaining";
 import meta from "@tstr/linter/oxlint/meta";
+import components from "@tstr/linter/oxlint/components";
 import designSystem from "@tstr/linter/oxlint/design-system";
 
-export default defineConfig({ extends: [types, naming, maintaining, meta, designSystem] });
+export default defineConfig({ extends: [types, naming, maintaining, meta, components, designSystem] });
 ```
 
 ### ESLint
@@ -44,6 +46,7 @@ import types from "@tstr/linter/eslint/types";
 import naming from "@tstr/linter/eslint/naming";
 import maintaining from "@tstr/linter/eslint/maintaining";
 import meta from "@tstr/linter/eslint/meta";
+import components from "@tstr/linter/eslint/components";
 import designSystem from "@tstr/linter/eslint/design-system";
 
 export default [
@@ -52,6 +55,7 @@ export default [
   ...naming,
   ...maintaining,
   ...meta,
+  ...components,
   ...designSystem,
 ];
 ```
@@ -85,13 +89,16 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | Rule | Description | oxlint | ESLint |
 | ---- | ----------- | :----: | :----: |
 | [`identifier-casing`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/identifier-casing/identifier-casing.md) | Require camelCase or PascalCase for values, PascalCase for types | ✅ | ✅ |
+| [`main-component-first`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/main-component-first/main-component-first.md) | Start component files with the component they are named after; keep helpers small | ✅ | ✅ |
 | [`no-enum`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-enum/no-enum.md) | Disallow TypeScript enums; use `as const` objects or unions | ✅ | ✅ |
+| [`no-inline-type-operators`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-inline-type-operators/no-inline-type-operators.md) | Disallow conditional and mapped types in component files | ✅ | ✅ |
 | [`no-literal-duration`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-duration/no-literal-duration.md) | Disallow numeric duration literals; use shared named durations | ✅ | ✅ |
 | [`no-literal-http-status`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-http-status/no-literal-http-status.md) | Disallow numeric HTTP status literals; use shared named constants | ✅ | ✅ |
 | [`no-process-env`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-process-env/no-process-env.md) | Disallow `process.env` / `import.meta.env` outside the environment module | ✅ | ✅ |
 | [`no-raw-fetch`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-raw-fetch/no-raw-fetch.md) | Disallow global `fetch` outside the API client module | ✅ | ✅ |
 | [`no-type-casts`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-type-casts/no-type-casts.md) | Disallow `as` / `<T>` type assertions | ✅ | ✅ |
 | [`no-utility-types`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-utility-types/no-utility-types.md) | Disallow TypeScript utility types; declare explicit types | ✅ | ✅ |
+| [`props-above-component`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/props-above-component/props-above-component.md) | Destructure component props, with their named type directly above | ✅ | ✅ |
 | [`root-config-without-rules`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/root-config-without-rules/root-config-without-rules.md) | Disallow inline rules in the root lint config; extend intent-named files | ✅ | ✅ |
 | [`scroll-area-only`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/scroll-area-only/scroll-area-only.md) | Disallow `overflow-auto` / `overflow-scroll` classes; use the scroll area component | ✅ | ✅ |
 

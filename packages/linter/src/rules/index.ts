@@ -1,23 +1,29 @@
 import { identifierCasing } from "./identifier-casing/identifier-casing.ts";
+import { mainComponentFirst } from "./main-component-first/main-component-first.ts";
 import { noEnum } from "./no-enum/no-enum.ts";
+import { noInlineTypeOperators } from "./no-inline-type-operators/no-inline-type-operators.ts";
 import { noLiteralDuration } from "./no-literal-duration/no-literal-duration.ts";
 import { noLiteralHttpStatus } from "./no-literal-http-status/no-literal-http-status.ts";
 import { noProcessEnv } from "./no-process-env/no-process-env.ts";
 import { noRawFetch } from "./no-raw-fetch/no-raw-fetch.ts";
 import { noTypeCasts } from "./no-type-casts/no-type-casts.ts";
 import { noUtilityTypes } from "./no-utility-types/no-utility-types.ts";
+import { propsAboveComponent } from "./props-above-component/props-above-component.ts";
 import { rootConfigWithoutRules } from "./root-config-without-rules/root-config-without-rules.ts";
 import { scrollAreaOnly } from "./scroll-area-only/scroll-area-only.ts";
 
 export const rules = {
   "identifier-casing": identifierCasing,
+  "main-component-first": mainComponentFirst,
   "no-enum": noEnum,
+  "no-inline-type-operators": noInlineTypeOperators,
   "no-literal-duration": noLiteralDuration,
   "no-literal-http-status": noLiteralHttpStatus,
   "no-process-env": noProcessEnv,
   "no-raw-fetch": noRawFetch,
   "no-type-casts": noTypeCasts,
   "no-utility-types": noUtilityTypes,
+  "props-above-component": propsAboveComponent,
   "root-config-without-rules": rootConfigWithoutRules,
   "scroll-area-only": scrollAreaOnly,
 };
