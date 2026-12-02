@@ -1,5 +1,11 @@
 # @tstr/linter
 
+## 0.3.1
+
+### Patch Changes
+
+- [`894a58d`](https://github.com/Tryferos/linter/commit/894a58df888186544a5f6e61e5ec67a681c5f478) Thanks [@Tryferos](https://github.com/Tryferos)! - Stop the `strict-types` preset from requiring `Record`, which the `types` preset bans. `consistent-indexed-object-style` is now left to the project.
+
 ## 0.3.0
 
 ### Minor Changes
