@@ -1,5 +1,11 @@
 # @tstr/linter
 
+## 0.4.0
+
+### Minor Changes
+
+- [`f3c6564`](https://github.com/Tryferos/linter/commit/f3c656402db5f64035c023bdd696c93f16389dc3) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `structure` preset for oxlint and ESLint with the `file-kind-placement`, `concern-folder-size`, `single-use-file-grouping` and `shared-component-names` rules. They check where files live and how they are named inside `src`; change the folder with `sourceRoot`.
+
 ## 0.3.1
 
 ### Patch Changes
