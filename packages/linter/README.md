@@ -22,7 +22,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators` | none |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
 | `structure` | `file-kind-placement`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names` | none |
-| `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `icon-size-classes`, `scroll-area-only` | `@shadcn/lint` |
+| `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `icon-button-tooltip`, `icon-size-classes`, `scroll-area-only` | `@shadcn/lint` |
 
 These presets only configure built-in and third-party rules:
 
@@ -102,7 +102,7 @@ maintaining({
 | `meta` | `root-config-without-rules` |
 | `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component` |
 | `structure` | `concern-folder-size`, `file-kind-placement`, `shared-component-names`, `single-use-file-grouping` |
-| `design-system` | `icon-size-classes`, `scroll-area-only` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
+| `design-system` | `icon-button-tooltip`, `icon-size-classes`, `scroll-area-only` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
 | `modular-code` | `maxComplexity`, `maxDepth`, `maxNestedCallbacks`, `maxParams`, `maxLinesPerFile`, `maxLinesPerFunction` |
 | `named-values` | `ignore`, the numbers allowed without a name |
 
@@ -142,6 +142,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | ---- | ----------- | :----: | :----: |
 | [`concern-folder-size`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/concern-folder-size/concern-folder-size.md) | Require at least two files in a concern folder | ✅ | ✅ |
 | [`file-kind-placement`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/file-kind-placement/file-kind-placement.md) | Keep components, hooks, functions and values in the folder of their kind | ✅ | ✅ |
+| [`icon-button-tooltip`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/icon-button-tooltip/icon-button-tooltip.md) | Require a tooltip on buttons that show an icon without text | ✅ | ✅ |
 | [`icon-size-classes`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/icon-size-classes/icon-size-classes.md) | Disallow the `size` prop on icons; use a `size-*` class | ✅ | ✅ |
 | [`identifier-casing`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/identifier-casing/identifier-casing.md) | Require camelCase or PascalCase for values, PascalCase for types | ✅ | ✅ |
 | [`main-component-first`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/main-component-first/main-component-first.md) | Start component files with the component they are named after; keep helpers small | ✅ | ✅ |

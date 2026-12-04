@@ -1,5 +1,6 @@
 import { concernFolderSize } from "./concern-folder-size/concern-folder-size.ts";
 import { fileKindPlacement } from "./file-kind-placement/file-kind-placement.ts";
+import { iconButtonTooltip } from "./icon-button-tooltip/icon-button-tooltip.ts";
 import { iconSizeClasses } from "./icon-size-classes/icon-size-classes.ts";
 import { identifierCasing } from "./identifier-casing/identifier-casing.ts";
 import { mainComponentFirst } from "./main-component-first/main-component-first.ts";
@@ -22,6 +23,7 @@ import { singleUseFileGrouping } from "./single-use-file-grouping/single-use-fil
 export const rules = {
   "concern-folder-size": concernFolderSize,
   "file-kind-placement": fileKindPlacement,
+  "icon-button-tooltip": iconButtonTooltip,
   "icon-size-classes": iconSizeClasses,
   "identifier-casing": identifierCasing,
   "main-component-first": mainComponentFirst,

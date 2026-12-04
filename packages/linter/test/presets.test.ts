@@ -82,6 +82,7 @@ describe("intent presets", () => {
 describe("design-system preset", () => {
   const designSystemRules = [
     ...Object.keys(shadcn.rules).map((name) => `${SHADCN_PREFIX}${name}`),
+    "tstr/icon-button-tooltip",
     "tstr/icon-size-classes",
     "tstr/scroll-area-only",
   ].toSorted();

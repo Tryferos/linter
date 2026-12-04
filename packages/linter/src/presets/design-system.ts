@@ -1,3 +1,4 @@
+import type { IconButtonTooltipOptions } from "../rules/icon-button-tooltip/icon-button-tooltip.ts";
 import type { IconSizeClassesOptions } from "../rules/icon-size-classes/icon-size-classes.ts";
 import type { ScrollAreaOnlyOptions } from "../rules/scroll-area-only/scroll-area-only.ts";
 import type {
@@ -17,13 +18,15 @@ export interface DesignSystemOptions {
   "no-inline-styles"?: NoInlineStylesOptions;
   "no-unknown-classes"?: NoUnknownClassesOptions;
   "require-static-classes"?: RequireStaticClassesOptions;
+  "icon-button-tooltip"?: IconButtonTooltipOptions;
   "icon-size-classes"?: IconSizeClassesOptions;
   "scroll-area-only"?: ScrollAreaOnlyOptions;
 }
 
 /**
  * WHAT: Keeps colors, sizes and spacing on the Tailwind theme, leaves the look of UI components to the components
- * themselves, sizes icons with classes, and scrolls through the scroll area component.
+ * themselves, sizes icons with classes, explains icon-only buttons with a tooltip, and scrolls through the
+ * scroll area component.
  *
  * WHY: Pages that pick their own one-off values drift away from the design system, and a theme change no longer
  * reaches them.
@@ -36,6 +39,7 @@ export function designSystemRules(options: DesignSystemOptions = {}): PresetRule
     "shadcn/no-inline-styles": withOptions(options["no-inline-styles"]),
     "shadcn/no-unknown-classes": withOptions(options["no-unknown-classes"]),
     "shadcn/require-static-classes": withOptions(options["require-static-classes"]),
+    "tstr/icon-button-tooltip": withOptions(options["icon-button-tooltip"]),
     "tstr/icon-size-classes": withOptions(options["icon-size-classes"]),
     "tstr/scroll-area-only": withOptions(options["scroll-area-only"]),
   };
