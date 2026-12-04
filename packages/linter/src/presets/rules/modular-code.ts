@@ -2,7 +2,7 @@ import type { PresetRules } from "../preset-rules.ts";
 
 export interface ModularCodeOptions {
   /**
-   * Cyclomatic and cognitive complexity of a function. A `switch` counts as 1, however many cases it has.
+   * Cognitive complexity of a function. A `switch` counts as 1, however many cases it has.
    * @default 10
    */
   maxComplexity?: number;
@@ -42,7 +42,6 @@ export function modularCodeRules({
   maxLinesPerFunction = 100,
 }: ModularCodeOptions = {}): PresetRules {
   return {
-    complexity: ["error", { max: maxComplexity, variant: "modified" }],
     "sonarjs/cognitive-complexity": ["error", maxComplexity],
     "max-depth": ["error", maxDepth],
     "max-nested-callbacks": ["error", maxNestedCallbacks],
