@@ -9,6 +9,12 @@ export interface ComponentsOptions {
   "props-above-component"?: PropsAboveComponentOptions;
 }
 
+/**
+ * WHAT: Puts a file's main component first, with its named props type directly above it, and keeps helpers small and
+ * type logic out of component files.
+ *
+ * WHY: A component file reads top to bottom: what it takes, what it renders, then the details.
+ */
 export function componentsRules(options: ComponentsOptions = {}): PresetRules {
   return {
     "tstr/main-component-first": withOptions(options["main-component-first"]),

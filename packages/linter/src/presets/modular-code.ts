@@ -33,6 +33,12 @@ export interface ModularCodeOptions {
   maxLinesPerFunction?: number;
 }
 
+/**
+ * WHAT: Limits complexity, nesting, parameters and length, and bans nested ternaries, `else` after `return` and
+ * parameter reassignment.
+ *
+ * WHY: Small, flat functions can be understood, tested and changed one at a time.
+ */
 export function modularCodeRules({
   maxComplexity = 10,
   maxDepth = 3,

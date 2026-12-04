@@ -19,6 +19,13 @@ export interface DesignSystemOptions {
   "scroll-area-only"?: ScrollAreaOnlyOptions;
 }
 
+/**
+ * WHAT: Keeps colors, sizes and spacing on the Tailwind theme, leaves the look of UI components to the components
+ * themselves, and scrolls through the scroll area component.
+ *
+ * WHY: Pages that pick their own one-off values drift away from the design system, and a theme change no longer
+ * reaches them.
+ */
 export function designSystemRules(options: DesignSystemOptions = {}): PresetRules {
   return {
     "shadcn/no-restyle": withOptions(options["no-restyle"]),

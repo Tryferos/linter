@@ -7,6 +7,12 @@ export interface TypesOptions {
   "no-utility-types"?: NoUtilityTypesOptions;
 }
 
+/**
+ * WHAT: Bans type casts, utility types and enums.
+ *
+ * WHY: Casts silence the compiler, utility types hide the shape the reader is looking for, and enums add runtime code
+ * that plain types don't need.
+ */
 export function typesRules(options: TypesOptions = {}): PresetRules {
   return {
     "tstr/no-enum": "error",

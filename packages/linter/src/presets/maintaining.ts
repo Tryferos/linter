@@ -11,6 +11,12 @@ export interface MaintainingOptions {
   "no-raw-fetch"?: NoRawFetchOptions;
 }
 
+/**
+ * WHAT: Requires names for HTTP statuses and durations, and one module each for environment variables and `fetch`
+ * calls.
+ *
+ * WHY: Values and access points scattered over the code drift apart, and changing one means finding them all.
+ */
 export function maintainingRules(options: MaintainingOptions = {}): PresetRules {
   return {
     "tstr/no-literal-duration": withOptions(options["no-literal-duration"]),

@@ -11,6 +11,12 @@ export interface StructureOptions {
   "single-use-file-grouping"?: SingleUseFileGroupingOptions;
 }
 
+/**
+ * WHAT: Requires code to live in the folder of its kind, files with one concern to share a folder, and shared
+ * components to be marked in their file name.
+ *
+ * WHY: A predictable layout shows where a file is, where a new one goes and who a change affects.
+ */
 export function structureRules(options: StructureOptions = {}): PresetRules {
   return {
     "tstr/concern-folder-size": withOptions(options["concern-folder-size"]),

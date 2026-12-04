@@ -4,6 +4,12 @@ import { TYPESCRIPT_FILES } from "../typescript-files.ts";
 
 const typescriptEslintPresets = [...tseslint.configs.strictTypeChecked, ...tseslint.configs.stylisticTypeChecked];
 
+/**
+ * WHAT: Turns on typescript-eslint's strict and stylistic type-aware rules, and bans unsafe type assertions and
+ * `void` expressions.
+ *
+ * WHY: `any`, unsafe assertions and unhandled promises get past the compiler and only fail at runtime.
+ */
 export function strictTypes(): Linter.Config[] {
   return [
     ...typescriptEslintPresets.map((config) => ({ ...config, files: TYPESCRIPT_FILES })),
