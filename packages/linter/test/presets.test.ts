@@ -82,15 +82,16 @@ describe("intent presets", () => {
 describe("design-system preset", () => {
   const designSystemRules = [
     ...Object.keys(shadcn.rules).map((name) => `${SHADCN_PREFIX}${name}`),
+    "tstr/icon-size-classes",
     "tstr/scroll-area-only",
   ].toSorted();
 
-  it("enables every @shadcn/lint rule and scroll-area-only in oxlint", () => {
+  it("enables every @shadcn/lint rule and the design-system tstr rules in oxlint", () => {
     expect(Object.keys(oxlintDesignSystem().rules ?? {}).toSorted()).toEqual(designSystemRules);
     expect(oxlintDesignSystem().jsPlugins).toContain("@shadcn/lint");
   });
 
-  it("enables every @shadcn/lint rule and scroll-area-only in ESLint", () => {
+  it("enables every @shadcn/lint rule and the design-system tstr rules in ESLint", () => {
     expect(Object.keys(eslintDesignSystem()[0]?.rules ?? {}).toSorted()).toEqual(designSystemRules);
     expect(eslintDesignSystem()[0]?.plugins?.["shadcn"]).toBe(shadcn);
   });
