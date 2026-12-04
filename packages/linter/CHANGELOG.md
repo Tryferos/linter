@@ -1,5 +1,15 @@
 # @tstr/linter
 
+## 0.5.0
+
+### Minor Changes
+
+- [`830fa92`](https://github.com/Tryferos/linter/commit/830fa9235b85196333faece81b87422ebbcf1842) Thanks [@Tryferos](https://github.com/Tryferos)! - **Breaking:** presets are now functions. Write `extends: [types()]` instead of `extends: [types]` in oxlint, and `...types()` instead of `...types` in ESLint.
+  
+  Presets accept typed options, such as `maintaining({ "no-literal-duration": { allowedFiles: ["motion.tokens.ts"] } })` and `modularCode({ maxParams: 4 })`.
+
+- [`fa539c2`](https://github.com/Tryferos/linter/commit/fa539c29186a933e3779af0ef13069503756d5df) Thanks [@Tryferos](https://github.com/Tryferos)! - `modular-code` no longer enables `complexity`. `sonarjs/cognitive-complexity` limits complexity alone, so a `switch` counts as 1 and `?.` and `??` count as 0.
+
 ## 0.4.0
 
 ### Minor Changes
