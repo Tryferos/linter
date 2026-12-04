@@ -1,5 +1,5 @@
 import type { Linter } from "eslint";
-import { type MaintainingOptions, maintainingRules } from "../../categories/maintaining.ts";
+import { type MaintainingOptions, maintainingRules } from "../../maintaining.ts";
 import { tstrPlugin } from "./tstr-plugin.ts";
 
 export type { MaintainingOptions };

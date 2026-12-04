@@ -1,5 +1,5 @@
 import type { OxlintConfig } from "oxlint";
-import { type ModularCodeOptions, modularCodeRules } from "../../categories/modular-code.ts";
+import { type ModularCodeOptions, modularCodeRules } from "../../modular-code.ts";
 
 export type { ModularCodeOptions };
 

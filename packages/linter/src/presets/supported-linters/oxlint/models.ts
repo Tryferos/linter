@@ -1,5 +1,5 @@
 import type { OxlintConfig } from "oxlint";
-import { modelsRules } from "../../categories/models.ts";
+import { modelsRules } from "../../models.ts";
 
 export function models(): OxlintConfig {
   return {

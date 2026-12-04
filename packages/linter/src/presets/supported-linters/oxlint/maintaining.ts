@@ -1,5 +1,5 @@
 import type { OxlintConfig } from "oxlint";
-import { type MaintainingOptions, maintainingRules } from "../../categories/maintaining.ts";
+import { type MaintainingOptions, maintainingRules } from "../../maintaining.ts";
 
 export type { MaintainingOptions };
 

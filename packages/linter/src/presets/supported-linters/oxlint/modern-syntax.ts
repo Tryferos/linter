@@ -1,5 +1,5 @@
 import type { OxlintConfig } from "oxlint";
-import { modernSyntaxRules } from "../../categories/modern-syntax.ts";
+import { modernSyntaxRules } from "../../modern-syntax.ts";
 
 export function modernSyntax(): OxlintConfig {
   return {

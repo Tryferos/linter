@@ -1,5 +1,5 @@
 import type { OxlintConfig } from "oxlint";
-import { type StructureOptions, structureRules } from "../../categories/structure.ts";
+import { type StructureOptions, structureRules } from "../../structure.ts";
 
 export type { StructureOptions };
 

@@ -1,9 +1,8 @@
-import type { NoLiteralDurationOptions } from "../../rules/no-literal-duration/no-literal-duration.ts";
-import type { NoLiteralHttpStatusOptions } from "../../rules/no-literal-http-status/no-literal-http-status.ts";
-import type { NoProcessEnvOptions } from "../../rules/no-process-env/no-process-env.ts";
-import type { NoRawFetchOptions } from "../../rules/no-raw-fetch/no-raw-fetch.ts";
-import type { PresetRules } from "../preset-rules.ts";
-import { withOptions } from "../with-options.ts";
+import type { NoLiteralDurationOptions } from "../rules/no-literal-duration/no-literal-duration.ts";
+import type { NoLiteralHttpStatusOptions } from "../rules/no-literal-http-status/no-literal-http-status.ts";
+import type { NoProcessEnvOptions } from "../rules/no-process-env/no-process-env.ts";
+import type { NoRawFetchOptions } from "../rules/no-raw-fetch/no-raw-fetch.ts";
+import { type PresetRules, withOptions } from "../utils/preset-rules.ts";
 
 export interface MaintainingOptions {
   "no-literal-duration"?: NoLiteralDurationOptions;

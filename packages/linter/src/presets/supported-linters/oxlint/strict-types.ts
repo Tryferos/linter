@@ -1,5 +1,5 @@
 import type { OxlintConfig } from "oxlint";
-import { TYPESCRIPT_FILES } from "../../typescript-files.ts";
+import { TYPESCRIPT_FILES } from "../typescript-files.ts";
 import { compilerCoveredRules, strictTypesRules } from "./strict-types-rules.ts";
 
 export function strictTypes(): OxlintConfig {

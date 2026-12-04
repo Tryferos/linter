@@ -1,4 +1,4 @@
-import type { PresetRules } from "../../preset-rules.ts";
+import type { PresetRules } from "../../../utils/preset-rules.ts";
 
 /** oxlint can't extend typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked`, so they are listed here. */
 export const strictTypesRules: PresetRules = {

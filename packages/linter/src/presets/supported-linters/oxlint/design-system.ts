@@ -1,5 +1,5 @@
 import type { OxlintConfig } from "oxlint";
-import { type DesignSystemOptions, designSystemRules } from "../../categories/design-system.ts";
+import { type DesignSystemOptions, designSystemRules } from "../../design-system.ts";
 
 export type { DesignSystemOptions };
 

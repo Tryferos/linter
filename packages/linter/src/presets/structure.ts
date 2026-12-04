@@ -1,9 +1,8 @@
-import type { ConcernFolderSizeOptions } from "../../rules/concern-folder-size/concern-folder-size.ts";
-import type { FileKindPlacementOptions } from "../../rules/file-kind-placement/file-kind-placement.ts";
-import type { SharedComponentNamesOptions } from "../../rules/shared-component-names/shared-component-names.ts";
-import type { SingleUseFileGroupingOptions } from "../../rules/single-use-file-grouping/single-use-file-grouping.ts";
-import type { PresetRules } from "../preset-rules.ts";
-import { withOptions } from "../with-options.ts";
+import type { ConcernFolderSizeOptions } from "../rules/concern-folder-size/concern-folder-size.ts";
+import type { FileKindPlacementOptions } from "../rules/file-kind-placement/file-kind-placement.ts";
+import type { SharedComponentNamesOptions } from "../rules/shared-component-names/shared-component-names.ts";
+import type { SingleUseFileGroupingOptions } from "../rules/single-use-file-grouping/single-use-file-grouping.ts";
+import { type PresetRules, withOptions } from "../utils/preset-rules.ts";
 
 export interface StructureOptions {
   "concern-folder-size"?: ConcernFolderSizeOptions;

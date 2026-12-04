@@ -1,5 +1,5 @@
 import type { OxlintConfig } from "oxlint";
-import { magicNumberOptions, type NamedValuesOptions } from "../../categories/named-values.ts";
+import { magicNumberOptions, type NamedValuesOptions } from "../../named-values.ts";
 
 export type { NamedValuesOptions };
 

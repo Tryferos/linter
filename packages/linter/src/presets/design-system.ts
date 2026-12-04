@@ -1,5 +1,4 @@
-import type { ScrollAreaOnlyOptions } from "../../rules/scroll-area-only/scroll-area-only.ts";
-import type { PresetRules } from "../preset-rules.ts";
+import type { ScrollAreaOnlyOptions } from "../rules/scroll-area-only/scroll-area-only.ts";
 import type {
   NoArbitraryValuesOptions,
   NoInlineStylesOptions,
@@ -7,8 +6,8 @@ import type {
   NoRestyleOptions,
   NoUnknownClassesOptions,
   RequireStaticClassesOptions,
-} from "../shadcn-options.ts";
-import { withOptions } from "../with-options.ts";
+} from "../utils/shadcn-options.ts";
+import { type PresetRules, withOptions } from "../utils/preset-rules.ts";
 
 export interface DesignSystemOptions {
   "no-restyle"?: NoRestyleOptions;

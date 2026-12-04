@@ -1,5 +1,5 @@
 import type { OxlintConfig } from "oxlint";
-import { namingRules } from "../../categories/naming.ts";
+import { namingRules } from "../../naming.ts";
 
 export function naming(): OxlintConfig {
   return {

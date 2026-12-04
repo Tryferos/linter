@@ -1,4 +1,4 @@
-import type { PresetRules } from "../preset-rules.ts";
+import type { PresetRules } from "../utils/preset-rules.ts";
 
 export const namingRules: PresetRules = {
   "tstr/identifier-casing": "error",

@@ -1,6 +1,6 @@
 import type { Linter } from "eslint";
 import unicorn from "eslint-plugin-unicorn";
-import { modernSyntaxRules } from "../../categories/modern-syntax.ts";
+import { modernSyntaxRules } from "../../modern-syntax.ts";
 
 export function modernSyntax(): Linter.Config[] {
   return [

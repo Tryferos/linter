@@ -1,5 +1,5 @@
 import type { Linter } from "eslint";
-import { modelsRules } from "../../categories/models.ts";
+import { modelsRules } from "../../models.ts";
 import { tstrPlugin } from "./tstr-plugin.ts";
 
 export function models(): Linter.Config[] {

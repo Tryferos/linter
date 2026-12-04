@@ -1,5 +1,5 @@
 import type { OxlintConfig } from "oxlint";
-import { reactCompilerRules } from "../../categories/react-compiler.ts";
+import { reactCompilerRules } from "../../react-compiler.ts";
 
 export function reactCompiler(): OxlintConfig {
   return {

@@ -1,5 +1,5 @@
 import type { Linter } from "eslint";
-import { type MetaOptions, metaRules } from "../../categories/meta.ts";
+import { type MetaOptions, metaRules } from "../../meta.ts";
 import { tstrPlugin } from "./tstr-plugin.ts";
 
 export type { MetaOptions };

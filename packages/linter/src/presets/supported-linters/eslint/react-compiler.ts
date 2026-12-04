@@ -1,5 +1,5 @@
 import type { Linter } from "eslint";
-import { reactCompilerRules } from "../../categories/react-compiler.ts";
+import { reactCompilerRules } from "../../react-compiler.ts";
 
 export function reactCompiler(): Linter.Config[] {
   return [
