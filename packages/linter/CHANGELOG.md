@@ -1,5 +1,13 @@
 # @tstr/linter
 
+## 0.6.0
+
+### Minor Changes
+
+- [`7f58c32`](https://github.com/Tryferos/linter/commit/7f58c328b2e08074a6ca334ee9bcb8315a2d9d17) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `icon-button-tooltip` rule to the `design-system` preset. It reports buttons that show an icon without text and have no tooltip. Name your own components with `buttons`, `tooltips` and `tooltipProp`.
+
+- [`c3da9ec`](https://github.com/Tryferos/linter/commit/c3da9ec655ec40dee2066c6e946612d1728460e4) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `icon-size-classes` rule to the `design-system` preset. It reports a `size` prop on icons, such as `<IconCheck size={20} />`. `IconButton` is skipped by default; change that with `ignoredComponents`.
+
 ## 0.5.0
 
 ### Minor Changes
