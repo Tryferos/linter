@@ -1,11 +1,11 @@
 import type { OxlintConfig } from "oxlint";
-import { magicNumberOptions, type NamedValuesOptions } from "../../named-values.ts";
+import { type NamedValuesOptions, namedValuesRules } from "../../named-values.ts";
 
 export type { NamedValuesOptions };
 
 export function namedValues(options?: NamedValuesOptions): OxlintConfig {
   return {
-    rules: { "no-magic-numbers": ["error", magicNumberOptions(options)] },
+    rules: namedValuesRules(options).oxlint,
   };
 }
 

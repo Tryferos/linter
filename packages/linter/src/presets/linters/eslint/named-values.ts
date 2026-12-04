@@ -1,6 +1,6 @@
 import type { Linter } from "eslint";
 import tseslint from "typescript-eslint";
-import { magicNumberOptions, type NamedValuesOptions } from "../../named-values.ts";
+import { type NamedValuesOptions, namedValuesRules } from "../../named-values.ts";
 
 export type { NamedValuesOptions };
 
@@ -9,7 +9,7 @@ export function namedValues(options?: NamedValuesOptions): Linter.Config[] {
     {
       name: "tstr/named-values",
       plugins: { "@typescript-eslint": tseslint.plugin },
-      rules: { "@typescript-eslint/no-magic-numbers": ["error", magicNumberOptions(options)] },
+      rules: namedValuesRules(options).eslint,
     },
   ];
 }

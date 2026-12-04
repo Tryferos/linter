@@ -17,7 +17,7 @@ import { modernSyntax as oxlintModernSyntax } from "../src/presets/linters/oxlin
 import { modularCode as oxlintModularCode } from "../src/presets/linters/oxlint/modular-code.ts";
 import { namedValues as oxlintNamedValues } from "../src/presets/linters/oxlint/named-values.ts";
 import { reactCompiler as oxlintReactCompiler } from "../src/presets/linters/oxlint/react-compiler.ts";
-import { compilerCoveredRules, strictTypesRules } from "../src/presets/linters/oxlint/strict-types-rules.ts";
+import { compilerCoveredRules, strictTypesRules } from "../src/presets/strict-types.ts";
 import { strictTypes as oxlintStrictTypes } from "../src/presets/linters/oxlint/strict-types.ts";
 
 interface PresetCase {
@@ -220,7 +220,7 @@ describe("strict-types rule list for oxlint", () => {
       .flatMap((config) => Object.keys(config.rules ?? {}))
       .map(baseName)
       .filter((rule) => !PROJECT_CHOICES.includes(rule) && !RULES_ONLY_OFF_IN_ESLINT.includes(rule));
-    const listed = Object.keys({ ...strictTypesRules, ...compilerCoveredRules }).map(baseName);
+    const listed = Object.keys({ ...strictTypesRules.oxlint, ...compilerCoveredRules }).map(baseName);
     expect(uniqueSorted(listed)).toEqual(uniqueSorted([...upstream, ...ADDED_RULES]));
   });
 });
