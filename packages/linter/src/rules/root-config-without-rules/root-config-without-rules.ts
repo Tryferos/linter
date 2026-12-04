@@ -16,7 +16,20 @@ const DEFAULT_CONFIG_FILES = [
 
 const DEFAULT_BANNED_KEYS: string[] = [];
 
-type Options = [{ configFiles?: string[]; bannedKeys?: string[] }];
+export type RootConfigWithoutRulesOptions = {
+  /**
+   * Names of the files treated as root configs.
+   * @default oxlint.config.{ts,mts,js,mjs}, eslint.config.{ts,mts,js,mjs}
+   */
+  configFiles?: string[];
+  /**
+   * More top-level config keys to report.
+   * @default []
+   */
+  bannedKeys?: string[];
+};
+
+type Options = [RootConfigWithoutRulesOptions];
 type MessageIds = "inlineRules" | "bannedKey";
 
 const namesSchema = { type: "array", items: { type: "string" }, uniqueItems: true } as const;

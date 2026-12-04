@@ -1,7 +1,15 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
 
-type Options = [{ allowConst?: boolean }];
+export type NoTypeCastsOptions = {
+  /**
+   * Allow `as const`.
+   * @default true
+   */
+  allowConst?: boolean;
+};
+
+type Options = [NoTypeCastsOptions];
 type MessageIds = "noTypeCast";
 
 function isConstAssertion(typeAnnotation: TSESTree.TypeNode): boolean {

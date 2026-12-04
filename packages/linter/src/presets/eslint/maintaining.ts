@@ -1,13 +1,17 @@
 import type { Linter } from "eslint";
-import { categoryRules } from "../category-rules.ts";
+import { type MaintainingOptions, maintainingRules } from "../rules/maintaining.ts";
 import { tstrPlugin } from "./tstr-plugin.ts";
 
-export const maintaining: Linter.Config[] = [
-  {
-    name: "tstr/maintaining",
-    plugins: { tstr: tstrPlugin },
-    rules: categoryRules("maintaining"),
-  },
-];
+export type { MaintainingOptions };
+
+export function maintaining(options?: MaintainingOptions): Linter.Config[] {
+  return [
+    {
+      name: "tstr/maintaining",
+      plugins: { tstr: tstrPlugin },
+      rules: maintainingRules(options),
+    },
+  ];
+}
 
 export default maintaining;

@@ -5,7 +5,15 @@ import { getMemberName } from "../../utils/static-name.ts";
 
 const DEFAULT_ALLOWED_FILES = ["environment.ts"];
 
-type Options = [{ allowedFiles?: string[] }];
+export type NoProcessEnvOptions = {
+  /**
+   * Files that may read the environment.
+   * @default ["environment.ts"]
+   */
+  allowedFiles?: string[];
+};
+
+type Options = [NoProcessEnvOptions];
 type MessageIds = "noProcessEnv";
 
 function isEnvSource(object: TSESTree.Expression): boolean {

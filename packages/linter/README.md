@@ -11,7 +11,7 @@ bun add -d @tstr/linter oxlint
 
 ## Presets
 
-Each preset covers one concern. Extend the ones you want; anything you don't import is never loaded.
+Each preset is a function that covers one concern. Extend the ones you want; anything you don't import is never loaded.
 
 | Preset | Enables | Extra install |
 | ------ | ------- | ------------- |
@@ -52,7 +52,9 @@ import models from "@tstr/linter/oxlint/models";
 import structure from "@tstr/linter/oxlint/structure";
 import designSystem from "@tstr/linter/oxlint/design-system";
 
-export default defineConfig({ extends: [types, naming, maintaining, meta, components, models, structure, designSystem] });
+export default defineConfig({
+  extends: [types(), naming(), maintaining(), meta(), components(), models(), structure(), designSystem()],
+});
 ```
 
 ### ESLint
@@ -71,23 +73,42 @@ import designSystem from "@tstr/linter/eslint/design-system";
 
 export default [
   { files: ["**/*.ts", "**/*.tsx"], languageOptions: { parser: tseslint.parser } },
-  ...types,
-  ...naming,
-  ...maintaining,
-  ...meta,
-  ...components,
-  ...models,
-  ...structure,
-  ...designSystem,
+  ...types(),
+  ...naming(),
+  ...maintaining(),
+  ...meta(),
+  ...components(),
+  ...models(),
+  ...structure(),
+  ...designSystem(),
 ];
 ```
 
-To change a rule's options, put an override in an intent-named file and extend it after the preset, so the root config stays rules-free (see [`root-config-without-rules`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/root-config-without-rules/root-config-without-rules.md)):
+### Options
+
+Pass a rule's options to its preset, under the rule's name. Everything you leave out keeps its default, and your editor lists what each preset accepts:
 
 ```ts
-// lint/environment.ts
-export const environment = { rules: { "tstr/no-process-env": ["error", { allowedFiles: ["src/config/env.ts"] }] } };
+maintaining({
+  "no-literal-duration": { allowedFiles: ["src/data/motion.tokens.ts"] },
+  "no-process-env": { allowedFiles: ["src/config/env.ts"] },
+});
 ```
+
+| Preset | Options |
+| ------ | ------- |
+| `types` | `no-type-casts`, `no-utility-types` |
+| `maintaining` | `no-literal-duration`, `no-literal-http-status`, `no-process-env`, `no-raw-fetch` |
+| `meta` | `root-config-without-rules` |
+| `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component` |
+| `structure` | `concern-folder-size`, `file-kind-placement`, `shared-component-names`, `single-use-file-grouping` |
+| `design-system` | `scroll-area-only` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
+| `modular-code` | `maxComplexity`, `maxDepth`, `maxNestedCallbacks`, `maxParams`, `maxLinesPerFile`, `maxLinesPerFunction` |
+| `named-values` | `ignore`, the numbers allowed without a name |
+
+The other presets take no options. Each rule's page below describes its own.
+
+### Overrides
 
 To relax a preset for some files, such as generated shadcn components, use `overrides` in oxlint or a config object with `files` in ESLint:
 
@@ -106,7 +127,7 @@ In oxlint, order and placement matter:
 ```ts
 // oxlint.config.ts
 export default defineConfig({
-  extends: [designSystem, designSystemOverrides],
+  extends: [designSystem(), uiComponents],
   settings: { shadcn: { ui: "@/components/ui" } },
 });
 ```

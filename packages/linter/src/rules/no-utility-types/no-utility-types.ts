@@ -3,7 +3,15 @@ import { createRule } from "../../utils/create-rule.ts";
 
 const DEFAULT_BANNED = ["Partial", "Required", "Pick", "Omit", "Readonly", "Record", "Exclude", "Extract"];
 
-type Options = [{ banned?: string[] }];
+export type NoUtilityTypesOptions = {
+  /**
+   * Utility types to report.
+   * @default ["Partial", "Required", "Pick", "Omit", "Readonly", "Record", "Exclude", "Extract"]
+   */
+  banned?: string[];
+};
+
+type Options = [NoUtilityTypesOptions];
 type MessageIds = "noUtilityType";
 
 export const noUtilityTypes = createRule<Options, MessageIds>({

@@ -1,9 +1,11 @@
 import type { OxlintConfig } from "oxlint";
-import { categoryRules } from "../category-rules.ts";
+import { namingRules } from "../rules/naming.ts";
 
-export const naming: OxlintConfig = {
-  jsPlugins: ["@tstr/linter"],
-  rules: categoryRules("naming"),
-};
+export function naming(): OxlintConfig {
+  return {
+    jsPlugins: ["@tstr/linter"],
+    rules: namingRules,
+  };
+}
 
 export default naming;

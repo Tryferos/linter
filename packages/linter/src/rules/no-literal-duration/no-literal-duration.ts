@@ -21,7 +21,25 @@ const DEFAULT_ALLOWED_FILES: string[] = [];
 const GLOBAL_OBJECTS = new Set(["globalThis", "window", "self"]);
 const DURATION_ARGUMENT_INDEX = 1;
 
-type Options = [{ properties?: string[]; functions?: string[]; allowedFiles?: string[] }];
+export type NoLiteralDurationOptions = {
+  /**
+   * Object keys and JSX props that hold a duration.
+   * @default ["duration", "delay", "timeout", "interval", "debounce", "throttle", "staleTime", "gcTime", "ttl", "maxAge"]
+   */
+  properties?: string[];
+  /**
+   * Functions whose second argument is a duration.
+   * @default ["setTimeout", "setInterval"]
+   */
+  functions?: string[];
+  /**
+   * Files that define the durations.
+   * @default []
+   */
+  allowedFiles?: string[];
+};
+
+type Options = [NoLiteralDurationOptions];
 type MessageIds = "noLiteralDuration";
 
 const namesSchema = { type: "array", items: { type: "string" }, uniqueItems: true } as const;

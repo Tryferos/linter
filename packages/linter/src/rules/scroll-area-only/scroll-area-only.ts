@@ -6,7 +6,25 @@ const DEFAULT_COMPONENT = "ScrollArea";
 const DEFAULT_IMPORT_PATH = "@/components/ui/scroll-area";
 const SCROLL_CLASS = /(^|\s|:)overflow-(x-|y-)?(auto|scroll)(?=\s|$)/;
 
-type Options = [{ ignoredFolders?: string[]; component?: string; importPath?: string }];
+export type ScrollAreaOnlyOptions = {
+  /**
+   * Folders that may use the classes.
+   * @default ["components/ui"]
+   */
+  ignoredFolders?: string[];
+  /**
+   * Component named in the message.
+   * @default "ScrollArea"
+   */
+  component?: string;
+  /**
+   * Import path named in the message.
+   * @default "@/components/ui/scroll-area"
+   */
+  importPath?: string;
+};
+
+type Options = [ScrollAreaOnlyOptions];
 type MessageIds = "useScrollArea";
 
 const nameSchema = { type: "string", minLength: 1 } as const;

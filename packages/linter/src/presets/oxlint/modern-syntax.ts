@@ -1,9 +1,11 @@
 import type { OxlintConfig } from "oxlint";
-import { modernSyntaxRules } from "../modern-syntax-rules.ts";
+import { modernSyntaxRules } from "../rules/modern-syntax.ts";
 
-export const modernSyntax: OxlintConfig = {
-  plugins: ["unicorn"],
-  rules: modernSyntaxRules,
-};
+export function modernSyntax(): OxlintConfig {
+  return {
+    plugins: ["unicorn"],
+    rules: modernSyntaxRules,
+  };
+}
 
 export default modernSyntax;

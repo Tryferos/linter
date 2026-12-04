@@ -1,9 +1,13 @@
 import type { OxlintConfig } from "oxlint";
-import { categoryRules } from "../category-rules.ts";
+import { type MetaOptions, metaRules } from "../rules/meta.ts";
 
-export const meta: OxlintConfig = {
-  jsPlugins: ["@tstr/linter"],
-  rules: categoryRules("meta"),
-};
+export type { MetaOptions };
+
+export function meta(options?: MetaOptions): OxlintConfig {
+  return {
+    jsPlugins: ["@tstr/linter"],
+    rules: metaRules(options),
+  };
+}
 
 export default meta;

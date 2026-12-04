@@ -6,7 +6,25 @@ import { getTopLevelFunctions } from "../../utils/top-level-declarations.ts";
 
 const DEFAULT_MAX_HELPER_LINES = 30;
 
-type Options = [{ componentFolders?: string[]; ignoredFolders?: string[]; maxHelperLines?: number }];
+export type MainComponentFirstOptions = {
+  /**
+   * Folders whose `.tsx` files are checked.
+   * @default ["components"]
+   */
+  componentFolders?: string[];
+  /**
+   * Folders to skip.
+   * @default ["components/ui"]
+   */
+  ignoredFolders?: string[];
+  /**
+   * Longest helper component allowed next to the main one.
+   * @default 30
+   */
+  maxHelperLines?: number;
+};
+
+type Options = [MainComponentFirstOptions];
 type MessageIds = "mainFirst" | "smallHelpers";
 
 function countLines(node: TSESTree.Node): number {

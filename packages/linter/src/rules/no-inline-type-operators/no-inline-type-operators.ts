@@ -3,7 +3,20 @@ import { DEFAULT_COMPONENT_FOLDERS, isComponentFile } from "../../utils/componen
 import { createRule } from "../../utils/create-rule.ts";
 import { DEFAULT_IGNORED_FOLDERS, foldersSchema } from "../../utils/folders.ts";
 
-type Options = [{ componentFolders?: string[]; ignoredFolders?: string[] }];
+export type NoInlineTypeOperatorsOptions = {
+  /**
+   * Folders whose `.tsx` files are checked.
+   * @default ["components"]
+   */
+  componentFolders?: string[];
+  /**
+   * Folders to skip.
+   * @default ["components/ui"]
+   */
+  ignoredFolders?: string[];
+};
+
+type Options = [NoInlineTypeOperatorsOptions];
 type MessageIds = "inlineTypeOperator";
 
 export const noInlineTypeOperators = createRule<Options, MessageIds>({

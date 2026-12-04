@@ -1,9 +1,13 @@
 import type { OxlintConfig } from "oxlint";
-import { categoryRules } from "../category-rules.ts";
+import { type ComponentsOptions, componentsRules } from "../rules/components.ts";
 
-export const components: OxlintConfig = {
-  jsPlugins: ["@tstr/linter"],
-  rules: categoryRules("components"),
-};
+export type { ComponentsOptions };
+
+export function components(options?: ComponentsOptions): OxlintConfig {
+  return {
+    jsPlugins: ["@tstr/linter"],
+    rules: componentsRules(options),
+  };
+}
 
 export default components;

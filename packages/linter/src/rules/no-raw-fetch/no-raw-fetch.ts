@@ -6,7 +6,15 @@ import { getMemberName } from "../../utils/static-name.ts";
 const DEFAULT_ALLOWED_FILES = ["api-client.ts"];
 const GLOBAL_OBJECTS = new Set(["globalThis", "window", "self"]);
 
-type Options = [{ allowedFiles?: string[] }];
+export type NoRawFetchOptions = {
+  /**
+   * Files that may call `fetch`.
+   * @default ["api-client.ts"]
+   */
+  allowedFiles?: string[];
+};
+
+type Options = [NoRawFetchOptions];
 type MessageIds = "noRawFetch";
 
 function isGlobalFetch(callee: TSESTree.Expression): boolean {

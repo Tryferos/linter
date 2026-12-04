@@ -9,7 +9,30 @@ const SHARED_SUFFIX = ".shared.tsx";
 const MIN_SHARED_IMPORTERS = 2;
 const DEFAULT_IGNORED_FOLDERS = ["components/ui", "components/shared"];
 
-type Options = [{ sourceRoot?: string; aliases?: Aliases; componentFolders?: string[]; ignoredFolders?: string[] }];
+export type SharedComponentNamesOptions = {
+  /**
+   * Folder to check, relative to where the linter runs.
+   * @default "src"
+   */
+  sourceRoot?: string;
+  /**
+   * Import prefixes mapped to folders, like `paths` in `tsconfig.json`.
+   * @default `@/` points to `sourceRoot`
+   */
+  aliases?: Aliases;
+  /**
+   * Folders whose `.tsx` files are checked.
+   * @default ["components"]
+   */
+  componentFolders?: string[];
+  /**
+   * Folders to skip.
+   * @default ["components/ui", "components/shared"]
+   */
+  ignoredFolders?: string[];
+};
+
+type Options = [SharedComponentNamesOptions];
 type MessageIds = "markShared" | "unmarkShared";
 
 export const sharedComponentNames = createRule<Options, MessageIds>({

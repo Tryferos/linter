@@ -1,11 +1,13 @@
 import type { Linter } from "eslint";
-import { reactCompilerRules } from "../react-compiler-rules.ts";
+import { reactCompilerRules } from "../rules/react-compiler.ts";
 
-export const reactCompiler: Linter.Config[] = [
-  {
-    name: "tstr/react-compiler",
-    rules: reactCompilerRules,
-  },
-];
+export function reactCompiler(): Linter.Config[] {
+  return [
+    {
+      name: "tstr/react-compiler",
+      rules: reactCompilerRules,
+    },
+  ];
+}
 
 export default reactCompiler;

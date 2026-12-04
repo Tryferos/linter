@@ -1,13 +1,15 @@
 import type { Linter } from "eslint";
 import unicorn from "eslint-plugin-unicorn";
-import { modernSyntaxRules } from "../modern-syntax-rules.ts";
+import { modernSyntaxRules } from "../rules/modern-syntax.ts";
 
-export const modernSyntax: Linter.Config[] = [
-  {
-    name: "tstr/modern-syntax",
-    plugins: { unicorn },
-    rules: modernSyntaxRules,
-  },
-];
+export function modernSyntax(): Linter.Config[] {
+  return [
+    {
+      name: "tstr/modern-syntax",
+      plugins: { unicorn },
+      rules: modernSyntaxRules,
+    },
+  ];
+}
 
 export default modernSyntax;

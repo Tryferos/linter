@@ -1,9 +1,13 @@
 import type { OxlintConfig } from "oxlint";
-import { categoryRules } from "../category-rules.ts";
+import { type MaintainingOptions, maintainingRules } from "../rules/maintaining.ts";
 
-export const maintaining: OxlintConfig = {
-  jsPlugins: ["@tstr/linter"],
-  rules: categoryRules("maintaining"),
-};
+export type { MaintainingOptions };
+
+export function maintaining(options?: MaintainingOptions): OxlintConfig {
+  return {
+    jsPlugins: ["@tstr/linter"],
+    rules: maintainingRules(options),
+  };
+}
 
 export default maintaining;

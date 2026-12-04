@@ -1,9 +1,13 @@
 import type { OxlintConfig } from "oxlint";
-import { categoryRules } from "../category-rules.ts";
+import { type StructureOptions, structureRules } from "../rules/structure.ts";
 
-export const structure: OxlintConfig = {
-  jsPlugins: ["@tstr/linter"],
-  rules: categoryRules("structure"),
-};
+export type { StructureOptions };
+
+export function structure(options?: StructureOptions): OxlintConfig {
+  return {
+    jsPlugins: ["@tstr/linter"],
+    rules: structureRules(options),
+  };
+}
 
 export default structure;

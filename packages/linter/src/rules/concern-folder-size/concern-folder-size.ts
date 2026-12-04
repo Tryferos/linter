@@ -12,7 +12,20 @@ import {
 
 const MIN_FILES = 2;
 
-type Options = [{ sourceRoot?: string; kindFolders?: string[] }];
+export type ConcernFolderSizeOptions = {
+  /**
+   * Folder to check, relative to where the linter runs.
+   * @default "src"
+   */
+  sourceRoot?: string;
+  /**
+   * Folders that group files by kind.
+   * @default ["actions", "components", "data", "errors", "hooks", "lib", "middleware", "models", "parsers", "providers", "queries", "schemas", "shared", "stores", "tables", "types", "ui", "utils"]
+   */
+  kindFolders?: string[];
+};
+
+type Options = [ConcernFolderSizeOptions];
 type MessageIds = "tooFew";
 
 function countFiles(folder: string): number {

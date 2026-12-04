@@ -36,8 +36,8 @@ const OXLINT_BIN = join(dirname(createRequire(import.meta.url).resolve("oxlint/p
 const presetCases: PresetCase[] = [
   {
     name: "strict-types",
-    oxlint: oxlintStrictTypes,
-    eslint: eslintStrictTypes,
+    oxlint: oxlintStrictTypes(),
+    eslint: eslintStrictTypes(),
     code: `
       type Props = { title: string };
       export interface Labels { [name: string]: string }
@@ -52,8 +52,8 @@ const presetCases: PresetCase[] = [
   },
   {
     name: "explicit-behavior",
-    oxlint: oxlintExplicitBehavior,
-    eslint: eslintExplicitBehavior,
+    oxlint: oxlintExplicitBehavior(),
+    eslint: eslintExplicitBehavior(),
     code: `
       export const isSame = (a: unknown, b: unknown) => a == b;
       export const save = <button>Save</button>;
@@ -64,8 +64,8 @@ const presetCases: PresetCase[] = [
   },
   {
     name: "modern-syntax",
-    oxlint: oxlintModernSyntax,
-    eslint: eslintModernSyntax,
+    oxlint: oxlintModernSyntax(),
+    eslint: eslintModernSyntax(),
     code: `
       const roles = ["admin", "editor", "author"];
       export const hasRole = (role: string) => roles.includes(role);
@@ -78,8 +78,8 @@ const presetCases: PresetCase[] = [
   },
   {
     name: "modular-code",
-    oxlint: oxlintModularCode,
-    eslint: eslintModularCode,
+    oxlint: oxlintModularCode(),
+    eslint: eslintModularCode(),
     code: `
       export function nested(a: boolean, b: boolean, c: boolean, d: boolean) {
         if (a) { if (b) { if (c) { if (d) { return a ? 1 : b ? 2 : 3; } } } }
@@ -96,8 +96,8 @@ const presetCases: PresetCase[] = [
   },
   {
     name: "named-values",
-    oxlint: oxlintNamedValues,
-    eslint: eslintNamedValues,
+    oxlint: oxlintNamedValues(),
+    eslint: eslintNamedValues(),
     code: `
       type Size = 2 | 4;
       const maxItems = 12;
@@ -108,9 +108,28 @@ const presetCases: PresetCase[] = [
     eslintRules: ["@typescript-eslint/no-magic-numbers"],
   },
   {
+    name: "modular-code with options",
+    oxlint: oxlintModularCode({ maxParams: 4 }),
+    eslint: eslintModularCode({ maxParams: 4 }),
+    code: `
+      export const four = (a: number, b: number, c: number, d: number) => [a, b, c, d];
+      export const nested = (a: boolean, b: boolean) => (a ? 1 : b ? 2 : 3);
+    `,
+    oxlintRules: ["eslint(no-nested-ternary)"],
+    eslintRules: ["no-nested-ternary"],
+  },
+  {
+    name: "named-values with options",
+    oxlint: oxlintNamedValues({ ignore: [42] }),
+    eslint: eslintNamedValues({ ignore: [42] }),
+    code: `export const isLong = (items: string[]) => items.length > 42;`,
+    oxlintRules: [],
+    eslintRules: [],
+  },
+  {
     name: "react-compiler",
-    oxlint: oxlintReactCompiler,
-    eslint: eslintReactCompiler,
+    oxlint: oxlintReactCompiler(),
+    eslint: eslintReactCompiler(),
     code: `import { useMemo, useState } from "react"; export const hooks = [useMemo, useState];`,
     oxlintRules: ["eslint(no-restricted-imports)"],
     eslintRules: ["no-restricted-imports"],

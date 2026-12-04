@@ -1,9 +1,13 @@
 import type { OxlintConfig } from "oxlint";
-import { designSystemRules } from "../design-system-rules.ts";
+import { type DesignSystemOptions, designSystemRules } from "../rules/design-system.ts";
 
-export const designSystem: OxlintConfig = {
-  jsPlugins: ["@shadcn/lint", "@tstr/linter"],
-  rules: designSystemRules,
-};
+export type { DesignSystemOptions };
+
+export function designSystem(options?: DesignSystemOptions): OxlintConfig {
+  return {
+    jsPlugins: ["@shadcn/lint", "@tstr/linter"],
+    rules: designSystemRules(options),
+  };
+}
 
 export default designSystem;

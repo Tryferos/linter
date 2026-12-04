@@ -6,7 +6,20 @@ import { getTopLevelFunctions, unwrapExport } from "../../utils/top-level-declar
 
 const COMPONENT_NAME = /^[A-Z]/;
 
-type Options = [{ componentFolders?: string[]; ignoredFolders?: string[] }];
+export type PropsAboveComponentOptions = {
+  /**
+   * Folders whose `.tsx` files are checked.
+   * @default ["components"]
+   */
+  componentFolders?: string[];
+  /**
+   * Folders to skip.
+   * @default ["components/ui"]
+   */
+  ignoredFolders?: string[];
+};
+
+type Options = [PropsAboveComponentOptions];
 type MessageIds = "destructure" | "namedType" | "typeAbove";
 
 function getTypeAliasName(statement: TSESTree.ProgramStatement | undefined): string | null {

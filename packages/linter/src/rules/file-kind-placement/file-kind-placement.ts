@@ -24,7 +24,26 @@ const DEFAULT_FOLDERS: KindFolders = { components: "components", hooks: "hooks",
 const COMPONENT_NAME = /^[A-Z]/;
 const HOOK_NAME = /^use[A-Z]/;
 
-type Options = [{ sourceRoot?: string; folders?: { components?: string; hooks?: string; lib?: string; data?: string } }];
+export type FileKindPlacementOptions = {
+  /**
+   * Folder to check, relative to where the linter runs.
+   * @default "src"
+   */
+  sourceRoot?: string;
+  /** Folder name for each kind. */
+  folders?: {
+    /** @default "components" */
+    components?: string;
+    /** @default "hooks" */
+    hooks?: string;
+    /** @default "lib" */
+    lib?: string;
+    /** @default "data" */
+    data?: string;
+  };
+};
+
+type Options = [FileKindPlacementOptions];
 type MessageIds = "misplacedExport" | "componentsNeedJsx";
 
 const folderSchema = { type: "string", minLength: 1 } as const;

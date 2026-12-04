@@ -23,25 +23,25 @@ const SHADCN_PREFIX = "shadcn/";
 const TSTR_PREFIX = "tstr/";
 
 const oxlintPresets = {
-  types: oxlintTypes,
-  naming: oxlintNaming,
-  maintaining: oxlintMaintaining,
-  meta: oxlintMeta,
-  components: oxlintComponents,
-  models: oxlintModels,
-  structure: oxlintStructure,
-  "design-system": oxlintDesignSystem,
+  types: oxlintTypes(),
+  naming: oxlintNaming(),
+  maintaining: oxlintMaintaining(),
+  meta: oxlintMeta(),
+  components: oxlintComponents(),
+  models: oxlintModels(),
+  structure: oxlintStructure(),
+  "design-system": oxlintDesignSystem(),
 };
 
 const eslintPresets = {
-  types: eslintTypes,
-  naming: eslintNaming,
-  maintaining: eslintMaintaining,
-  meta: eslintMeta,
-  components: eslintComponents,
-  models: eslintModels,
-  structure: eslintStructure,
-  "design-system": eslintDesignSystem,
+  types: eslintTypes(),
+  naming: eslintNaming(),
+  maintaining: eslintMaintaining(),
+  meta: eslintMeta(),
+  components: eslintComponents(),
+  models: eslintModels(),
+  structure: eslintStructure(),
+  "design-system": eslintDesignSystem(),
 };
 
 function isTstrRule(name: string): boolean {
@@ -61,6 +61,14 @@ describe("intent presets", () => {
     expect(enabled.filter(isTstrRule).toSorted()).toEqual(allRules);
   });
 
+  it("enable each tstr rule in the preset of its category", () => {
+    const enabled = Object.entries(oxlintPresets).flatMap(([name, preset]) =>
+      Object.keys(preset.rules ?? {}).filter(isTstrRule).map((rule) => [rule, name]),
+    );
+    const categories = Object.entries(rules).map(([name, rule]) => [`${TSTR_PREFIX}${name}`, rule.meta.docs?.category]);
+    expect(Object.fromEntries(enabled)).toEqual(Object.fromEntries(categories));
+  });
+
   it.each(Object.entries(oxlintPresets))("load the tstr plugin in oxlint %s", (_, preset) => {
     expect(preset.jsPlugins).toContain("@tstr/linter");
   });
@@ -78,12 +86,31 @@ describe("design-system preset", () => {
   ].toSorted();
 
   it("enables every @shadcn/lint rule and scroll-area-only in oxlint", () => {
-    expect(Object.keys(oxlintDesignSystem.rules ?? {}).toSorted()).toEqual(designSystemRules);
-    expect(oxlintDesignSystem.jsPlugins).toContain("@shadcn/lint");
+    expect(Object.keys(oxlintDesignSystem().rules ?? {}).toSorted()).toEqual(designSystemRules);
+    expect(oxlintDesignSystem().jsPlugins).toContain("@shadcn/lint");
   });
 
   it("enables every @shadcn/lint rule and scroll-area-only in ESLint", () => {
-    expect(Object.keys(eslintDesignSystem[0]?.rules ?? {}).toSorted()).toEqual(designSystemRules);
-    expect(eslintDesignSystem[0]?.plugins?.["shadcn"]).toBe(shadcn);
+    expect(Object.keys(eslintDesignSystem()[0]?.rules ?? {}).toSorted()).toEqual(designSystemRules);
+    expect(eslintDesignSystem()[0]?.plugins?.["shadcn"]).toBe(shadcn);
+  });
+});
+
+describe("preset options", () => {
+  const durationOptions = { allowedFiles: ["motion.tokens.ts"] };
+  const restyleOptions = { allow: ["layout"], contracts: [{ pattern: "^Row$", message: { spacing: "Use gap." } }] };
+
+  it("reach their rule and leave the others on their defaults", () => {
+    const expected = { "tstr/no-literal-duration": ["error", durationOptions], "tstr/no-raw-fetch": "error" };
+    const options = { "no-literal-duration": durationOptions };
+    expect(oxlintMaintaining(options).rules).toMatchObject(expected);
+    expect(eslintMaintaining(options)[0]?.rules).toMatchObject(expected);
+  });
+
+  it("reach @shadcn/lint rules", () => {
+    const expected = { "shadcn/no-restyle": ["error", restyleOptions], "shadcn/no-raw-colors": "error" };
+    const options = { "no-restyle": restyleOptions };
+    expect(oxlintDesignSystem(options).rules).toMatchObject(expected);
+    expect(eslintDesignSystem(options)[0]?.rules).toMatchObject(expected);
   });
 });

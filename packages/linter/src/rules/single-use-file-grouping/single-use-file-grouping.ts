@@ -4,7 +4,30 @@ import { DEFAULT_IGNORED_FOLDERS, foldersSchema, isInFolder } from "../../utils/
 import { type Aliases, aliasesSchema, getImporters } from "../../utils/importers.ts";
 import { DEFAULT_KIND_FOLDERS, DEFAULT_SOURCE_ROOT, getSourcePath, sourceRootSchema } from "../../utils/source-files.ts";
 
-type Options = [{ sourceRoot?: string; aliases?: Aliases; kindFolders?: string[]; ignoredFolders?: string[] }];
+export type SingleUseFileGroupingOptions = {
+  /**
+   * Folder to check, relative to where the linter runs.
+   * @default "src"
+   */
+  sourceRoot?: string;
+  /**
+   * Import prefixes mapped to folders, like `paths` in `tsconfig.json`.
+   * @default `@/` points to `sourceRoot`
+   */
+  aliases?: Aliases;
+  /**
+   * Folders that group files by kind.
+   * @default ["actions", "components", "data", "errors", "hooks", "lib", "middleware", "models", "parsers", "providers", "queries", "schemas", "shared", "stores", "tables", "types", "ui", "utils"]
+   */
+  kindFolders?: string[];
+  /**
+   * Folders to skip.
+   * @default ["components/ui"]
+   */
+  ignoredFolders?: string[];
+};
+
+type Options = [SingleUseFileGroupingOptions];
 type MessageIds = "groupWithOwner";
 
 function toFolderName(file: string): string {

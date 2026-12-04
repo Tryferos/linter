@@ -1,9 +1,11 @@
 import type { OxlintConfig } from "oxlint";
-import { categoryRules } from "../category-rules.ts";
+import { modelsRules } from "../rules/models.ts";
 
-export const models: OxlintConfig = {
-  jsPlugins: ["@tstr/linter"],
-  rules: categoryRules("models"),
-};
+export function models(): OxlintConfig {
+  return {
+    jsPlugins: ["@tstr/linter"],
+    rules: modelsRules,
+  };
+}
 
 export default models;

@@ -1,13 +1,17 @@
 import type { Linter } from "eslint";
-import { categoryRules } from "../category-rules.ts";
+import { type MetaOptions, metaRules } from "../rules/meta.ts";
 import { tstrPlugin } from "./tstr-plugin.ts";
 
-export const meta: Linter.Config[] = [
-  {
-    name: "tstr/meta",
-    plugins: { tstr: tstrPlugin },
-    rules: categoryRules("meta"),
-  },
-];
+export type { MetaOptions };
+
+export function meta(options?: MetaOptions): Linter.Config[] {
+  return [
+    {
+      name: "tstr/meta",
+      plugins: { tstr: tstrPlugin },
+      rules: metaRules(options),
+    },
+  ];
+}
 
 export default meta;

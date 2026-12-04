@@ -1,9 +1,13 @@
 import type { OxlintConfig } from "oxlint";
-import { modularCodeRules } from "../modular-code-rules.ts";
+import { type ModularCodeOptions, modularCodeRules } from "../rules/modular-code.ts";
 
-export const modularCode: OxlintConfig = {
-  jsPlugins: ["eslint-plugin-sonarjs"],
-  rules: modularCodeRules,
-};
+export type { ModularCodeOptions };
+
+export function modularCode(options?: ModularCodeOptions): OxlintConfig {
+  return {
+    jsPlugins: ["eslint-plugin-sonarjs"],
+    rules: modularCodeRules(options),
+  };
+}
 
 export default modularCode;

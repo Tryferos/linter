@@ -9,7 +9,20 @@ const EQUALITY_OPERATORS = new Set(["==", "===", "!=", "!=="]);
 const MIN_STATUS = 100;
 const MAX_STATUS = 599;
 
-type Options = [{ properties?: string[]; methods?: string[] }];
+export type NoLiteralHttpStatusOptions = {
+  /**
+   * Object keys that hold an HTTP status.
+   * @default ["status", "statusCode"]
+   */
+  properties?: string[];
+  /**
+   * Methods whose first argument is an HTTP status.
+   * @default ["status", "sendStatus"]
+   */
+  methods?: string[];
+};
+
+type Options = [NoLiteralHttpStatusOptions];
 type MessageIds = "noLiteralHttpStatus";
 
 const namesSchema = { type: "array", items: { type: "string" }, uniqueItems: true } as const;
