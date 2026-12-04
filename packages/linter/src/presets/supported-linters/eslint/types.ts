@@ -1,5 +1,5 @@
 import type { Linter } from "eslint";
-import { type TypesOptions, typesRules } from "../rules/types.ts";
+import { type TypesOptions, typesRules } from "../../categories/types.ts";
 import { tstrPlugin } from "./tstr-plugin.ts";
 
 export type { TypesOptions };

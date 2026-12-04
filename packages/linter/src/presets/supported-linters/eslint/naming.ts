@@ -1,5 +1,5 @@
 import type { Linter } from "eslint";
-import { namingRules } from "../rules/naming.ts";
+import { namingRules } from "../../categories/naming.ts";
 import { tstrPlugin } from "./tstr-plugin.ts";
 
 export function naming(): Linter.Config[] {

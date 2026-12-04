@@ -1,6 +1,6 @@
 import { plugin as shadcn } from "@shadcn/lint";
 import type { Linter } from "eslint";
-import { type DesignSystemOptions, designSystemRules } from "../rules/design-system.ts";
+import { type DesignSystemOptions, designSystemRules } from "../../categories/design-system.ts";
 import { tstrPlugin } from "./tstr-plugin.ts";
 
 export type { DesignSystemOptions };

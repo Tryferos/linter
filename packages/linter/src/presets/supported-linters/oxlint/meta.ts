@@ -1,5 +1,5 @@
 import type { OxlintConfig } from "oxlint";
-import { type MetaOptions, metaRules } from "../rules/meta.ts";
+import { type MetaOptions, metaRules } from "../../categories/meta.ts";
 
 export type { MetaOptions };
 

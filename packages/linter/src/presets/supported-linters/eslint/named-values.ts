@@ -1,6 +1,6 @@
 import type { Linter } from "eslint";
 import tseslint from "typescript-eslint";
-import { magicNumberOptions, type NamedValuesOptions } from "../rules/named-values.ts";
+import { magicNumberOptions, type NamedValuesOptions } from "../../categories/named-values.ts";
 
 export type { NamedValuesOptions };
 

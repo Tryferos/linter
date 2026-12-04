@@ -1,6 +1,6 @@
 import type { Linter } from "eslint";
 import sonarjs from "eslint-plugin-sonarjs";
-import { type ModularCodeOptions, modularCodeRules } from "../rules/modular-code.ts";
+import { type ModularCodeOptions, modularCodeRules } from "../../categories/modular-code.ts";
 
 export type { ModularCodeOptions };
 

@@ -1,5 +1,5 @@
 import type { OxlintConfig } from "oxlint";
-import { type ComponentsOptions, componentsRules } from "../rules/components.ts";
+import { type ComponentsOptions, componentsRules } from "../../categories/components.ts";
 
 export type { ComponentsOptions };
 

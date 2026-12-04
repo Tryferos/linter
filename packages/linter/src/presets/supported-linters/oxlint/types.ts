@@ -1,5 +1,5 @@
 import type { OxlintConfig } from "oxlint";
-import { type TypesOptions, typesRules } from "../rules/types.ts";
+import { type TypesOptions, typesRules } from "../../categories/types.ts";
 
 export type { TypesOptions };
 

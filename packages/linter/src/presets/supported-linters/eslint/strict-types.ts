@@ -1,6 +1,6 @@
 import type { Linter } from "eslint";
 import tseslint from "typescript-eslint";
-import { TYPESCRIPT_FILES } from "../typescript-files.ts";
+import { TYPESCRIPT_FILES } from "../../typescript-files.ts";
 
 const typescriptEslintPresets = [...tseslint.configs.strictTypeChecked, ...tseslint.configs.stylisticTypeChecked];
 

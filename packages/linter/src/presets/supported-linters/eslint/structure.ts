@@ -1,5 +1,5 @@
 import type { Linter } from "eslint";
-import { type StructureOptions, structureRules } from "../rules/structure.ts";
+import { type StructureOptions, structureRules } from "../../categories/structure.ts";
 import { tstrPlugin } from "./tstr-plugin.ts";
 
 export type { StructureOptions };

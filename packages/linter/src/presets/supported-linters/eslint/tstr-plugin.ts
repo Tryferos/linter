@@ -1,5 +1,5 @@
 import type { ESLint } from "eslint";
-import { plugin } from "../../index.ts";
+import { plugin } from "../../../index.ts";
 
 /**
  * Rules are authored against typescript-eslint's types, which ESLint's own `Plugin` type doesn't accept
