@@ -108,6 +108,21 @@ const presetCases: PresetCase[] = [
     eslintRules: ["@typescript-eslint/no-magic-numbers"],
   },
   {
+    name: "modular-code with a long switch",
+    oxlint: oxlintModularCode(),
+    eslint: eslintModularCode(),
+    code: `
+      export function label(key: number) {
+        switch (key) {
+          ${Array.from({ length: 12 }, (_, key) => `case ${key}: return "${key}";`).join("\n")}
+          default: return "";
+        }
+      }
+    `,
+    oxlintRules: [],
+    eslintRules: [],
+  },
+  {
     name: "modular-code with options",
     oxlint: oxlintModularCode({ maxParams: 4 }),
     eslint: eslintModularCode({ maxParams: 4 }),
