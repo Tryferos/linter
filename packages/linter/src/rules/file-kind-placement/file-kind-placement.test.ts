@@ -1,6 +1,6 @@
 import { resolve } from "node:path";
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { fileKindPlacement } from "./file-kind-placement.ts";
 
 const sourceRoot = resolve("src");
@@ -16,6 +16,7 @@ function misplaced(name: string, home: string, folder: string) {
 
 const cases: RuleCasesFor<typeof fileKindPlacement> = {
   valid: [
+    { filename: resolve("src/lib/reuse.ts"), code: "export function reuseCard() {}", options: [{ sourceRoot }] },
     { filename: resolve("src/components/Card.tsx"), code: `${component} ${value}`, options: [{ sourceRoot }] },
     { filename: resolve("src/hooks/useCard.ts"), code: `${hook} ${value}`, options: [{ sourceRoot }] },
     { filename: resolve("src/lib/format-card.ts"), code: `${helper} ${value}`, options: [{ sourceRoot }] },
@@ -29,7 +30,9 @@ const cases: RuleCasesFor<typeof fileKindPlacement> = {
     { filename: resolve("../lib/elsewhere.ts"), code: component, options: [{ sourceRoot }] },
   ],
   invalid: [
-    { filename: resolve("src/components/Card.tsx"), code: helper, options: [{ sourceRoot }], errors: [misplaced("formatCard", "lib", "components")] },
+    { filename: resolve("src/hooks/format-card.ts"), code: helper, options: [{ sourceRoot }], errors: [misplaced("formatCard", "lib", "hooks")] },
+    { filename: resolve("src/components/card/Card.tsx"), code: helper, options: [{ sourceRoot }], errors: [misplaced("formatCard", "lib", "components")] },
+    { filename: resolve("src/components/Card.tsx"), code: helper, options: [{ sourceRoot }], errors: [{ ...misplaced("formatCard", "lib", "components"), ...at(1, 8, 1, 32) }] },
     { filename: resolve("src/lib/card.tsx"), code: component, options: [{ sourceRoot }], errors: [misplaced("Card", "components", "lib")] },
     { filename: resolve("src/data/card.ts"), code: `${hook} ${helper}`, options: [{ sourceRoot }], errors: [
       misplaced("useCard", "hooks", "data"),
@@ -43,6 +46,7 @@ const cases: RuleCasesFor<typeof fileKindPlacement> = {
         {
           messageId: "componentsNeedJsx",
           data: { folder: "components", file: "card-sizes.ts", hooks: "hooks", lib: "lib", data: "data" },
+          ...at(1, 1, 1, 33),
         },
       ],
     },
