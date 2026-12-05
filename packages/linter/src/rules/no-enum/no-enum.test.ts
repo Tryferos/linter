@@ -8,7 +8,7 @@ const cases: RuleCasesFor<typeof noEnum> = {
     "type Role = 'admin' | 'user';",
   ],
   invalid: [
-    { code: "enum Role { Admin, User }", errors: [{ messageId: "noEnum" }] },
+    { code: "enum Role { Admin, User }", errors: [{ messageId: "noEnum", line: 1, column: 1, endLine: 1, endColumn: 26 }] },
     { code: "const enum Role { Admin = 'admin' }", errors: [{ messageId: "noEnum" }] },
     { code: "export enum Role { Admin = 'admin' }", errors: [{ messageId: "noEnum" }] },
     { code: "declare enum Role { Admin }", errors: [{ messageId: "noEnum" }] },
