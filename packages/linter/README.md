@@ -40,11 +40,11 @@ A preset with extra packages is on only when the project depends on them:
 | ------ | ------------ | ------------ |
 | `strictTypes` | `oxlint-tsgolint` | `typescript-eslint` |
 | `components` | `react` | `react`, `typescript-eslint` |
-| `designSystem` | `@shadcn/lint` | `@shadcn/lint` |
+| `designSystem` | `tailwindcss`, plus `@shadcn/lint` for its shadcn rules | same |
 | `reactCompiler` | `babel-plugin-react-compiler` | `babel-plugin-react-compiler` |
 | `explicitBehavior`, `modernSyntax`, `modularCode`, `namedValues` | nothing | their plugin from the tables below |
 
-The other presets are always on. Vendored files keep only the rules that catch bugs, and in oxlint also skip the category rules that shadcn components break on purpose, like `jsx-a11y/click-events-have-key-events`.
+`designSystem` without `@shadcn/lint` keeps its own rules (`classes-to-component`, `icon-button-tooltip`, `icon-size-classes`); pass `designSystem: { shadcn: true }` or `false` to decide yourself. The other presets are always on. Vendored files keep only the rules that catch bugs, and in oxlint also skip the category rules that shadcn components break on purpose, like `jsx-a11y/click-events-have-key-events`.
 
 Everything can be changed. `false` turns a preset off, `true` turns it on, and options turn it on with those options:
 
@@ -85,7 +85,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type` | ESLint: `typescript-eslint` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
 | `structure` | `file-kind-placement`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `module-boundaries` | none |
-| `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` | `@shadcn/lint` |
+| `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` | `@shadcn/lint`, unless `shadcn: false` |
 
 These presets mostly configure built-in and third-party rules:
 

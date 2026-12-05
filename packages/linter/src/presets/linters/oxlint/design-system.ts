@@ -4,8 +4,9 @@ import { type DesignSystemOptions, designSystemRules } from "../../design-system
 export type { DesignSystemOptions };
 
 export function designSystem(options?: DesignSystemOptions): OxlintConfig {
+  const shadcn = options?.shadcn ?? true;
   return {
-    jsPlugins: ["@shadcn/lint", "@tstr/linter"],
+    jsPlugins: shadcn ? ["@shadcn/lint", "@tstr/linter"] : ["@tstr/linter"],
     rules: designSystemRules(options),
   };
 }

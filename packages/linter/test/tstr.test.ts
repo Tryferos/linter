@@ -23,6 +23,10 @@ function jsPluginsOf(config: OxlintConfig): string[] {
     .map((plugin) => (typeof plugin === "string" ? plugin : plugin.specifier));
 }
 
+function rulesOf(config: OxlintConfig): Record<string, unknown> {
+  return Object.assign({}, ...(config.extends ?? []).map((preset) => (typeof preset === "string" ? {} : preset.rules)));
+}
+
 function vendoredOverride(config: OxlintConfig) {
   const last = config.extends?.findLast((preset) => typeof preset !== "string" && preset.overrides !== undefined);
   return typeof last === "string" ? undefined : last?.overrides?.[0];
@@ -44,6 +48,8 @@ describe("oxlint tstr", () => {
     expect(config.plugins).not.toContain("nextjs");
     expect(config.options).not.toHaveProperty("typeAware");
     expect(jsPluginsOf(config)).not.toContain("@shadcn/lint");
+    expect(rulesOf(config)).toHaveProperty("tstr/classes-to-component");
+    expect(rulesOf(config)).not.toHaveProperty("shadcn/no-restyle");
     expect(config.ignorePatterns).toEqual([]);
   });
 
@@ -56,14 +62,13 @@ describe("oxlint tstr", () => {
   it("lets options turn presets on and off, and win over the layout it reads", () => {
     const config = oxlintTstr({
       cwd: project("vite-react"),
-      designSystem: { "no-restyle": { allow: ["layout"] } },
+      designSystem: { shadcn: true, "no-restyle": { allow: ["layout"] } },
       structure: false,
       layout: { vendored: ["ui"] },
       ignorePatterns: ["dist/**"],
       categories: { suspicious: "error" },
     });
-    const presets = (config.extends ?? []).map((preset) => (typeof preset === "string" ? {} : preset.rules));
-    const rules = Object.assign({}, ...presets);
+    const rules = rulesOf(config);
     expect(rules).toMatchObject({ "shadcn/no-restyle": ["error", { allow: ["layout"] }] });
     expect(rules).not.toHaveProperty("tstr/module-boundaries");
     expect(vendoredOverride(config)?.files).toEqual(["**/ui", "**/ui/**"]);
@@ -109,10 +114,9 @@ describe("oxlint tstr on example projects", () => {
     expect(codesIn(diagnostics, button)).toEqual(["eslint(no-unused-vars)"]);
   });
 
-  it("runs without design-system in a Vite project without shadcn", () => {
+  it("runs design-system without shadcn in a Vite project", () => {
     const codes = codesIn(lint("vite-react", ["src/App.tsx"]), "src/App.tsx");
-    expect(codes).toContain("eslint(no-magic-numbers)");
-    expect(codes).not.toContain("tstr(classes-to-component)");
+    expect(codes).toEqual(expect.arrayContaining(["eslint(no-magic-numbers)", "tstr(classes-to-component)"]));
   });
 });
 

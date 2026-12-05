@@ -111,6 +111,19 @@ describe("design-system preset", () => {
   });
 });
 
+describe("design-system without shadcn", () => {
+  it("keeps only its own rules and plugin", () => {
+    const oxlint = oxlintDesignSystem({ shadcn: false });
+    expect(Object.keys(oxlint.rules ?? {}).toSorted()).toEqual([
+      "tstr/classes-to-component",
+      "tstr/icon-button-tooltip",
+      "tstr/icon-size-classes",
+    ]);
+    expect(oxlint.jsPlugins).toEqual(["@tstr/linter"]);
+    expect(eslintDesignSystem({ shadcn: false })[0]?.plugins).not.toHaveProperty("shadcn");
+  });
+});
+
 describe("preset options", () => {
   const durationOptions = { allowedFiles: ["motion.tokens.ts"] };
   const restyleOptions = { allow: ["layout"], contracts: [{ pattern: "^Row$", message: { spacing: "Use gap." } }] };

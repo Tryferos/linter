@@ -83,13 +83,13 @@ const PRESET_DEPENDENCIES: Record<Linter, Partial<Record<PresetName, string[]>>>
   oxlint: {
     strictTypes: ["oxlint-tsgolint"],
     components: ["react"],
-    designSystem: ["@shadcn/lint"],
+    designSystem: ["tailwindcss"],
     reactCompiler: ["babel-plugin-react-compiler"],
   },
   eslint: {
     strictTypes: ["typescript-eslint"],
     components: ["react", "typescript-eslint"],
-    designSystem: ["@shadcn/lint"],
+    designSystem: ["tailwindcss"],
     explicitBehavior: ["@eslint-react/eslint-plugin"],
     modernSyntax: ["eslint-plugin-unicorn"],
     modularCode: ["eslint-plugin-sonarjs"],
@@ -104,9 +104,16 @@ const GENERATED_FILES: Record<string, string[]> = {
   convex: ["convex/_generated/**"],
 };
 
+/** What the presets read from the project, besides their options. */
+export type PresetContext = {
+  layout: Layout;
+  /** Whether `design-system` adds the `@shadcn/lint` rules, which it does when the project depends on it. */
+  shadcn: boolean;
+};
+
 export type ResolvedTstr = {
   project: Project;
-  layout: Layout;
+  context: PresetContext;
   ignorePatterns: string[];
   /** Presets that are on, in extend order. */
   presets: PresetName[];
@@ -124,7 +131,7 @@ export function resolveTstr(linter: Linter, options: TstrOptions): ResolvedTstr 
   const generated = [...project.dependencies].flatMap((name) => GENERATED_FILES[name] ?? []);
   return {
     project,
-    layout: { ...project.layout, ...options.layout },
+    context: { layout: { ...project.layout, ...options.layout }, shadcn: project.dependencies.has("@shadcn/lint") },
     ignorePatterns: [...generated, ...(options.ignorePatterns ?? [])],
     presets: PRESET_ORDER.filter(isOn),
     isOn,

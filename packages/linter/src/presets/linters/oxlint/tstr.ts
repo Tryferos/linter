@@ -1,6 +1,7 @@
 import type { OxlintConfig } from "oxlint";
 import type { Layout } from "../../layout.ts";
 import {
+  type PresetContext,
   type PresetName,
   type PresetOptions,
   presetOptions,
@@ -38,7 +39,7 @@ type Plugin = NonNullable<OxlintConfig["plugins"]>[number];
 const REACT_PLUGINS: Plugin[] = ["react", "jsx-a11y"];
 const NEXT_PLUGINS: Plugin[] = ["nextjs"];
 
-type Builders = { [Name in PresetName]: (options: PresetOptions, layout: Layout) => OxlintConfig };
+type Builders = { [Name in PresetName]: (options: PresetOptions, context: PresetContext) => OxlintConfig };
 
 const builders: Builders = {
   strictTypes: () => strictTypes(),
@@ -46,10 +47,11 @@ const builders: Builders = {
   naming: () => naming(),
   maintaining: (options) => maintaining(presetOptions(options.maintaining)),
   meta: (options) => meta(presetOptions(options.meta)),
-  components: (options, layout) => components({ layout, ...presetOptions(options.components) }),
+  components: (options, { layout }) => components({ layout, ...presetOptions(options.components) }),
   models: () => models(),
-  structure: (options, layout) => structure({ layout, ...presetOptions(options.structure) }),
-  designSystem: (options, layout) => designSystem({ layout, ...presetOptions(options.designSystem) }),
+  structure: (options, { layout }) => structure({ layout, ...presetOptions(options.structure) }),
+  designSystem: (options, { layout, shadcn }) =>
+    designSystem({ layout, shadcn, ...presetOptions(options.designSystem) }),
   explicitBehavior: (options) => explicitBehavior(presetOptions(options.explicitBehavior)),
   modernSyntax: () => modernSyntax(),
   modularCode: (options) => modularCode(presetOptions(options.modularCode)),
@@ -71,8 +73,8 @@ const VENDORED_CATEGORY_RULES = [
   "jsx-a11y/prefer-tag-over-role",
 ];
 
-function build(name: PresetName, options: PresetOptions, layout: Layout): OxlintConfig {
-  return builders[name](options, layout);
+function build(name: PresetName, options: PresetOptions, context: PresetContext): OxlintConfig {
+  return builders[name](options, context);
 }
 
 function pluginOf(rule: string): string | undefined {
@@ -94,8 +96,8 @@ function vendoredConfig(presets: OxlintConfig[], layout: Layout, plugins: Plugin
 
 /**
  * Every preset in one root config, set up from what the project declares: React presets when it depends on React,
- * `design-system` with `@shadcn/lint`, `strict-types` with `oxlint-tsgolint`, and the layout from `tsconfig.json`
- * paths and `components.json`. Vendored files only keep the rules that catch bugs.
+ * `design-system` with Tailwind and its shadcn rules with `@shadcn/lint`, `strict-types` with `oxlint-tsgolint`, and
+ * the layout from `tsconfig.json` paths and `components.json`. Vendored files only keep the rules that catch bugs.
  *
  * Use it as the whole config: `export default defineConfig(tstr())`.
  */
@@ -110,17 +112,17 @@ export function tstr(options: OxlintTstrOptions = {}): OxlintConfig {
     ...(react ? REACT_PLUGINS : []),
     ...(dependencies.has("next") ? NEXT_PLUGINS : []),
   ];
-  const presets = resolved.presets.map((name) => build(name, options, resolved.layout));
+  const presets = resolved.presets.map((name) => build(name, options, resolved.context));
   const relaxed = resolved.presets
     .filter((name) => VENDORED_PRESETS.includes(name))
-    .map((name) => build(name, options, resolved.layout));
+    .map((name) => build(name, options, resolved.context));
   return {
     plugins,
     categories: { correctness: "error", suspicious: "warn", ...options.categories },
     env: { browser: true, node: true },
     options: { reportUnusedDisableDirectives: "warn", ...(resolved.isOn("strictTypes") ? { typeAware: true } : {}) },
     ignorePatterns: resolved.ignorePatterns,
-    extends: [...presets, vendoredConfig(relaxed, resolved.layout, plugins), ...(options.extends ?? [])],
+    extends: [...presets, vendoredConfig(relaxed, resolved.context.layout, plugins), ...(options.extends ?? [])],
   };
 }
 
