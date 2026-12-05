@@ -22,6 +22,8 @@ import { models as oxlintModels } from "../src/presets/linters/oxlint/models.ts"
 import { naming as oxlintNaming } from "../src/presets/linters/oxlint/naming.ts";
 import { structure as oxlintStructure } from "../src/presets/linters/oxlint/structure.ts";
 import { types as oxlintTypes } from "../src/presets/linters/oxlint/types.ts";
+import { strictTypes as eslintStrictTypes } from "../src/presets/linters/eslint/strict-types.ts";
+import { strictTypes as oxlintStrictTypes } from "../src/presets/linters/oxlint/strict-types.ts";
 import { vendored as eslintVendored } from "../src/presets/linters/eslint/vendored.ts";
 import { vendored as oxlintVendored } from "../src/presets/linters/oxlint/vendored.ts";
 import { defineLayout } from "../src/presets/layout.ts";

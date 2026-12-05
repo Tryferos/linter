@@ -142,7 +142,7 @@ extends: [structure({ layout }), components({ layout }), designSystem({ layout }
 
 ### Vendored code
 
-`vendored(layout, presets)` turns off every rule of `presets` in the layout's `vendored` files, so generated code keeps its own style while the presets you leave out, such as `design-system`, still check it:
+`vendored(layout, presets)` turns off the rules of `presets` in the layout's `vendored` files, so generated code keeps its own style while the presets you leave out still check it. Rules that catch bugs stay on: `no-unused-vars`, `shadcn/no-unknown-classes` and `module-boundaries`:
 
 ```ts
 // oxlint.config.ts

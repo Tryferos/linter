@@ -46,3 +46,11 @@ export function defineLayout(layout: Layout): Layout {
 export function vendoredFiles({ vendored = ["components/ui"] }: Layout): string[] {
   return vendored.flatMap((entry) => [`**/${entry}`, `**/${entry}/**`]);
 }
+
+/** Rules that catch bugs rather than style, so `vendored()` leaves them on even in vendored files. */
+export const VENDORED_KEPT_RULES = [
+  "no-unused-vars",
+  "@typescript-eslint/no-unused-vars",
+  "shadcn/no-unknown-classes",
+  "tstr/module-boundaries",
+];

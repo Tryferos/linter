@@ -1,5 +1,5 @@
 import type { OxlintConfig } from "oxlint";
-import { type Layout, vendoredFiles } from "../../layout.ts";
+import { type Layout, VENDORED_KEPT_RULES, vendoredFiles } from "../../layout.ts";
 
 function unique<Item>(items: Item[]): Item[] {
   const seen = new Set<string>();
@@ -17,11 +17,14 @@ function ruleNames(preset: OxlintConfig): string[] {
 }
 
 /**
- * Turns off every rule of `presets` in the layout's vendored files, such as generated shadcn components. Extend it
- * after the presets it relaxes.
+ * Turns off the rules of `presets` in the layout's vendored files, such as generated shadcn components, except the
+ * ones that catch bugs. Extend it after the presets it relaxes.
  */
 export function vendored(layout: Layout, presets: OxlintConfig[]): OxlintConfig {
-  const rules = presets.flatMap(ruleNames).map((rule) => [rule, "off"] as const);
+  const rules = presets
+    .flatMap(ruleNames)
+    .filter((rule) => !VENDORED_KEPT_RULES.includes(rule))
+    .map((rule) => [rule, "off"] as const);
   const jsPlugins = unique(presets.flatMap((preset) => preset.jsPlugins ?? []));
   const plugins = unique(presets.flatMap((preset) => preset.plugins ?? []));
   return {
