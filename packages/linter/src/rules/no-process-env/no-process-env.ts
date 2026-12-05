@@ -2,8 +2,10 @@ import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
 import { allowedFilesSchema, formatAllowedFiles, isAllowedFile } from "../../utils/allowed-files.ts";
 import { createRule } from "../../utils/create-rule.ts";
 import { getMemberName, getPropertyKeyName } from "../../utils/static-name.ts";
+import { getStaticPath } from "../../utils/static-path.ts";
 
 const DEFAULT_ALLOWED_FILES = ["environment.ts"];
+const ENV_PATHS = new Set(["process.env", "import.meta.env"]);
 
 export type NoProcessEnvOptions = {
   /**
@@ -16,14 +18,8 @@ export type NoProcessEnvOptions = {
 type Options = [NoProcessEnvOptions];
 type MessageIds = "noProcessEnv" | "noDefault";
 
-function isEnvSource(object: TSESTree.Expression): boolean {
-  if (object.type === AST_NODE_TYPES.Identifier) return object.name === "process";
-  if (object.type === AST_NODE_TYPES.MetaProperty) return object.meta.name === "import" && object.property.name === "meta";
-  return false;
-}
-
-function isEnvObject(node: TSESTree.Node): node is TSESTree.MemberExpression {
-  return node.type === AST_NODE_TYPES.MemberExpression && getMemberName(node) === "env" && isEnvSource(node.object);
+function isEnvObject(node: TSESTree.Node): boolean {
+  return ENV_PATHS.has(getStaticPath(node));
 }
 
 function getEnvVariableName(node: TSESTree.Expression): string | null {
@@ -80,8 +76,7 @@ export const noProcessEnv = createRule<Options, MessageIds>({
     }
     return {
       MemberExpression(node) {
-        if (getMemberName(node) !== "env") return;
-        if (!isEnvSource(node.object)) return;
+        if (!isEnvObject(node)) return;
         context.report({ node, messageId: "noProcessEnv", data: { allowedFiles: formatAllowedFiles(allowedFiles) } });
       },
     };
