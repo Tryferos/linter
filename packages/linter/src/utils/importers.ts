@@ -20,7 +20,7 @@ export const aliasesSchema = { type: "object", additionalProperties: { type: "st
 
 const SOURCE_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".mdx"]);
 const RESOLVABLE_SUFFIXES = ["", ".ts", ".tsx", ".js", ".jsx", "/index.ts", "/index.tsx", "/index.js", "/index.jsx"];
-const MODULE_SPECIFIER = /(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g;
+const MODULE_SPECIFIER = /(?<=(?:from|import)\s*\(?\s*['"])[^'"]+/g;
 const JS_EXTENSION = /\.jsx?$/;
 /** Editors keep the linter process alive, so the graph is rebuilt once it is this old. */
 const MAX_GRAPH_AGE_MS = 5000;
@@ -51,12 +51,14 @@ function getCandidates(target: string): string[] {
 function collectImporters({ sourceRoot, aliases }: SourceTree): Map<string, Set<string>> {
   const files = existsSync(sourceRoot) ? listSourceFiles(sourceRoot) : [];
   const importersByFile = new Map(files.map((file) => [file, new Set<string>()]));
-  for (const importer of files) {
-    for (const [, specifier = ""] of readFileSync(importer, "utf8").matchAll(MODULE_SPECIFIER)) {
+  for (const [importer, ownImporters] of importersByFile) {
+    for (const [specifier] of readFileSync(importer, "utf8").matchAll(MODULE_SPECIFIER)) {
       const target = resolveTarget(specifier, importer, aliases);
       if (target === null) continue;
-      const imported = getCandidates(target).find((candidate) => importersByFile.has(candidate));
-      if (imported !== undefined && imported !== importer) importersByFile.get(imported)?.add(importer);
+      const importers = getCandidates(target)
+        .map((candidate) => importersByFile.get(candidate))
+        .find((found) => found !== undefined);
+      if (importers !== ownImporters) importers?.add(importer);
     }
   }
   return importersByFile;
