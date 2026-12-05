@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { identifierCasing } from "./identifier-casing.ts";
 
 function valueError(name: string) {
@@ -12,6 +12,8 @@ function typeError(name: string) {
 
 const cases: RuleCasesFor<typeof identifierCasing> = {
   valid: [
+    "export default function () {}",
+    "export default class {}",
     "const maxRetries = 3;",
     "const Duration = { Fast: 150 } as const;",
     "function getUser() {}",
@@ -26,7 +28,7 @@ const cases: RuleCasesFor<typeof identifierCasing> = {
     "type Flags = { [key in Names]: boolean };",
   ],
   invalid: [
-    { code: "const MAX_RETRIES = 3;", errors: [valueError("MAX_RETRIES")] },
+    { code: "const MAX_RETRIES = 3;", errors: [{ ...valueError("MAX_RETRIES"), ...at(1, 7, 1, 18) }] },
     { code: "let _cache = null;", errors: [valueError("_cache")] },
     { code: "const { first_name } = user;", errors: [valueError("first_name")] },
     { code: "const { user: { last_name = '' }, ...other_fields } = data;", errors: [valueError("last_name"), valueError("other_fields")] },
@@ -34,7 +36,7 @@ const cases: RuleCasesFor<typeof identifierCasing> = {
     { code: "function get_user() {}", errors: [valueError("get_user")] },
     { code: "run(function get_user() {});", errors: [valueError("get_user")] },
     { code: "declare function get_user(): void;", errors: [valueError("get_user")] },
-    { code: "class userStore {}", errors: [typeError("userStore")] },
+    { code: "class userStore {}", errors: [{ ...typeError("userStore"), ...at(1, 7, 1, 16) }] },
     { code: "run(class User_Store {});", errors: [typeError("User_Store")] },
     { code: "interface user {}", errors: [typeError("user")] },
     { code: "type User_Id = string;", errors: [typeError("User_Id")] },
