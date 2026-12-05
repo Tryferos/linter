@@ -18,7 +18,7 @@ type MessageIds = "nameValue";
 function getStringValue(node: TSESTree.Node): string | null {
   if (node.type === AST_NODE_TYPES.Literal && typeof node.value === "string") return node.value;
   if (node.type === AST_NODE_TYPES.TemplateLiteral && node.expressions.length === 0) {
-    return node.quasis[0]?.value.cooked ?? null;
+    return "".concat(...node.quasis.map((quasi) => quasi.value.raw));
   }
   return null;
 }
