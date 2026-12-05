@@ -17,6 +17,7 @@ A `size` prop takes any pixel value, so icons drift off the theme's spacing scal
 ```tsx
 <IconCheck size={20} />
 <CheckIcon size={20} />
+<Lucide.CheckIcon size={20} />
 ```
 
 ## ✅ Correct

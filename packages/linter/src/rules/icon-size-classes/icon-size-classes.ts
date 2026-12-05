@@ -1,6 +1,5 @@
-import { AST_NODE_TYPES } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
-import { componentNamesSchema, isIconName } from "../../utils/jsx-names.ts";
+import { componentNamesSchema, getJsxName, isIconName } from "../../utils/jsx-names.ts";
 
 const DEFAULT_IGNORED_COMPONENTS = ["IconButton"];
 
@@ -38,10 +37,9 @@ export const iconSizeClasses = createRule<Options, MessageIds>({
   create(context, [{ ignoredComponents = DEFAULT_IGNORED_COMPONENTS }]) {
     return {
       JSXAttribute(node) {
-        const element = node.parent;
-        if (node.name.name !== "size" || element.name.type !== AST_NODE_TYPES.JSXIdentifier) return;
+        if (node.name.name !== "size") return;
 
-        const { name } = element.name;
+        const name = getJsxName(node.parent.name);
         const isIcon = isIconName(name) && !ignoredComponents.includes(name);
         if (isIcon) context.report({ node, messageId: "useSizeClass", data: { icon: name } });
       },

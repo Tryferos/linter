@@ -79,13 +79,14 @@ describe("oxlint tstr on example projects", () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  function lint(name: string): Diagnostic[] {
+  /** Files are named, since the temporary folder is ignored by git and so by oxlint. */
+  function lint(name: string, files: string[]): Diagnostic[] {
     dir = mkdtempSync(join(PACKAGE_ROOT, ".tstr-test-"));
     cpSync(project(name), dir, { recursive: true });
     const config = oxlintTstr({ cwd: dir, strictTypes: false });
     const json = JSON.stringify(config).replaceAll('"@tstr/linter"', JSON.stringify(TSTR_SOURCE));
     writeFileSync(join(dir, "oxlint.config.ts"), `export default ${json};`);
-    const { stdout, stderr } = spawnSync(process.execPath, [OXLINT_BIN, "--format", "json", "."], {
+    const { stdout, stderr } = spawnSync(process.execPath, [OXLINT_BIN, "--format", "json", ...files], {
       cwd: dir,
       encoding: "utf8",
     });
@@ -101,7 +102,7 @@ describe("oxlint tstr on example projects", () => {
     ["next-shadcn", "src/app/page.tsx", "src/components/ui/button.tsx"],
     ["no-src", "app/page.tsx", "components/ui/button.tsx"],
   ])("checks app code and only bugs in vendored code in %s", (name, page, button) => {
-    const diagnostics = lint(name);
+    const diagnostics = lint(name, [page, button]);
     expect(codesIn(diagnostics, page)).toEqual(
       expect.arrayContaining(["eslint(no-magic-numbers)", "tstr(classes-to-component)"]),
     );
@@ -109,7 +110,7 @@ describe("oxlint tstr on example projects", () => {
   });
 
   it("runs without design-system in a Vite project without shadcn", () => {
-    const codes = codesIn(lint("vite-react"), "src/App.tsx");
+    const codes = codesIn(lint("vite-react", ["src/App.tsx"]), "src/App.tsx");
     expect(codes).toContain("eslint(no-magic-numbers)");
     expect(codes).not.toContain("tstr(classes-to-component)");
   });
