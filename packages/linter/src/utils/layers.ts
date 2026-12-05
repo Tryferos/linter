@@ -25,8 +25,10 @@ export interface LayerMatch {
 }
 
 interface CompiledPath {
+  layer: Layer;
   index: number;
-  segments: RegExp[];
+  depth: number;
+  pattern: RegExp;
 }
 
 export const DEFAULT_ENTRIES = ["index"];
@@ -62,33 +64,31 @@ function toSegments(path: string): string[] {
 
 export function compileLayers(layers: Layer[]): CompiledPath[] {
   return layers.flatMap((layer, index) =>
-    layer.paths.map((path) => ({ index, segments: toSegments(path).map(globToRegExp) })),
+    layer.paths.map((path) => {
+      const segments = toSegments(path);
+      return { layer, index, depth: segments.length, pattern: globToRegExp(segments.join("/")) };
+    }),
   );
 }
 
 /** The most specific layer path that contains `path`, a path relative to the source root. */
-export function matchLayer(path: string, layers: Layer[], compiled: CompiledPath[]): LayerMatch | null {
+export function matchLayer(path: string, compiled: CompiledPath[]): LayerMatch | null {
   const segments = toSegments(path);
-  const matches = compiled.filter(
-    (candidate) =>
-      candidate.segments.length <= segments.length &&
-      candidate.segments.every((pattern, position) => pattern.test(segments[position] ?? "")),
-  );
+  const matches = compiled.filter(({ depth, pattern }) => pattern.test(segments.slice(0, depth).join("/")));
   const best = matches.reduce<CompiledPath | null>(
-    (current, candidate) => (current === null || candidate.segments.length > current.segments.length ? candidate : current),
+    (current, candidate) => (current === null || candidate.depth > current.depth ? candidate : current),
     null,
   );
-  const layer = best === null ? undefined : layers[best.index];
-  if (best === null || layer === undefined) return null;
-  const rest = segments.slice(best.segments.length);
-  const entries = layer.entries ?? DEFAULT_ENTRIES;
-  const isEntry = rest.length === 0 || (rest.length === 1 && entries.includes(rest[0] ?? ""));
-  return { layer, index: best.index, module: segments.slice(0, best.segments.length).join("/"), isEntry };
+  if (best === null) return null;
+  const { layer, index, depth } = best;
+  const rest = segments.slice(depth).join("/");
+  const isEntry = rest === "" || (layer.entries ?? DEFAULT_ENTRIES).includes(rest);
+  return { layer, index, module: segments.slice(0, depth).join("/"), isEntry };
 }
 
 export function toPascalCase(name: string): string {
   return name
-    .split(/[-_.\s]+/)
+    .split(/[-_.\s]/)
     .map((word) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`)
     .join("");
 }

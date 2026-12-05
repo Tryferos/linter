@@ -120,7 +120,7 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
     const path = getSourcePath({ cwd, filename, sourceRoot });
     if (path === null) return {};
     const compiled = compileLayers(layers);
-    const importer = matchLayer(path, layers, compiled);
+    const importer = matchLayer(path, compiled);
     if (importer === null) {
       if (allowUnlayered) return {};
       return {
@@ -154,7 +154,7 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
     function checkSource(source: TSESTree.Node | null): void {
       if (source === null || !isStringLiteral(source)) return;
       const targetPath = resolveSourcePath(source.value, resolveContext);
-      const target = targetPath === null ? null : matchLayer(targetPath, layers, compiled);
+      const target = targetPath === null ? null : matchLayer(targetPath, compiled);
       if (target !== null) checkTarget(source, target);
     }
 
