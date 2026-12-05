@@ -1,7 +1,8 @@
 import type { TSESTree } from "@typescript-eslint/utils";
-import { DEFAULT_COMPONENT_FOLDERS, getMainComponentName, isComponentFile } from "../../utils/component-files.ts";
+import { DEFAULT_COMPONENT_FOLDERS, isComponentFile } from "../../utils/component-files.ts";
 import { createRule } from "../../utils/create-rule.ts";
 import { DEFAULT_IGNORED_FOLDERS, foldersSchema } from "../../utils/folders.ts";
+import { stripExtensions } from "../../utils/source-files.ts";
 import { getTopLevelFunctions } from "../../utils/top-level-declarations.ts";
 
 const DEFAULT_MAX_HELPER_LINES = 30;
@@ -73,7 +74,7 @@ export const mainComponentFirst = createRule<Options, MessageIds>({
     ],
   ) {
     if (!isComponentFile(context.filename, { componentFolders, ignoredFolders })) return {};
-    const component = getMainComponentName(context.filename);
+    const component = stripExtensions(context.filename);
 
     return {
       Program(program) {
