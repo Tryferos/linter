@@ -1,7 +1,6 @@
-import { dirname, relative, resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
-import { normalizePath } from "../../utils/folders.ts";
 import { type Aliases, aliasesSchema } from "../../utils/importers.ts";
 import {
   compileLayers,
@@ -13,7 +12,7 @@ import {
   matchLayer,
   toPascalCase,
 } from "../../utils/layers.ts";
-import { DEFAULT_SOURCE_ROOT, getSourcePath, sourceRootSchema } from "../../utils/source-files.ts";
+import { DEFAULT_SOURCE_ROOT, getPathInside, getSourcePath, sourceRootSchema } from "../../utils/source-files.ts";
 
 export type { Layer };
 
@@ -61,8 +60,7 @@ function resolveSourcePath(specifier: string, { cwd, filename, root, aliases }: 
   if (specifier.startsWith(".")) target = resolve(dirname(resolve(cwd, filename)), specifier);
   else if (alias === undefined) return null;
   else target = resolve(cwd, alias[1], specifier.slice(alias[0].length));
-  const path = normalizePath(relative(root, target));
-  return path.startsWith("..") || resolve(path) === path ? null : path;
+  return getPathInside(root, target);
 }
 
 function getExportedNames(node: TSESTree.ExportNamedDeclaration): { node: TSESTree.Node; name: string }[] {
