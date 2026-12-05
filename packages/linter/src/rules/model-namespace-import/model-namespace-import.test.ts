@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { modelNamespaceImport } from "./model-namespace-import.ts";
 
 const source = "@/models/user.model";
@@ -24,9 +24,15 @@ const cases: RuleCasesFor<typeof modelNamespaceImport> = {
     "export const isAdult = true;",
     "const isAdult = userModel.isAdult(user);",
     "const { name } = user;",
+    "import Account from '@/types';",
+    "import * as types from '@/types';",
+    'export * as "userModel" from "@/models/user.model";',
+    "const model = userModel;",
+    "const { isAdult } = getUserModel();",
+    "for (const { name } of userModels) {}",
   ],
   invalid: [
-    { code: "import { isAdult } from '@/models/user.model';", errors: [importNamespace] },
+    { code: "import { isAdult } from '@/models/user.model';", errors: [{ ...importNamespace, ...at(1, 1, 1, 47) }] },
     { code: "import userModel from '@/models/user.model';", errors: [importNamespace] },
     { code: "import userModel, * as rules from '@/models/user.model';", errors: [importNamespace] },
     { code: "import * as user from '@/models/user.model';", errors: [importNamespace] },
@@ -37,16 +43,20 @@ const cases: RuleCasesFor<typeof modelNamespaceImport> = {
         { messageId: "importNamespace", data: { name: "blogPostModel", source: "../models/blog/blog-post.model.ts" } },
       ],
     },
-    { code: "export { isAdult } from '@/models/user.model';", errors: [exportNamespace] },
+    { code: "export { isAdult } from '@/models/user.model';", errors: [{ ...exportNamespace, ...at(1, 1, 1, 47) }] },
     { code: "export * from '@/models/user.model';", errors: [exportNamespace] },
     { code: "export * as user from '@/models/user.model';", errors: [exportNamespace] },
     {
       code: "import { userModel as user } from '@/models';",
+      errors: [{ messageId: "keepName", data: { name: "userModel" }, ...at(1, 10, 1, 27) }],
+    },
+    {
+      code: "import { \"userModel\" as user } from '@/models';",
       errors: [{ messageId: "keepName", data: { name: "userModel" } }],
     },
     {
       code: "const { isAdult } = userModel;",
-      errors: [{ messageId: "noDestructuring", data: { name: "userModel" } }],
+      errors: [{ messageId: "noDestructuring", data: { name: "userModel" }, ...at(1, 7, 1, 30) }],
     },
   ],
 };
