@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { propsAboveComponent } from "./props-above-component.ts";
 
 const filename = "src/components/Card.tsx";
@@ -9,6 +9,8 @@ const undestructured = "export function Card(props: Props) { return <div {...pro
 
 const cases: RuleCasesFor<typeof propsAboveComponent> = {
   valid: [
+    { filename, code: "export { helper } from './helper';" },
+    { filename, code: "export function renderCard(props: Props) {}" },
     { filename, code: "type Props = { title: string };\nexport function Card({ title }: Props) { return <h2>{title}</h2>; }" },
     { filename, code: "export type Props = { title: string };\nexport const Card = ({ title }: Props) => <h2>{title}</h2>;" },
     { filename, code: "type Props = { title: string };\nexport default function Card({ title }: Props) { return <h2>{title}</h2>; }" },
@@ -30,18 +32,19 @@ const cases: RuleCasesFor<typeof propsAboveComponent> = {
       filename: "src/components/ui/button.tsx",
       code: undestructured,
       options: [{ ignoredFolders: [] }],
-      errors: [{ messageId: "destructure", data: { component: "Card", props: "CardProps" } }],
+      errors: [{ messageId: "destructure", data: { component: "Card", props: "CardProps" }, ...at(1, 22, 1, 34) }],
     },
     { filename, code: undestructured, errors: [{ messageId: "destructure", data: mainData }] },
     { filename, code: "const Title = function (props: TitleProps) {};", errors: [{ messageId: "destructure", data: titleData }] },
-    { filename, code: "export function Card({ title }: { title: string }) {}", errors: [{ messageId: "namedType", data: mainData }] },
+    { filename, code: "export function Card({ title }: { title: string }) {}", errors: [{ messageId: "namedType", data: mainData, ...at(1, 22, 1, 50) }] },
     { filename, code: "export function Card({ title }) {}", errors: [{ messageId: "namedType", data: mainData }] },
+    { filename, code: "export function Card({ title }: Types.Props) {}", errors: [{ messageId: "namedType", data: mainData }] },
     { filename, code: "export function Card({ title }: CardProps) {}", errors: [{ messageId: "namedType", data: mainData }] },
     { filename, code: "export const Title = ({ text }: Props) => text;", errors: [{ messageId: "namedType", data: titleData }] },
     {
       filename,
       code: "type Props = { title: string };\nconst gap = 4;\nexport function Card({ title }: Props) {}",
-      errors: [{ messageId: "typeAbove", data: mainData }],
+      errors: [{ messageId: "typeAbove", data: mainData, ...at(3, 1, 3, 42) }],
     },
     {
       filename,
