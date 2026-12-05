@@ -10,17 +10,20 @@ import type { NamedValuesOptions } from "./named-values.ts";
 import type { StructureOptions } from "./structure.ts";
 import type { TypesOptions } from "./types.ts";
 
-/** Options per preset. `false` turns a preset off, `true` or its options turn it on. */
+/**
+ * Options per preset. `false` turns a preset off, `true` or its options turn it on. A `layout` passed to one preset
+ * wins over the shared one.
+ */
 export type PresetOptions = {
   strictTypes?: boolean;
   types?: boolean | TypesOptions;
   naming?: boolean;
   maintaining?: boolean | MaintainingOptions;
   meta?: boolean | MetaOptions;
-  components?: boolean | Omit<ComponentsOptions, "layout">;
+  components?: boolean | ComponentsOptions;
   models?: boolean;
-  structure?: boolean | Omit<StructureOptions, "layout">;
-  designSystem?: boolean | Omit<DesignSystemOptions, "layout">;
+  structure?: boolean | StructureOptions;
+  designSystem?: boolean | DesignSystemOptions;
   explicitBehavior?: boolean | ExplicitBehaviorOptions;
   modernSyntax?: boolean;
   modularCode?: boolean | ModularCodeOptions;
