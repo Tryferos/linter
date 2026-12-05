@@ -46,8 +46,8 @@ export function getPathInside(root: string, file: string): string | null {
 
 /** Path inside the source root, or null for files outside it and for test files. */
 export function getSourcePath({ cwd, filename, sourceRoot }: LintedFile): string | null {
-  const path = getPathInside(resolve(cwd, sourceRoot), resolve(cwd, filename));
-  return path === null || isTestFile(path) ? null : path;
+  if (isTestFile(filename)) return null;
+  return getPathInside(resolve(cwd, sourceRoot), resolve(cwd, filename));
 }
 
 export function stripExtensions(file: string): string {
