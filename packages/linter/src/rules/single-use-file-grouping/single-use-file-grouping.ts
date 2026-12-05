@@ -79,7 +79,9 @@ export const singleUseFileGrouping = createRule<Options, MessageIds>({
     if (sourcePath === null || isInFolder(sourcePath, ignoredFolders)) return {};
     const kind = basename(dirname(sourcePath));
     if (!kindFolders.includes(kind)) return {};
-    const [owner, ...otherImporters] = getImporters({ cwd, filename, sourceRoot, aliases }) ?? [];
+    const importers = getImporters({ cwd, filename, sourceRoot, aliases });
+    if (importers === null) return {};
+    const [owner, ...otherImporters] = importers;
     if (owner === undefined || otherImporters.length > 0) return {};
     if (dirname(owner) !== dirname(resolve(cwd, filename))) return {};
     return {
