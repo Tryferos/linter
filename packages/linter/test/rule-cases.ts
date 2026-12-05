@@ -31,3 +31,7 @@ export type RuleCasesFor<Rule> = RuleCases<
   Extract<ESLintUtils.InferMessageIdsTypeFromRule<Rule>, string>,
   Extract<ESLintUtils.InferOptionsTypeFromRule<Rule>, JsonValue[]>
 >;
+
+export function at(line: number, column: number, endLine: number, endColumn: number) {
+  return { line, column, endLine, endColumn };
+}
