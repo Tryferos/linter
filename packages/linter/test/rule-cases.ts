@@ -5,6 +5,10 @@ export type JsonValue = string | number | boolean | null | JsonValue[] | { [key:
 export interface CaseError<MessageIds extends string> {
   messageId: MessageIds;
   data?: Record<string, string>;
+  line?: number;
+  column?: number;
+  endLine?: number;
+  endColumn?: number;
 }
 
 export interface ValidCase<Options extends JsonValue[]> {
