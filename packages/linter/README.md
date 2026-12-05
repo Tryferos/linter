@@ -32,7 +32,7 @@ These presets mostly configure built-in and third-party rules:
 | `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports` | none | `@eslint-react/eslint-plugin` |
 | `modern-syntax` | property shorthand, `replaceAll`, `Set` for membership checks | none | `eslint-plugin-unicorn` |
 | `modular-code` | limits on cognitive complexity (10, a `switch` counts as 1), nesting (3), parameters (3), file length (300) and function length (100), no nested ternaries, no parameter reassignment | `eslint-plugin-sonarjs` | `eslint-plugin-sonarjs` |
-| `named-values` | no magic numbers except `0`, `1` and `-1` | none | `typescript-eslint` |
+| `named-values` | no magic numbers except `0`, `1` and `-1`, `no-literal-comparison` | none | `typescript-eslint` |
 | `react-compiler` | no `useMemo`, `useCallback` or `memo` imports from React | none | none |
 
 - `strict-types` is type-aware, so it needs a `tsconfig.json` that covers the linted files. It leaves `consistent-type-definitions` (`type` or `interface`) and `consistent-indexed-object-style` (`Record` or index signature) to you; the `components` preset picks `type`, which `props-above-component` needs, and the `types` preset bans `Record`.
@@ -105,7 +105,7 @@ maintaining({
 | `explicit-behavior` | `no-side-effect-imports` |
 | `design-system` | `icon-button-tooltip`, `icon-size-classes`, `scroll-area-only` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
 | `modular-code` | `maxComplexity`, `maxDepth`, `maxNestedCallbacks`, `maxParams`, `maxLinesPerFile`, `maxLinesPerFunction` |
-| `named-values` | `ignore`, the numbers allowed without a name |
+| `named-values` | `ignore`, the numbers allowed without a name, and `no-literal-comparison` |
 
 The other presets take no options. Each rule's page below describes its own.
 
@@ -150,6 +150,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`model-namespace-import`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/model-namespace-import/model-namespace-import.md) | Import and use models as a namespace named after the file | ✅ | ✅ |
 | [`no-enum`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-enum/no-enum.md) | Disallow TypeScript enums; use `as const` objects or unions | ✅ | ✅ |
 | [`no-inline-type-operators`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-inline-type-operators/no-inline-type-operators.md) | Disallow conditional and mapped types in component files | ✅ | ✅ |
+| [`no-literal-comparison`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-comparison/no-literal-comparison.md) | Disallow comparing against string literals; compare against a named value | ✅ | ✅ |
 | [`no-literal-duration`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-duration/no-literal-duration.md) | Disallow numeric duration literals; use shared named durations | ✅ | ✅ |
 | [`no-literal-http-status`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-http-status/no-literal-http-status.md) | Disallow numeric HTTP status literals; use shared named constants | ✅ | ✅ |
 | [`no-model-classes`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-model-classes/no-model-classes.md) | Disallow classes in model files; write plain functions | ✅ | ✅ |

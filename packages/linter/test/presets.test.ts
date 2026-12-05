@@ -4,6 +4,7 @@ import { plugin as tstr } from "../src/index.ts";
 import { rules } from "../src/rules/index.ts";
 import { components as eslintComponents } from "../src/presets/linters/eslint/components.ts";
 import { explicitBehavior as eslintExplicitBehavior } from "../src/presets/linters/eslint/explicit-behavior.ts";
+import { namedValues as eslintNamedValues } from "../src/presets/linters/eslint/named-values.ts";
 import { designSystem as eslintDesignSystem } from "../src/presets/linters/eslint/design-system.ts";
 import { maintaining as eslintMaintaining } from "../src/presets/linters/eslint/maintaining.ts";
 import { meta as eslintMeta } from "../src/presets/linters/eslint/meta.ts";
@@ -13,6 +14,7 @@ import { structure as eslintStructure } from "../src/presets/linters/eslint/stru
 import { types as eslintTypes } from "../src/presets/linters/eslint/types.ts";
 import { components as oxlintComponents } from "../src/presets/linters/oxlint/components.ts";
 import { explicitBehavior as oxlintExplicitBehavior } from "../src/presets/linters/oxlint/explicit-behavior.ts";
+import { namedValues as oxlintNamedValues } from "../src/presets/linters/oxlint/named-values.ts";
 import { designSystem as oxlintDesignSystem } from "../src/presets/linters/oxlint/design-system.ts";
 import { maintaining as oxlintMaintaining } from "../src/presets/linters/oxlint/maintaining.ts";
 import { meta as oxlintMeta } from "../src/presets/linters/oxlint/meta.ts";
@@ -34,6 +36,7 @@ const oxlintPresets = {
   structure: oxlintStructure(),
   "design-system": oxlintDesignSystem(),
   "explicit-behavior": oxlintExplicitBehavior(),
+  "named-values": oxlintNamedValues(),
 };
 
 const eslintPresets = {
@@ -46,6 +49,7 @@ const eslintPresets = {
   structure: eslintStructure(),
   "design-system": eslintDesignSystem(),
   "explicit-behavior": eslintExplicitBehavior(),
+  "named-values": eslintNamedValues(),
 };
 
 function isTstrRule(name: string): boolean {

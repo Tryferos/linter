@@ -106,9 +106,10 @@ const presetCases: PresetCase[] = [
       const maxItems = 12;
       export const isFull = (items: Size[]) => items.length - 1 > maxItems;
       export const isLong = (items: Size[]) => items.length > 42;
+      export const isDraft = (status: string) => status === "draft";
     `,
-    oxlintRules: ["eslint(no-magic-numbers)"],
-    eslintRules: ["@typescript-eslint/no-magic-numbers"],
+    oxlintRules: ["eslint(no-magic-numbers)", "tstr(no-literal-comparison)"],
+    eslintRules: ["@typescript-eslint/no-magic-numbers", "tstr/no-literal-comparison"],
   },
   {
     name: "modular-code with a long switch",

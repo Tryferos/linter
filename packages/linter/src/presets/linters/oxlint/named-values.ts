@@ -5,6 +5,7 @@ export type { NamedValuesOptions };
 
 export function namedValues(options?: NamedValuesOptions): OxlintConfig {
   return {
+    jsPlugins: ["@tstr/linter"],
     rules: namedValuesRules(options).oxlint,
   };
 }

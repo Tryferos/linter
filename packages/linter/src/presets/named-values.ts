@@ -1,4 +1,5 @@
-import type { RulesPerLinter } from "../utils/preset-rules.ts";
+import type { NoLiteralComparisonOptions } from "../rules/no-literal-comparison/no-literal-comparison.ts";
+import { type RulesPerLinter, withOptions } from "../utils/preset-rules.ts";
 
 export interface NamedValuesOptions {
   /**
@@ -6,17 +7,23 @@ export interface NamedValuesOptions {
    * @default [0, 1, -1]
    */
   ignore?: number[];
+  "no-literal-comparison"?: NoLiteralComparisonOptions;
 }
 
 /**
- * WHAT: Requires a named constant for every number, except the ones in `ignore`.
+ * WHAT: Requires a named constant for every number, except the ones in `ignore`, and for every string compared with
+ * `===`.
  *
- * WHY: A bare `42` doesn't say what it means or which other `42` has to change with it.
+ * WHY: A bare `42` or `"draft"` doesn't say what it means or which other copy has to change with it.
  */
-export function namedValuesRules({ ignore = [0, 1, -1] }: NamedValuesOptions = {}): RulesPerLinter {
+export function namedValuesRules({
+  ignore = [0, 1, -1],
+  "no-literal-comparison": literalComparison,
+}: NamedValuesOptions = {}): RulesPerLinter {
   const options = { ignore, enforceConst: true, ignoreNumericLiteralTypes: true, ignoreTypeIndexes: true };
+  const comparison = withOptions(literalComparison);
   return {
-    oxlint: { "no-magic-numbers": ["error", options] },
-    eslint: { "@typescript-eslint/no-magic-numbers": ["error", options] },
+    oxlint: { "no-magic-numbers": ["error", options], "tstr/no-literal-comparison": comparison },
+    eslint: { "@typescript-eslint/no-magic-numbers": ["error", options], "tstr/no-literal-comparison": comparison },
   };
 }

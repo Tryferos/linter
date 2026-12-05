@@ -7,6 +7,7 @@ import { mainComponentFirst } from "./main-component-first/main-component-first.
 import { modelNamespaceImport } from "./model-namespace-import/model-namespace-import.ts";
 import { noEnum } from "./no-enum/no-enum.ts";
 import { noInlineTypeOperators } from "./no-inline-type-operators/no-inline-type-operators.ts";
+import { noLiteralComparison } from "./no-literal-comparison/no-literal-comparison.ts";
 import { noLiteralDuration } from "./no-literal-duration/no-literal-duration.ts";
 import { noLiteralHttpStatus } from "./no-literal-http-status/no-literal-http-status.ts";
 import { noModelClasses } from "./no-model-classes/no-model-classes.ts";
@@ -31,6 +32,7 @@ export const rules = {
   "model-namespace-import": modelNamespaceImport,
   "no-enum": noEnum,
   "no-inline-type-operators": noInlineTypeOperators,
+  "no-literal-comparison": noLiteralComparison,
   "no-literal-duration": noLiteralDuration,
   "no-literal-http-status": noLiteralHttpStatus,
   "no-model-classes": noModelClasses,
