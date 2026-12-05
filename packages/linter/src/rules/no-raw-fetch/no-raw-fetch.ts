@@ -1,10 +1,9 @@
-import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
 import { allowedFilesSchema, formatAllowedFiles, isAllowedFile } from "../../utils/allowed-files.ts";
 import { createRule } from "../../utils/create-rule.ts";
-import { getMemberName } from "../../utils/static-name.ts";
+import { getStaticPath } from "../../utils/static-path.ts";
 
 const DEFAULT_ALLOWED_FILES = ["api-client.ts"];
-const GLOBAL_OBJECTS = new Set(["globalThis", "window", "self"]);
+const FETCH_PATHS = new Set(["fetch", "globalThis.fetch", "window.fetch", "self.fetch"]);
 
 export type NoRawFetchOptions = {
   /**
@@ -16,13 +15,6 @@ export type NoRawFetchOptions = {
 
 type Options = [NoRawFetchOptions];
 type MessageIds = "noRawFetch";
-
-function isGlobalFetch(callee: TSESTree.Expression): boolean {
-  if (callee.type === AST_NODE_TYPES.Identifier) return callee.name === "fetch";
-  if (callee.type !== AST_NODE_TYPES.MemberExpression) return false;
-  if (callee.object.type !== AST_NODE_TYPES.Identifier) return false;
-  return GLOBAL_OBJECTS.has(callee.object.name) && getMemberName(callee) === "fetch";
-}
 
 export const noRawFetch = createRule<Options, MessageIds>({
   name: "no-raw-fetch",
@@ -48,7 +40,7 @@ export const noRawFetch = createRule<Options, MessageIds>({
     if (isAllowedFile(context.filename, allowedFiles)) return {};
     return {
       CallExpression(node) {
-        if (!isGlobalFetch(node.callee)) return;
+        if (!FETCH_PATHS.has(getStaticPath(node.callee))) return;
         context.report({ node, messageId: "noRawFetch", data: { allowedFiles: formatAllowedFiles(allowedFiles) } });
       },
     };
