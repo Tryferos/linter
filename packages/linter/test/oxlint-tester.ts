@@ -13,7 +13,7 @@ export interface CaseResult {
 
 const RUNNER = join(import.meta.dirname, "oxlint-node-runner.ts");
 const RULES_DIR = join(import.meta.dirname, "../src/rules");
-const testerConfig: RuleTester.Config = { languageOptions: { parserOptions: { lang: "ts" } } };
+const testerConfig: RuleTester.Config = { eslintCompat: true, languageOptions: { parserOptions: { lang: "ts" } } };
 
 let collectedResults: CaseResult[] | null = null;
 
