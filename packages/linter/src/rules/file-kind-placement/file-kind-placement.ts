@@ -1,5 +1,4 @@
 import { basename, dirname } from "node:path";
-import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
 import { DEFAULT_SOURCE_ROOT, getSourcePath, sourceRootSchema } from "../../utils/source-files.ts";
 import { getTopLevelFunctions } from "../../utils/top-level-declarations.ts";
@@ -11,12 +10,6 @@ interface KindFolders {
   hooks: string;
   lib: string;
   data: string;
-}
-
-interface NamedExport {
-  name: string;
-  kind: Kind;
-  node: TSESTree.Node;
 }
 
 const KINDS: Kind[] = ["components", "hooks", "lib", "data"];
@@ -53,17 +46,6 @@ function getFunctionKind(name: string): Kind {
   return COMPONENT_NAME.test(name) ? "components" : "lib";
 }
 
-function getExports(statement: TSESTree.ExportNamedDeclaration): NamedExport[] {
-  const functions = getTopLevelFunctions(statement).map(({ name, node }) => ({ name, node, kind: getFunctionKind(name) }));
-  if (statement.declaration?.type !== AST_NODE_TYPES.VariableDeclaration) return functions;
-  const functionNodes = new Set<TSESTree.Node>(functions.map(({ node }) => node));
-  const values = statement.declaration.declarations.flatMap((declarator): NamedExport[] => {
-    if (functionNodes.has(declarator) || declarator.id.type !== AST_NODE_TYPES.Identifier) return [];
-    return [{ name: declarator.id.name, kind: "data", node: declarator }];
-  });
-  return [...functions, ...values];
-}
-
 export const fileKindPlacement = createRule<Options, MessageIds>({
   name: "file-kind-placement",
   meta: {
@@ -97,11 +79,13 @@ export const fileKindPlacement = createRule<Options, MessageIds>({
     const folders = { ...DEFAULT_FOLDERS, ...customFolders };
     const sourcePath = getSourcePath({ cwd: context.cwd, filename: context.filename, sourceRoot });
     if (sourcePath === null) return {};
-    const folder = dirname(sourcePath)
+    const kindOfFolder = new Map(KINDS.map((kind) => [folders[kind], kind]));
+    const fileKind = dirname(sourcePath)
       .split("/")
-      .findLast((segment) => KINDS.some((kind) => folders[kind] === segment));
-    const fileKind = KINDS.find((kind) => folders[kind] === folder);
-    if (folder === undefined || fileKind === undefined) return {};
+      .map((segment) => kindOfFolder.get(segment))
+      .findLast((kind) => kind !== undefined);
+    if (fileKind === undefined) return {};
+    const folder = folders[fileKind];
     if (fileKind === "components" && !sourcePath.endsWith(".tsx")) {
       return {
         Program(node) {
@@ -111,8 +95,9 @@ export const fileKindPlacement = createRule<Options, MessageIds>({
     }
     return {
       ExportNamedDeclaration(statement) {
-        for (const { name, kind, node } of getExports(statement)) {
-          if (kind === fileKind || kind === "data") continue;
+        for (const { name, node } of getTopLevelFunctions(statement)) {
+          const kind = getFunctionKind(name);
+          if (kind === fileKind) continue;
           context.report({ node, messageId: "misplacedExport", data: { name, home: folders[kind], folder } });
         }
       },
