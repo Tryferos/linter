@@ -25,7 +25,9 @@ export type MainComponentFirstOptions = {
 };
 
 type Options = [MainComponentFirstOptions];
-type MessageIds = "mainFirst" | "smallHelpers";
+type MessageIds = "mainFirst" | "smallHelpers" | "otherComponent";
+
+const COMPONENT_NAME = /^[A-Z]/;
 
 function countLines(node: TSESTree.Node): number {
   return node.loc.end.line - node.loc.start.line + 1;
@@ -37,12 +39,15 @@ export const mainComponentFirst = createRule<Options, MessageIds>({
     type: "suggestion",
     docs: {
       category: "components",
-      description: "Require a component file to start with the exported component it is named after, and keep helpers small.",
+      description:
+        "Require a component file to start with the exported component it is named after, export no other component, and keep helpers small.",
     },
     messages: {
       mainFirst: "Start the file with its exported component `{{component}}`. Helpers go after it.",
       smallHelpers:
         "`{{name}}` is {{lines}} lines. Helpers next to a component have at most {{max}} lines; move it to its own file.",
+      otherComponent:
+        "`{{name}}` is a second exported component in `{{component}}`'s file. Move it to its own file, or name it `{{component}}…` if it is part of `{{component}}`.",
     },
     schema: [
       {
@@ -84,6 +89,10 @@ export const mainComponentFirst = createRule<Options, MessageIds>({
         }
         for (const { name, node, exported } of helpers) {
           const isPartOfComponent = exported && name.startsWith(component);
+          if (exported && !isPartOfComponent && COMPONENT_NAME.test(name)) {
+            context.report({ node, messageId: "otherComponent", data: { name, component } });
+            continue;
+          }
           const lines = countLines(node);
           if (isPartOfComponent || lines <= maxHelperLines) continue;
           context.report({

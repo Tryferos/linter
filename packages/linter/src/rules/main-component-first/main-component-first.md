@@ -1,6 +1,6 @@
 # `tstr/main-component-first`
 
-Require a component file to start with the exported component it is named after, and keep the helpers below it small.
+Require a component file to start with the exported component it is named after, export no other component, and keep the helpers below it small.
 
 | Linter | Supported |
 | ------ | --------- |
@@ -10,7 +10,7 @@ Require a component file to start with the exported component it is named after,
 
 ## Why
 
-The component you opened the file for should be the first thing you read. Helpers above it push it down the page, and a large helper is a second component hiding in the wrong file.
+The component you opened the file for should be the first thing you read. Helpers above it push it down the page, and a large helper is a second component hiding in the wrong file. A second exported component can't be found from the JSX that uses it, because its file has another name.
 
 ## ❌ Incorrect
 
@@ -22,6 +22,10 @@ function Avatar() {
 
 export function UserCard() {
   return <Avatar />;
+}
+
+export function UserBadge() {
+  return <span />;
 }
 ```
 
@@ -38,7 +42,7 @@ function Avatar() {
 }
 ```
 
-The component name is the file name up to the first dot, so `UserCard.shared.tsx` must start with `UserCard`. Only top-level functions and arrow functions count; types, imports and constants may come first. Exported functions whose name starts with the component's name, such as `UserCardSkeleton`, may be any length.
+The component name is the file name up to the first dot, so `UserCard.shared.tsx` must start with `UserCard`. Only top-level functions and arrow functions count; types, imports and constants may come first. Exported functions whose name starts with the component's name, such as `UserCardSkeleton`, may be any length. Any other exported PascalCase function is a second component and is reported.
 
 ## Options
 
