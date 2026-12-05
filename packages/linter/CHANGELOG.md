@@ -1,5 +1,15 @@
 # @tstr/linter
 
+## 0.9.0
+
+### Minor Changes
+
+- [`863e695`](https://github.com/Tryferos/linter/commit/863e6950f9bcd83dce5fd47df50f0e5b5af5fa96) Thanks [@Tryferos](https://github.com/Tryferos)! - `design-system` takes `shadcn: false` to keep only its own rules, without `@shadcn/lint`. `tstr()` turns it on for projects with Tailwind and adds the shadcn rules only when `@shadcn/lint` is installed.
+
+### Patch Changes
+
+- [`cba36c6`](https://github.com/Tryferos/linter/commit/cba36c63e33a8b3eb17a4f999000e0301d948fdc) Thanks [@Tryferos](https://github.com/Tryferos)! - `classes-to-component` also catches classes with Tailwind v4's trailing important modifier, like `overflow-auto!`.
+
 ## 0.8.0
 
 ### Minor Changes
