@@ -1,11 +1,31 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { rootConfigWithoutRules } from "./root-config-without-rules.ts";
 
 const bannedKeyError = (key: string) => ({ messageId: "bannedKey", data: { key } }) as const;
 
+const inlineRules = `export default { rules: { "no-console": "error" } };`;
+const configFileNames = [
+  "oxlint.config.mts",
+  "oxlint.config.js",
+  "oxlint.config.mjs",
+  "eslint.config.mts",
+  "eslint.config.js",
+  "eslint.config.mjs",
+];
+
 const cases: RuleCasesFor<typeof rootConfigWithoutRules> = {
   valid: [
+    { filename: "oxlint.config.ts", code: "export default defineConfig({ rules: correctness.rules });" },
+    { filename: "oxlint.config.ts", code: "export default [, base];" },
+    { filename: "oxlint.config.ts", code: "export default base;" },
+    { filename: "oxlint.config.ts", code: "export default merge({ overrides: [] });", options: [{ bannedKeys: ["overrides"] }] },
+    { filename: "oxlint.config.ts", code: "export default tools.defineConfig({ overrides: [] });", options: [{ bannedKeys: ["overrides"] }] },
+    {
+      filename: "oxlint.config.ts",
+      code: `export default { rules: { "no-console": "error" } };`,
+      options: [{ configFiles: ["lint.config.ts"] }],
+    },
     {
       filename: "oxlint.config.ts",
       code: `
@@ -52,13 +72,26 @@ const cases: RuleCasesFor<typeof rootConfigWithoutRules> = {
     },
   ],
   invalid: [
+    ...configFileNames.map((filename) => ({ filename, code: inlineRules, errors: [{ messageId: "inlineRules" as const }] })),
+    {
+      filename: "oxlint.config.ts",
+      code: "export default defineConfig({ ...base, overrides: [] });",
+      options: [{ bannedKeys: ["overrides"] }],
+      errors: [bannedKeyError("overrides")],
+    },
+    {
+      filename: "oxlint.config.ts",
+      code: inlineRules,
+      options: [{ bannedKeys: ["rules"] }],
+      errors: [{ messageId: "inlineRules" }],
+    },
     {
       filename: "oxlint.config.ts",
       code: `
         import { defineConfig } from "oxlint";
         export default defineConfig({ rules: { "no-console": "error" } });
       `,
-      errors: [{ messageId: "inlineRules" }],
+      errors: [{ messageId: "inlineRules", ...at(3, 39, 3, 71) }],
     },
     {
       filename: "eslint.config.mjs",
@@ -80,7 +113,7 @@ const cases: RuleCasesFor<typeof rootConfigWithoutRules> = {
       filename: "oxlint.config.ts",
       code: `export default defineConfig({ extends: [base], jsPlugins, "overrides": [...tests.overrides] });`,
       options: [{ bannedKeys: ["overrides", "jsPlugins"] }],
-      errors: [bannedKeyError("jsPlugins"), bannedKeyError("overrides")],
+      errors: [{ ...bannedKeyError("jsPlugins"), ...at(1, 48, 1, 57) }, bannedKeyError("overrides")],
     },
     {
       filename: "oxlint.config.ts",
