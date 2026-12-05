@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { noSideEffectImports } from "./no-side-effect-imports.ts";
 
 function bindName(source: string) {
@@ -19,7 +19,7 @@ const cases: RuleCasesFor<typeof noSideEffectImports> = {
     { code: 'import "./theme.scss";', options: [{ allow: ["**/*.{css,scss}"] }] },
   ],
   invalid: [
-    { code: 'import "./setup";', errors: [bindName("./setup")] },
+    { code: 'import "./setup";', errors: [{ ...bindName("./setup"), ...at(1, 1, 1, 18) }] },
     { code: 'import "tw-animate-css";', errors: [bindName("tw-animate-css")] },
     { code: 'import {} from "./setup";', errors: [bindName("./setup")] },
     { code: 'import "./globals.css";', options: [{ allow: ["server-only"] }], errors: [bindName("./globals.css")] },
