@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { FIXTURE_ROOT, fixtureFile } from "../../../test/structure-fixture.ts";
 import { singleUseFileGrouping } from "./single-use-file-grouping.ts";
 
@@ -12,6 +12,9 @@ function groupWithHeader(file: string) {
 
 const cases: RuleCasesFor<typeof singleUseFileGrouping> = {
   valid: [
+    { filename: fixtureFile("components/Logo.test.tsx"), code, options: [{ sourceRoot }] },
+    { filename: fixtureFile("components/Divider.tsx"), code, options: [{ sourceRoot }] },
+    { filename: fixtureFile("components/Banner.tsx"), code, options: [{ sourceRoot }] },
     { filename: fixtureFile("components/Card.tsx"), code, options: [{ sourceRoot }] },
     { filename: fixtureFile("components/Header.tsx"), code, options: [{ sourceRoot }] },
     { filename: fixtureFile("components/menu/MenuItem.tsx"), code, options: [{ sourceRoot }] },
@@ -21,7 +24,25 @@ const cases: RuleCasesFor<typeof singleUseFileGrouping> = {
     { filename: fixtureFile("components/missing.tsx"), code, options: [{ sourceRoot }] },
   ],
   invalid: [
-    { filename: fixtureFile("components/Logo.tsx"), code, options: [{ sourceRoot }], errors: [groupWithHeader("Logo.tsx")] },
+    {
+      filename: fixtureFile("components/SiteLogo.tsx"),
+      code,
+      options: [{ sourceRoot }],
+      errors: [{ messageId: "groupWithOwner", data: { file: "SiteLogo.tsx", owner: "SiteHeader.tsx", kind: "components", folder: "site-header" } }],
+    },
+    {
+      filename: fixtureFile("components/FooterLinks.tsx"),
+      code,
+      options: [{ sourceRoot }],
+      errors: [{ messageId: "groupWithOwner", data: { file: "FooterLinks.tsx", owner: "site_footer.tsx", kind: "components", folder: "site-footer" } }],
+    },
+    { filename: fixtureFile("components/Logo.tsx"), code, options: [{ sourceRoot }], errors: [{ ...groupWithHeader("Logo.tsx"), ...at(1, 1, 1, 24) }] },
+    {
+      filename: fixtureFile("components/Logo.tsx"),
+      code,
+      options: [{ sourceRoot, aliases: { "@/": sourceRoot }, kindFolders: ["components"], ignoredFolders: ["hooks"] }],
+      errors: [groupWithHeader("Logo.tsx")],
+    },
     {
       filename: fixtureFile("components/Badge.shared.tsx"),
       code,
