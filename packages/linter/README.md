@@ -93,7 +93,7 @@ These presets mostly configure built-in and third-party rules:
 | ------ | ------- | ---------------------- | ---------------------- |
 | `strict-types` | typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked` rules, no unsafe type assertions, no `void` expressions, `import type` for type-only imports, exhaustive `switch` over unions, a compare function in sorts, booleans in conditions | `oxlint-tsgolint` | `typescript-eslint` |
 | `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports`, no array index as `key` | none | `@eslint-react/eslint-plugin` |
-| `modern-syntax` | property shorthand, `replaceAll`, `Set` for membership checks | none | `eslint-plugin-unicorn` |
+| `modern-syntax` | property shorthand, `replaceAll`, `Set` for membership checks, `no-accumulating-spread` | none | `eslint-plugin-unicorn` |
 | `modular-code` | limits on cognitive complexity (10, a `switch` counts as 1), nesting (3), parameters (3), file length (300) and function length (100), no nested ternaries, no parameter reassignment | `eslint-plugin-sonarjs` | `eslint-plugin-sonarjs` |
 | `named-values` | no magic numbers except `0`, `1` and `-1`, `no-literal-comparison` | none | `typescript-eslint` |
 | `react-compiler` | no `useMemo`, `useCallback` or `memo` imports from React | none | none |
@@ -265,6 +265,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`main-component-first`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/main-component-first/main-component-first.md) | Start component files with the component they are named after, export no other component, keep helpers small | ✅ | ✅ |
 | [`model-namespace-import`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/model-namespace-import/model-namespace-import.md) | Import and use models as a namespace named after the file | ✅ | ✅ |
 | [`module-boundaries`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/module-boundaries/module-boundaries.md) | Let each layer import only itself and lower layers, and features only through their entry | ✅ | ✅ |
+| [`no-accumulating-spread`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-accumulating-spread/no-accumulating-spread.md) | Disallow spreading an accumulator into a copy on every iteration | ✅ | ✅ |
 | [`no-console`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-console/no-console.md) | Disallow `console` outside the logger module | ✅ | ✅ |
 | [`no-enum`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-enum/no-enum.md) | Disallow TypeScript enums; use `as const` objects or unions | ✅ | ✅ |
 | [`no-inline-type-operators`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-inline-type-operators/no-inline-type-operators.md) | Disallow conditional and mapped types in component files | ✅ | ✅ |

@@ -10,7 +10,8 @@ export type RuleCategory =
   | "structure"
   | "design-system"
   | "explicit-behavior"
-  | "named-values";
+  | "named-values"
+  | "modern-syntax";
 
 export interface TstrRuleDocs {
   /** Intent preset that enables the rule. */

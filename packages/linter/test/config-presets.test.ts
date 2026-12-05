@@ -109,9 +109,20 @@ const presetCases: PresetCase[] = [
       export const isRole = (role: string) => !roles.includes(role);
       export const wrap = (role: string) => ({ role: role });
       export const dashed = (text: string) => text.replace(/ /g, "-");
+      export const byRole = (roles: string[]) => roles.reduce((all, role) => ({ ...all, [role]: true }), {});
     `,
-    oxlintRules: ["eslint(object-shorthand)", "unicorn(prefer-set-has)", "unicorn(prefer-string-replace-all)"],
-    eslintRules: ["object-shorthand", "unicorn/prefer-set-has", "unicorn/prefer-string-replace-all"],
+    oxlintRules: [
+      "eslint(object-shorthand)",
+      "tstr(no-accumulating-spread)",
+      "unicorn(prefer-set-has)",
+      "unicorn(prefer-string-replace-all)",
+    ],
+    eslintRules: [
+      "object-shorthand",
+      "tstr/no-accumulating-spread",
+      "unicorn/prefer-set-has",
+      "unicorn/prefer-string-replace-all",
+    ],
   },
   {
     name: "modular-code",
