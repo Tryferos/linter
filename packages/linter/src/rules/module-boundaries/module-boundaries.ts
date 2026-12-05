@@ -122,7 +122,7 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [{ sourceRoot: DEFAULT_SOURCE_ROOT, layers: DEFAULT_LAYERS, allowUnlayered: true }],
+  defaultOptions: [{}],
   create(context, [{ sourceRoot = DEFAULT_SOURCE_ROOT, aliases, layers = DEFAULT_LAYERS, allowUnlayered = true }]) {
     const { cwd, filename } = context;
     const path = getSourcePath({ cwd, filename, sourceRoot });

@@ -43,7 +43,7 @@ export const noRawFetch = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [{ allowedFiles: DEFAULT_ALLOWED_FILES }],
+  defaultOptions: [{}],
   create(context, [{ allowedFiles = DEFAULT_ALLOWED_FILES }]) {
     if (isAllowedFile(context.filename, allowedFiles)) return {};
     return {

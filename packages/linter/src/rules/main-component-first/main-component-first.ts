@@ -61,13 +61,7 @@ export const mainComponentFirst = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [
-    {
-      componentFolders: DEFAULT_COMPONENT_FOLDERS,
-      ignoredFolders: DEFAULT_IGNORED_FOLDERS,
-      maxHelperLines: DEFAULT_MAX_HELPER_LINES,
-    },
-  ],
+  defaultOptions: [{}],
   create(
     context,
     [

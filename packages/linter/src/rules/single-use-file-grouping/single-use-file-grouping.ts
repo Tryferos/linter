@@ -63,9 +63,7 @@ export const singleUseFileGrouping = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [
-    { sourceRoot: DEFAULT_SOURCE_ROOT, kindFolders: DEFAULT_KIND_FOLDERS, ignoredFolders: DEFAULT_IGNORED_FOLDERS },
-  ],
+  defaultOptions: [{}],
   create(
     context,
     [

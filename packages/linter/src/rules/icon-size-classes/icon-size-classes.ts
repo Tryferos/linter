@@ -34,7 +34,7 @@ export const iconSizeClasses = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [{ ignoredComponents: DEFAULT_IGNORED_COMPONENTS }],
+  defaultOptions: [{}],
   create(context, [{ ignoredComponents = DEFAULT_IGNORED_COMPONENTS }]) {
     return {
       JSXAttribute(node) {

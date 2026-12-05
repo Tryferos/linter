@@ -28,7 +28,7 @@ export const noSideEffectImports = createRule<Options, MessageIds>({
     },
     schema: [{ type: "object", properties: { allow: globsSchema }, additionalProperties: false }],
   },
-  defaultOptions: [{ allow: DEFAULT_ALLOW }],
+  defaultOptions: [{}],
   create(context, [{ allow = DEFAULT_ALLOW }]) {
     return {
       ImportDeclaration(node) {

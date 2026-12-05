@@ -52,7 +52,7 @@ export const concernFolderSize = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [{ sourceRoot: DEFAULT_SOURCE_ROOT, kindFolders: DEFAULT_KIND_FOLDERS }],
+  defaultOptions: [{}],
   create(context, [{ sourceRoot = DEFAULT_SOURCE_ROOT, kindFolders = DEFAULT_KIND_FOLDERS }]) {
     const { cwd, filename } = context;
     const sourcePath = getSourcePath({ cwd, filename, sourceRoot });

@@ -82,7 +82,7 @@ export const rootConfigWithoutRules = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [{ configFiles: DEFAULT_CONFIG_FILES, bannedKeys: DEFAULT_BANNED_KEYS }],
+  defaultOptions: [{}],
   create(context, [{ configFiles = DEFAULT_CONFIG_FILES, bannedKeys = DEFAULT_BANNED_KEYS }]) {
     if (!configFiles.includes(basename(context.filename))) return {};
     const bannedKeyNames = new Set(bannedKeys);

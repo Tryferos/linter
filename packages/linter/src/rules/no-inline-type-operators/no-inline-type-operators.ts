@@ -39,7 +39,7 @@ export const noInlineTypeOperators = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [{ componentFolders: DEFAULT_COMPONENT_FOLDERS, ignoredFolders: DEFAULT_IGNORED_FOLDERS }],
+  defaultOptions: [{}],
   create(context, [{ componentFolders = DEFAULT_COMPONENT_FOLDERS, ignoredFolders = DEFAULT_IGNORED_FOLDERS }]) {
     if (!isComponentFile(context.filename, { componentFolders, ignoredFolders })) return {};
 

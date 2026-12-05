@@ -50,7 +50,7 @@ export const noLiteralHttpStatus = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [{ properties: DEFAULT_PROPERTIES, methods: DEFAULT_METHODS }],
+  defaultOptions: [{}],
   create(context, [{ properties = DEFAULT_PROPERTIES, methods = DEFAULT_METHODS }]) {
     const propertyNames = new Set(properties);
     const methodNames = new Set(methods);

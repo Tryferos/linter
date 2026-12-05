@@ -67,15 +67,7 @@ export const iconButtonTooltip = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [
-    {
-      ignoredFolders: DEFAULT_IGNORED_FOLDERS,
-      buttons: DEFAULT_BUTTONS,
-      tooltips: DEFAULT_TOOLTIPS,
-      tooltipProp: DEFAULT_TOOLTIP_PROP,
-      hint: DEFAULT_HINT,
-    },
-  ],
+  defaultOptions: [{}],
   create(
     context,
     [

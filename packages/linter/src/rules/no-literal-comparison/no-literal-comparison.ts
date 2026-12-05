@@ -47,7 +47,7 @@ export const noLiteralComparison = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [{ ignore: DEFAULT_IGNORE }],
+  defaultOptions: [{}],
   create(context, [{ ignore = DEFAULT_IGNORE }]) {
     function check(literal: TSESTree.Node, other: TSESTree.Node): void {
       const value = getStringValue(literal);

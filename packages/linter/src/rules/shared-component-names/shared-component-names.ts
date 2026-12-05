@@ -61,13 +61,7 @@ export const sharedComponentNames = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [
-    {
-      sourceRoot: DEFAULT_SOURCE_ROOT,
-      componentFolders: DEFAULT_COMPONENT_FOLDERS,
-      ignoredFolders: DEFAULT_IGNORED_FOLDERS,
-    },
-  ],
+  defaultOptions: [{}],
   create(
     context,
     [

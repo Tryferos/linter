@@ -92,7 +92,7 @@ export const fileKindPlacement = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [{ sourceRoot: DEFAULT_SOURCE_ROOT, folders: DEFAULT_FOLDERS }],
+  defaultOptions: [{}],
   create(context, [{ sourceRoot = DEFAULT_SOURCE_ROOT, folders: customFolders }]) {
     const folders = { ...DEFAULT_FOLDERS, ...customFolders };
     const sourcePath = getSourcePath({ cwd: context.cwd, filename: context.filename, sourceRoot });

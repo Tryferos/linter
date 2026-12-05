@@ -39,7 +39,7 @@ export const noTypeCasts = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [{ allowConst: true }],
+  defaultOptions: [{}],
   create(context, [{ allowConst = true }]) {
     function check(node: TSESTree.TSAsExpression | TSESTree.TSTypeAssertion): void {
       if (allowConst && isConstAssertion(node.typeAnnotation)) return;

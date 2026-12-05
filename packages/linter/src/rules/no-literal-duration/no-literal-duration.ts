@@ -70,9 +70,7 @@ export const noLiteralDuration = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [
-    { properties: DEFAULT_PROPERTIES, functions: DEFAULT_FUNCTIONS, allowedFiles: DEFAULT_ALLOWED_FILES },
-  ],
+  defaultOptions: [{}],
   create(
     context,
     [{ properties = DEFAULT_PROPERTIES, functions = DEFAULT_FUNCTIONS, allowedFiles = DEFAULT_ALLOWED_FILES }],

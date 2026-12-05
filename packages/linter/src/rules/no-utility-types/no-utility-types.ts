@@ -33,7 +33,7 @@ export const noUtilityTypes = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [{ banned: DEFAULT_BANNED }],
+  defaultOptions: [{}],
   create(context, [{ banned = DEFAULT_BANNED }]) {
     const bannedNames = new Set(banned);
     return {

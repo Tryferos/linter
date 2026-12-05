@@ -79,7 +79,7 @@ export const classesToComponent = createRule<Options, MessageIds>({
       },
     ],
   },
-  defaultOptions: [{ ignoredFolders: DEFAULT_IGNORED_FOLDERS, replacements: DEFAULT_REPLACEMENTS }],
+  defaultOptions: [{}],
   create(context, [{ ignoredFolders = DEFAULT_IGNORED_FOLDERS, replacements = DEFAULT_REPLACEMENTS }]) {
     if (isInFolder(context.filename, ignoredFolders)) return {};
     const compiled: CompiledReplacement[] = replacements.map((replacement) => ({
