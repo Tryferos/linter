@@ -1,6 +1,6 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
-import { getNumberLiteral } from "../../utils/number-literal.ts";
+import { getNumberLiteral, isInteger } from "../../utils/number-literal.ts";
 import { getMemberName, getPropertyKeyName } from "../../utils/static-name.ts";
 
 const DEFAULT_PROPERTIES = ["status", "statusCode"];
@@ -28,7 +28,7 @@ type MessageIds = "noLiteralHttpStatus";
 const namesSchema = { type: "array", items: { type: "string" }, uniqueItems: true } as const;
 
 function isHttpStatus(value: number | null): value is number {
-  return value !== null && Number.isInteger(value) && value >= MIN_STATUS && value <= MAX_STATUS;
+  return isInteger(value) && value >= MIN_STATUS && value <= MAX_STATUS;
 }
 
 export const noLiteralHttpStatus = createRule<Options, MessageIds>({
@@ -52,13 +52,12 @@ export const noLiteralHttpStatus = createRule<Options, MessageIds>({
   },
   defaultOptions: [{}],
   create(context, [{ properties = DEFAULT_PROPERTIES, methods = DEFAULT_METHODS }]) {
-    const propertyNames = new Set(properties);
-    const methodNames = new Set(methods);
+    const propertyNames = new Set<string | null>(properties);
+    const methodNames = new Set<string | null>(methods);
 
     function isStatusMember(node: TSESTree.Node): boolean {
       if (node.type !== AST_NODE_TYPES.MemberExpression) return false;
-      const name = getMemberName(node);
-      return name !== null && propertyNames.has(name);
+      return propertyNames.has(getMemberName(node));
     }
 
     function reportIfStatus(node: TSESTree.Node): void {
@@ -69,8 +68,7 @@ export const noLiteralHttpStatus = createRule<Options, MessageIds>({
 
     return {
       Property(node) {
-        const name = getPropertyKeyName(node);
-        if (name === null || !propertyNames.has(name)) return;
+        if (!propertyNames.has(getPropertyKeyName(node))) return;
         reportIfStatus(node.value);
       },
       AssignmentExpression(node) {
@@ -89,8 +87,7 @@ export const noLiteralHttpStatus = createRule<Options, MessageIds>({
       },
       CallExpression(node) {
         if (node.callee.type !== AST_NODE_TYPES.MemberExpression) return;
-        const name = getMemberName(node.callee);
-        if (name === null || !methodNames.has(name)) return;
+        if (!methodNames.has(getMemberName(node.callee))) return;
         const [firstArgument] = node.arguments;
         if (firstArgument !== undefined) reportIfStatus(firstArgument);
       },
