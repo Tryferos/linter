@@ -33,14 +33,14 @@ type Options = [ClassesToComponentOptions];
 type MessageIds = "useComponent" | "useComponentFrom";
 
 const nameSchema = { type: "string", minLength: 1 } as const;
-const VARIANT_PREFIX = /^.*:!?|^!/;
+const VARIANT_PREFIX = /.*:/;
 
 interface CompiledReplacement extends ClassReplacement {
   patterns: RegExp[];
 }
 
 function stripVariants(className: string): string {
-  return className.replace(VARIANT_PREFIX, "");
+  return className.replace(VARIANT_PREFIX, "").replaceAll("!", "");
 }
 
 export const classesToComponent = createRule<Options, MessageIds>({
@@ -88,7 +88,7 @@ export const classesToComponent = createRule<Options, MessageIds>({
     }));
 
     function reportReplacedClass(node: TSESTree.Node, text: string): void {
-      for (const className of text.split(/\s+/)) {
+      for (const className of text.split(/\s/)) {
         const bareClass = stripVariants(className);
         const match = compiled.find(({ patterns }) => patterns.some((pattern) => pattern.test(bareClass)));
         if (match === undefined) continue;

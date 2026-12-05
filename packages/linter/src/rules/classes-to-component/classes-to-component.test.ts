@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { classesToComponent } from "./classes-to-component.ts";
 
 const filename = "src/app/page.tsx";
@@ -19,6 +19,7 @@ function separatorError(className: string) {
 
 const cases: RuleCasesFor<typeof classesToComponent> = {
   valid: [
+    { filename, code: "const size = 42;" },
     { filename, code: 'const list = <ScrollArea className="h-40" />;' },
     { filename, code: 'const list = <div className="overflow-hidden overflow-x-clip" />;' },
     { filename, code: 'const list = <div className="my-overflow-auto overflow-auto-fit" />;' },
@@ -32,7 +33,7 @@ const cases: RuleCasesFor<typeof classesToComponent> = {
     { filename, code: scrollingDiv, options: [{ replacements: [separator] }] },
   ],
   invalid: [
-    { filename, code: scrollingDiv, errors: [scrollError()] },
+    { filename, code: scrollingDiv, errors: [{ ...scrollError(), ...at(1, 29, 1, 44) }] },
     {
       filename,
       code: 'const list = <div className="h-40 overflow-y-scroll p-2" />;',
@@ -40,6 +41,8 @@ const cases: RuleCasesFor<typeof classesToComponent> = {
     },
     { filename, code: 'const list = <div className="md:overflow-x-auto" />;', errors: [scrollError("overflow-x-auto")] },
     { filename, code: 'const list = <div className="hover:!overflow-auto" />;', errors: [scrollError()] },
+    { filename, code: 'const list = <div className="overflow-auto!" />;', errors: [scrollError()] },
+    { filename, code: 'const list = <div className="!overflow-auto" />;', errors: [scrollError()] },
     {
       filename,
       code: "const list = <div className={cn('flex', isOpen && 'overflow-scroll')} />;",
@@ -58,7 +61,7 @@ const cases: RuleCasesFor<typeof classesToComponent> = {
       filename,
       code: 'const row = <div className="flex border-b" />;',
       options: [{ replacements: [separator] }],
-      errors: [separatorError("border-b")],
+      errors: [{ ...separatorError("border-b"), ...at(1, 28, 1, 43) }],
     },
     {
       filename,
