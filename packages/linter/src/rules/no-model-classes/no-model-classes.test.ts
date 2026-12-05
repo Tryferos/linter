@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { noModelClasses } from "./no-model-classes.ts";
 
 const error = { messageId: "noModelClass" } as const;
@@ -16,7 +16,7 @@ const cases: RuleCasesFor<typeof noModelClasses> = {
     {
       filename: "src/models/user.model.ts",
       code: "export class User {}",
-      errors: [{ ...error, line: 1, column: 8, endLine: 1, endColumn: 21 }],
+      errors: [{ ...error, ...at(1, 8, 1, 21) }],
     },
     { filename: "src/models/user.model.ts", code: "export const User = class {};", errors: [error] },
     { filename: "src/models/blog/blog-post.model.ts", code: "class BlogPost {}", errors: [error] },

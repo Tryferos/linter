@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { noEnum } from "./no-enum.ts";
 
 const cases: RuleCasesFor<typeof noEnum> = {
@@ -8,7 +8,7 @@ const cases: RuleCasesFor<typeof noEnum> = {
     "type Role = 'admin' | 'user';",
   ],
   invalid: [
-    { code: "enum Role { Admin, User }", errors: [{ messageId: "noEnum", line: 1, column: 1, endLine: 1, endColumn: 26 }] },
+    { code: "enum Role { Admin, User }", errors: [{ messageId: "noEnum", ...at(1, 1, 1, 26) }] },
     { code: "const enum Role { Admin = 'admin' }", errors: [{ messageId: "noEnum" }] },
     { code: "export enum Role { Admin = 'admin' }", errors: [{ messageId: "noEnum" }] },
     { code: "declare enum Role { Admin }", errors: [{ messageId: "noEnum" }] },

@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { noTypeCasts } from "./no-type-casts.ts";
 
 const cases: RuleCasesFor<typeof noTypeCasts> = {
@@ -11,7 +11,7 @@ const cases: RuleCasesFor<typeof noTypeCasts> = {
     "function isUser(value: unknown): value is User { return typeof value === 'object'; }",
   ],
   invalid: [
-    { code: "const user = data as User;", errors: [{ messageId: "noTypeCast", line: 1, column: 14, endLine: 1, endColumn: 26 }] },
+    { code: "const user = data as User;", errors: [{ messageId: "noTypeCast", ...at(1, 14, 1, 26) }] },
     { code: "const user = <User>data;", errors: [{ messageId: "noTypeCast" }] },
     {
       code: "const user = data as unknown as User;",

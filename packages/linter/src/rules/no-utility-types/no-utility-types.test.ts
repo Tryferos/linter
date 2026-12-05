@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { noUtilityTypes } from "./no-utility-types.ts";
 
 const utilityType = (name: string) => ({ messageId: "noUtilityType", data: { name } }) as const;
@@ -13,7 +13,7 @@ const cases: RuleCasesFor<typeof noUtilityTypes> = {
     { code: "type P = Partial<{ a: 1 }>;", options: [{ banned: ["Omit"] }] },
   ],
   invalid: [
-    { code: "type P = Partial<User>;", errors: [{ ...utilityType("Partial"), line: 1, column: 10, endLine: 1, endColumn: 23 }] },
+    { code: "type P = Partial<User>;", errors: [{ ...utilityType("Partial"), ...at(1, 10, 1, 23) }] },
     { code: "function f(u: Omit<User, 'id'>) {}", errors: [utilityType("Omit")] },
     { code: "type T = Pick<Readonly<User>, 'id'>;", errors: [utilityType("Pick"), utilityType("Readonly")] },
     { code: "type T = Required<User>;", errors: [utilityType("Required")] },
