@@ -38,7 +38,9 @@ export type IconButtonTooltipOptions = {
 
 type Options = [IconButtonTooltipOptions];
 type MessageIds = "missingTooltip";
-type Content = "icon" | "text";
+const ICON = true;
+const TEXT = false;
+type Content = typeof ICON | typeof TEXT;
 
 const nonEmptyString = { type: "string", minLength: 1 } as const;
 
@@ -116,28 +118,26 @@ function isInsideTooltip(element: TSESTree.JSXElement, tooltips: string[]): bool
 
 /** `<Close render={<Button />}><IconX /></Close>` shows the children of `Close` inside the button. */
 function getShownChildren(button: TSESTree.JSXElement): TSESTree.JSXChild[] {
-  if (button.children.length > 0) return button.children;
-  const attribute = button.parent.type === AST_NODE_TYPES.JSXExpressionContainer ? button.parent.parent : undefined;
+  const attribute = button.parent.parent;
+  // Stryker disable next-line OptionalChaining: only Program has no parent.
   const isRenderProp = attribute?.type === AST_NODE_TYPES.JSXAttribute && attribute.name.name === "render";
-  return isRenderProp && attribute.parent.parent.type === AST_NODE_TYPES.JSXElement
-    ? attribute.parent.parent.children
-    : [];
+  return isRenderProp && button.children.length === 0 ? attribute.parent.parent.children : button.children;
 }
 
 function isIconOnly(children: TSESTree.JSXChild[]): boolean {
   const contents = children.flatMap(getContents);
-  return contents.length > 0 && contents.every((content) => content === "icon");
+  return contents.length > 0 && contents.every((content) => content === ICON);
 }
 
 /** Anything that might render text counts as text, so only buttons that surely have none are reported. */
 function getContents(node: TSESTree.Node): Content[] {
   switch (node.type) {
     case AST_NODE_TYPES.JSXText:
-      return node.value.trim() === "" ? [] : ["text"];
+      return node.value.trim() === "" ? [] : [TEXT];
     case AST_NODE_TYPES.JSXEmptyExpression:
       return [];
     case AST_NODE_TYPES.Literal:
-      return node.value === null || typeof node.value === "boolean" || node.value === "" ? [] : ["text"];
+      return node.value === null || typeof node.value === "boolean" || node.value === "" ? [] : [TEXT];
     case AST_NODE_TYPES.JSXExpressionContainer:
       return getContents(node.expression);
     case AST_NODE_TYPES.ConditionalExpression:
@@ -151,21 +151,21 @@ function getContents(node: TSESTree.Node): Content[] {
     case AST_NODE_TYPES.JSXElement:
       return getElementContents(node);
     default:
-      return ["text"];
+      return [TEXT];
   }
 }
 
 function getElementContents(element: TSESTree.JSXElement): Content[] {
   const name = getJsxName(element.openingElement.name);
   const isIcon = name === "svg" || name.endsWith(".icon") || isIconName(name);
-  if (isIcon) return ["icon"];
+  if (isIcon) return [ICON];
   if (isScreenReaderOnly(element)) return [];
-  return element.children.length > 0 ? element.children.flatMap(getContents) : ["text"];
+  return element.children.length > 0 ? element.children.flatMap(getContents) : [TEXT];
 }
 
 function isScreenReaderOnly(element: TSESTree.JSXElement): boolean {
   const value = findAttribute(element, "className")?.value;
-  if (value?.type !== AST_NODE_TYPES.Literal || typeof value.value !== "string") return false;
-  const classes = value.value.split(/\s+/);
+  if (value?.type !== AST_NODE_TYPES.Literal) return false;
+  const classes = String(value.value).split(/\s/);
   return classes.includes("sr-only") && !classes.some((className) => className.endsWith("not-sr-only"));
 }
