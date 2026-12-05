@@ -2,6 +2,7 @@ import { basename } from "node:path";
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
 import { getPropertyKeyName } from "../../utils/static-name.ts";
+import { getStaticPath } from "../../utils/static-path.ts";
 
 const DEFAULT_CONFIG_FILES = [
   "oxlint.config.ts",
@@ -13,8 +14,6 @@ const DEFAULT_CONFIG_FILES = [
   "eslint.config.js",
   "eslint.config.mjs",
 ];
-
-const DEFAULT_BANNED_KEYS: string[] = [];
 
 export type RootConfigWithoutRulesOptions = {
   /**
@@ -34,10 +33,6 @@ type MessageIds = "inlineRules" | "bannedKey";
 
 const namesSchema = { type: "array", items: { type: "string" }, uniqueItems: true } as const;
 
-function isDefineConfigCall(node: TSESTree.CallExpression): boolean {
-  return node.callee.type === AST_NODE_TYPES.Identifier && node.callee.name === "defineConfig";
-}
-
 function getConfigObjects(node: TSESTree.Node | null): TSESTree.ObjectExpression[] {
   switch (node?.type) {
     case AST_NODE_TYPES.ObjectExpression:
@@ -45,7 +40,7 @@ function getConfigObjects(node: TSESTree.Node | null): TSESTree.ObjectExpression
     case AST_NODE_TYPES.ArrayExpression:
       return node.elements.flatMap(getConfigObjects);
     case AST_NODE_TYPES.CallExpression:
-      return isDefineConfigCall(node) ? node.arguments.flatMap(getConfigObjects) : [];
+      return getStaticPath(node.callee) === "defineConfig" ? node.arguments.flatMap(getConfigObjects) : [];
     case AST_NODE_TYPES.TSAsExpression:
     case AST_NODE_TYPES.TSSatisfiesExpression:
       return getConfigObjects(node.expression);
@@ -83,23 +78,22 @@ export const rootConfigWithoutRules = createRule<Options, MessageIds>({
     ],
   },
   defaultOptions: [{}],
-  create(context, [{ configFiles = DEFAULT_CONFIG_FILES, bannedKeys = DEFAULT_BANNED_KEYS }]) {
+  create(context, [{ configFiles = DEFAULT_CONFIG_FILES, bannedKeys }]) {
     if (!configFiles.includes(basename(context.filename))) return {};
-    const bannedKeyNames = new Set(bannedKeys);
-    const rootConfigObjects = new Set<TSESTree.Node>();
+    const bannedKeyNames = new Set<string | null>(bannedKeys);
 
     return {
       ExportDefaultDeclaration(node) {
-        for (const configObject of getConfigObjects(node.declaration)) rootConfigObjects.add(configObject);
+        for (const { properties } of getConfigObjects(node.declaration)) {
+          for (const property of properties) {
+            if (property.type !== AST_NODE_TYPES.Property || hasInlineRules(property)) continue;
+            const key = getPropertyKeyName(property);
+            if (bannedKeyNames.has(key)) context.report({ node: property, messageId: "bannedKey", data: { key: String(key) } });
+          }
+        }
       },
       Property(node) {
-        if (hasInlineRules(node)) {
-          context.report({ node, messageId: "inlineRules" });
-          return;
-        }
-        const key = getPropertyKeyName(node);
-        if (key === null || !bannedKeyNames.has(key) || !rootConfigObjects.has(node.parent)) return;
-        context.report({ node, messageId: "bannedKey", data: { key } });
+        if (hasInlineRules(node)) context.report({ node, messageId: "inlineRules" });
       },
     };
   },
