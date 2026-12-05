@@ -33,7 +33,7 @@ function filesFor(args: string[]): string[] | null {
   const [flag, base] = args;
   if (flag === "--since") return changedSince(base ?? "origin/main");
   if (args.length === 0) return null;
-  return args.map((rule) => `src/rules/${rule}/${rule}.ts`);
+  return args.map((arg) => (arg.endsWith(".ts") ? arg : `src/rules/${arg}/${arg}.ts`));
 }
 
 function runStryker(files: string[] | null): void {
