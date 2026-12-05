@@ -1,5 +1,27 @@
 # @tstr/linter
 
+## 0.7.0
+
+### Minor Changes
+
+- [`cf334ee`](https://github.com/Tryferos/linter/commit/cf334eed82f5c1279ca939479da1891d0e77bebe) Thanks [@Tryferos](https://github.com/Tryferos)! - **Breaking:** `scroll-area-only` is now `classes-to-component`. It takes a list of `replacements`, each with class globs and the component to use instead, and defaults to the scroll area. Replace `"scroll-area-only": { component, importPath }` with `"classes-to-component": { replacements: [{ classes: ["overflow-{x-,y-,}{auto,scroll}"], component, importPath }] }`.
+
+- [`46c0658`](https://github.com/Tryferos/linter/commit/46c0658721fbdb7bc5eb242d7c1e6c6913f5cefd) Thanks [@Tryferos](https://github.com/Tryferos)! - The `components` preset now requires object types to be declared with `type`, the only form `props-above-component` reads. With ESLint it needs `typescript-eslint`.
+
+- [`9118b92`](https://github.com/Tryferos/linter/commit/9118b9299a9530fe1cddab2547555442bde33510) Thanks [@Tryferos](https://github.com/Tryferos)! - Add a shared `layout` for the `structure`, `components` and `design-system` presets. Define `sourceRoot`, `aliases`, `componentFolders`, `kinds`, `kindFolders`, `vendored` and `layers` once with `defineLayout` from `@tstr/linter/layout`, and every rule that reads folders uses them. Options passed for a single rule still win. `ignoredFolders` entries may now also name a file.
+
+- [`2a3897b`](https://github.com/Tryferos/linter/commit/2a3897b314c1be14cbe9a31cd2c14d018a6d4a90) Thanks [@Tryferos](https://github.com/Tryferos)! - `main-component-first` now reports a second exported component in a component file. Exported functions named after the file's component, such as `CardSkeleton` in `Card.tsx`, stay allowed.
+
+- [`326163d`](https://github.com/Tryferos/linter/commit/326163d71c779c1bf0f46627b42be8c716a8d9f7) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `module-boundaries` rule to the `structure` preset. Each layer imports only itself and the layers below it (by default shared → ui → components → features → app), feature modules can't import each other, and the rest of the code imports a feature only through its `index`. Layers, entries, the names an entry may export, and whether every file must be in a layer are configurable.
+
+- [`f756f30`](https://github.com/Tryferos/linter/commit/f756f3005ac27c09a7d183f112186e399a36ea5c) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `no-literal-comparison` rule to the `named-values` preset. It reports string literals compared with `===`, `!==`, `==` or `!=`, except `typeof` checks and the strings in `ignore` (default `""`). `namedValues()` now loads the tstr plugin.
+
+- [`0c43005`](https://github.com/Tryferos/linter/commit/0c43005adb70dae83f448d22aa33366d0235b890) Thanks [@Tryferos](https://github.com/Tryferos)! - `no-process-env` now reports default values for environment variables in the environment module: `process.env.X ?? value`, `process.env.X || value` and `const { X = value } = process.env`.
+
+- [`277fa0d`](https://github.com/Tryferos/linter/commit/277fa0d3739bdc0bbcb33772577cd71469f7f510) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `no-side-effect-imports` rule to the `explicit-behavior` preset. It reports imports that bind no name, except paths matching `allow` (default `**/*.css`). `explicitBehavior()` now takes options and loads the tstr plugin.
+
+- [`8f3bf80`](https://github.com/Tryferos/linter/commit/8f3bf80719a68fe8c6e039484fc23433ed704bbc) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `vendored(layout, presets)` for oxlint and ESLint. It turns off every rule of the given presets in the layout's `vendored` files, such as generated shadcn components, while other presets keep checking them.
+
 ## 0.6.0
 
 ### Minor Changes
