@@ -55,12 +55,14 @@ const presetCases: PresetCase[] = [
         return "";
       }
       export const sorted = (ages: number[]) => ages.toSorted();
+      export const badge = (count: number) => count && "items";
     `,
     oxlintRules: [
       "typescript(consistent-type-imports)",
       "typescript(no-floating-promises)",
       "typescript(no-unsafe-type-assertion)",
       "typescript(require-array-sort-compare)",
+      "typescript(strict-boolean-expressions)",
       "typescript(switch-exhaustiveness-check)",
     ],
     eslintRules: [
@@ -68,6 +70,7 @@ const presetCases: PresetCase[] = [
       "@typescript-eslint/no-floating-promises",
       "@typescript-eslint/no-unsafe-type-assertion",
       "@typescript-eslint/require-array-sort-compare",
+      "@typescript-eslint/strict-boolean-expressions",
       "@typescript-eslint/switch-exhaustiveness-check",
     ],
   },
@@ -241,6 +244,7 @@ describe("strict-types rule list for oxlint", () => {
     "no-unsafe-type-assertion",
     "no-void",
     "require-array-sort-compare",
+    "strict-boolean-expressions",
     "switch-exhaustiveness-check",
   ];
 

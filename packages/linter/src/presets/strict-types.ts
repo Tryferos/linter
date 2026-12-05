@@ -5,7 +5,8 @@ export const TYPESCRIPT_FILES = ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"];
 /**
  * WHAT: Turns on typescript-eslint's strict and stylistic type-aware rules, bans unsafe type assertions and `void`
  * expressions, requires `import type` for imports used only as types, a `switch` over a union to handle every member,
- * and a compare function to sort anything but strings.
+ * a compare function to sort anything but strings, and booleans in conditions, so `count && <Badge />` can't render
+ * `0`.
  *
  * WHY: `any`, unsafe assertions, unhandled promises and forgotten cases get past the compiler and only fail at runtime.
  */
@@ -17,6 +18,7 @@ export const strictTypesRules: RulesPerLinter = {
     "@typescript-eslint/consistent-type-imports": "error",
     "@typescript-eslint/switch-exhaustiveness-check": "error",
     "@typescript-eslint/require-array-sort-compare": "error",
+    "@typescript-eslint/strict-boolean-expressions": ["error", { allowString: false, allowNumber: false }],
     "@typescript-eslint/consistent-type-definitions": "off",
     "@typescript-eslint/consistent-indexed-object-style": "off",
   },
@@ -144,6 +146,7 @@ export const strictTypesRules: RulesPerLinter = {
     "typescript/consistent-type-imports": "error",
     "typescript/switch-exhaustiveness-check": "error",
     "typescript/require-array-sort-compare": "error",
+    "typescript/strict-boolean-expressions": ["error", { allowString: false, allowNumber: false }],
   },
 };
 
