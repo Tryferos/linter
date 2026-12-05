@@ -3,8 +3,8 @@ import type { PresetRules, RulesPerLinter } from "../utils/preset-rules.ts";
 export const TYPESCRIPT_FILES = ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"];
 
 /**
- * WHAT: Turns on typescript-eslint's strict and stylistic type-aware rules, and bans unsafe type assertions and
- * `void` expressions.
+ * WHAT: Turns on typescript-eslint's strict and stylistic type-aware rules, bans unsafe type assertions and `void`
+ * expressions, and requires `import type` for imports used only as types.
  *
  * WHY: `any`, unsafe assertions and unhandled promises get past the compiler and only fail at runtime.
  */
@@ -13,6 +13,7 @@ export const strictTypesRules: RulesPerLinter = {
   eslint: {
     "no-void": ["error", { allowAsStatement: true }],
     "@typescript-eslint/no-unsafe-type-assertion": "error",
+    "@typescript-eslint/consistent-type-imports": "error",
     "@typescript-eslint/consistent-type-definitions": "off",
     "@typescript-eslint/consistent-indexed-object-style": "off",
   },
@@ -137,6 +138,7 @@ export const strictTypesRules: RulesPerLinter = {
     "no-unused-vars": "error",
     "no-void": ["error", { allowAsStatement: true }],
     "typescript/no-unsafe-type-assertion": "error",
+    "typescript/consistent-type-imports": "error",
   },
 };
 

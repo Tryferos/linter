@@ -40,7 +40,8 @@ const presetCases: PresetCase[] = [
     oxlint: oxlintStrictTypes(),
     eslint: eslintStrictTypes(),
     code: `
-      type Props = { title: string };
+      import { ReactNode } from "react";
+      type Props = { title: string; icon?: ReactNode };
       export interface Labels { [name: string]: string }
       export type Flags = { [name in "a" | "b"]: boolean };
       async function save(props: Props): Promise<string> { return await Promise.resolve(props.title); }
@@ -48,8 +49,16 @@ const presetCases: PresetCase[] = [
       void save({ title: "b" });
       export const parsed = JSON.parse("{}") as Props;
     `,
-    oxlintRules: ["typescript(no-floating-promises)", "typescript(no-unsafe-type-assertion)"],
-    eslintRules: ["@typescript-eslint/no-floating-promises", "@typescript-eslint/no-unsafe-type-assertion"],
+    oxlintRules: [
+      "typescript(consistent-type-imports)",
+      "typescript(no-floating-promises)",
+      "typescript(no-unsafe-type-assertion)",
+    ],
+    eslintRules: [
+      "@typescript-eslint/consistent-type-imports",
+      "@typescript-eslint/no-floating-promises",
+      "@typescript-eslint/no-unsafe-type-assertion",
+    ],
   },
   {
     name: "explicit-behavior",
@@ -216,7 +225,7 @@ describe.each(presetCases)("$name preset", ({ oxlint, eslint, code, oxlintRules,
 describe("strict-types rule list for oxlint", () => {
   const RULES_ONLY_OFF_IN_ESLINT = ["no-dupe-args", "no-new-symbol", "no-return-await"];
   const PROJECT_CHOICES = ["consistent-type-definitions", "consistent-indexed-object-style"];
-  const ADDED_RULES = ["no-unsafe-type-assertion", "no-void"];
+  const ADDED_RULES = ["consistent-type-imports", "no-unsafe-type-assertion", "no-void"];
 
   const baseName = (rule: string) => rule.replace(/^(@typescript-eslint|typescript)\//, "");
 
