@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { FIXTURE_ROOT, fixtureFile } from "../../../test/structure-fixture.ts";
 import { concernFolderSize } from "./concern-folder-size.ts";
 
@@ -21,6 +21,12 @@ const cases: RuleCasesFor<typeof concernFolderSize> = {
       filename: fixtureFile("components/load/Spinner.tsx"),
       code,
       options: [{ sourceRoot }],
+      errors: [{ messageId: "tooFew", data: { folder: "load", kind: "components" }, ...at(1, 1, 1, 24) }],
+    },
+    {
+      filename: fixtureFile("components/load/Spinner.tsx"),
+      code,
+      options: [{ sourceRoot, kindFolders: ["components"] }],
       errors: [{ messageId: "tooFew", data: { folder: "load", kind: "components" } }],
     },
   ],
