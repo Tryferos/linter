@@ -1,11 +1,20 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { DEFAULT_LAYERS } from "../../utils/layers.ts";
 import { moduleBoundaries } from "./module-boundaries.ts";
 
 const screenLayers = DEFAULT_LAYERS.map((layer) =>
   layer.name === "features" ? { ...layer, entryExports: ["{Module}Screen", "{Module}"] } : layer,
 );
+
+const outsideLayers = [
+  { name: "shared", paths: ["lib"] },
+  { name: "anything", paths: ["*"] },
+];
+const mainEntryLayers = [
+  { name: "features", paths: ["features/*"], isolated: true, entries: ["index", "main"] },
+  { name: "app", paths: ["app"] },
+];
 
 function higherLayer(from: string, to: string, source: string) {
   return { messageId: "higherLayer", data: { from, to, source } } as const;
@@ -25,6 +34,9 @@ function entryExport(name: string, module = "features/site-layout", expected = "
 
 const cases: RuleCasesFor<typeof moduleBoundaries> = {
   valid: [
+    { filename: "src/lib/format.ts", code: 'import { cn } from "~/lib/utils";', options: [{ aliases: { "~/": "src" } }] },
+    { filename: "src/mdx-components.tsx", code: "export const components = {};", options: [{ allowUnlayered: true }] },
+    { filename: "src/lib/format.ts", code: 'import { Card } from "@/components/Card";', options: [{ sourceRoot: "web" }] },
     { filename: "src/features/home/components/Hero.tsx", code: 'import { Row } from "@/components/shared/Row";' },
     { filename: "src/features/home/index.tsx", code: 'import { Hero } from "./components/Hero";' },
     { filename: "src/features/article/article.body/index.tsx", code: 'import { format } from "../lib/format";' },
@@ -60,11 +72,45 @@ const cases: RuleCasesFor<typeof moduleBoundaries> = {
       code: 'import { Card } from "@/components/Card";',
       options: [{ layers: [{ name: "app", paths: ["components", "lib"] }] }],
     },
+    { filename: "src/app/page.tsx", code: "const screen = import(path);" },
+    { filename: "src/app/page.tsx", code: "const screen = import(1);" },
+    { filename: "src/lib/format.ts", code: 'import { seed } from "../../scripts/seed";', options: [{ layers: outsideLayers }] },
+    { filename: "src/features/home/index.tsx", code: "export function Anything() {}" },
+    {
+      filename: "src/app/index.tsx",
+      code: "export function Anything() {}",
+      options: [{ layers: [{ name: "app", paths: ["app"], entryExports: ["App"] }] }],
+    },
+    {
+      filename: "src/features/site-layout/index.tsx",
+      code: [
+        "type Props = {};",
+        "export type { Props };",
+        "export interface SiteLayoutProps {}",
+        "function SiteLayout() {}",
+        "export { type Props as LayoutProps, SiteLayout };",
+        'export { SiteLayout as "SiteLayoutScreen" };',
+        "export const { header } = parts;",
+        "export namespace Site.Layout {}",
+      ].join("\n"),
+      options: [{ layers: screenLayers }],
+    },
+    {
+      filename: "src/features/site-layout/index.tsx",
+      code: "export class SiteLayout {}",
+      options: [{ layers: screenLayers }],
+    },
   ],
   invalid: [
     {
       filename: "src/lib/format.ts",
       code: 'import { Card } from "@/components/Card";',
+      errors: [{ ...higherLayer("shared", "components", "@/components/Card"), ...at(1, 22, 1, 41) }],
+    },
+    {
+      filename: "web/lib/format.ts",
+      code: 'import { Card } from "@/components/Card";',
+      options: [{ sourceRoot: "web" }],
       errors: [higherLayer("shared", "components", "@/components/Card")],
     },
     {
@@ -86,7 +132,7 @@ const cases: RuleCasesFor<typeof moduleBoundaries> = {
     {
       filename: "src/features/home/components/Hero.tsx",
       code: 'import { ArticleScreen } from "@/features/article";',
-      errors: [otherModule("features/home", "@/features/article")],
+      errors: [{ ...otherModule("features/home", "@/features/article"), ...at(1, 31, 1, 51) }],
     },
     {
       filename: "src/features/home/components/Hero.tsx",
@@ -96,7 +142,7 @@ const cases: RuleCasesFor<typeof moduleBoundaries> = {
     {
       filename: "src/app/page.tsx",
       code: 'import { Hero } from "@/features/home/components/Hero";',
-      errors: [notEntry("features/home")],
+      errors: [{ ...notEntry("features/home"), ...at(1, 22, 1, 55) }],
     },
     {
       filename: "src/app/page.tsx",
@@ -112,19 +158,31 @@ const cases: RuleCasesFor<typeof moduleBoundaries> = {
       filename: "src/mdx-components.tsx",
       code: "export const components = {};",
       options: [{ allowUnlayered: false }],
-      errors: [{ messageId: "unlayered" }],
+      errors: [{ messageId: "unlayered", ...at(1, 1, 1, 30) }],
     },
     {
       filename: "src/features/site-layout/index.tsx",
       code: "export function Footer() {}\nexport const header = 1;",
       options: [{ layers: screenLayers }],
-      errors: [entryExport("Footer"), entryExport("header")],
+      errors: [{ ...entryExport("Footer"), ...at(1, 17, 1, 23) }, entryExport("header")],
     },
     {
       filename: "src/features/site-layout/index.tsx",
       code: "export default function SiteLayoutScreen() {}",
       options: [{ layers: screenLayers }],
       errors: [entryExport("default")],
+    },
+    {
+      filename: "src/features/site-layout/index.tsx",
+      code: 'function Footer() {}\nexport { Footer, Footer as "header" };\nexport * from "./components/Nav";',
+      options: [{ layers: screenLayers }],
+      errors: [{ ...entryExport("Footer"), ...at(2, 10, 2, 16) }, entryExport("header"), entryExport("*")],
+    },
+    {
+      filename: "src/app/page.tsx",
+      code: 'import { Hero } from "@/features/home/components/Hero";',
+      options: [{ layers: mainEntryLayers }],
+      errors: [{ messageId: "notEntry", data: { module: "features/home", entries: "`index`, `main`" } }],
     },
   ],
 };
