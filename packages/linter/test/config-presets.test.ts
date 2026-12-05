@@ -133,14 +133,24 @@ const presetCases: PresetCase[] = [
         if (a) { if (b) { if (c) { if (d) { return a ? 1 : b ? 2 : 3; } } } }
         return 0;
       }
+      export function guard(a: boolean) {
+        if (a) { throw new Error("a"); } else { return 1; }
+      }
     `,
     oxlintRules: [
       "eslint(max-depth)",
       "eslint(max-params)",
       "eslint(no-nested-ternary)",
       "sonarjs(cognitive-complexity)",
+      "tstr(no-else-after-guard)",
     ],
-    eslintRules: ["max-depth", "max-params", "no-nested-ternary", "sonarjs/cognitive-complexity"],
+    eslintRules: [
+      "max-depth",
+      "max-params",
+      "no-nested-ternary",
+      "sonarjs/cognitive-complexity",
+      "tstr/no-else-after-guard",
+    ],
   },
   {
     name: "named-values",

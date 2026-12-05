@@ -94,7 +94,7 @@ These presets mostly configure built-in and third-party rules:
 | `strict-types` | typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked` rules, no unsafe type assertions, no `void` expressions, `import type` for type-only imports, exhaustive `switch` over unions, a compare function in sorts, booleans in conditions | `oxlint-tsgolint` | `typescript-eslint` |
 | `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports`, no array index as `key` | none | `@eslint-react/eslint-plugin` |
 | `modern-syntax` | property shorthand, `replaceAll`, `Set` for membership checks, `no-accumulating-spread` | none | `eslint-plugin-unicorn` |
-| `modular-code` | limits on cognitive complexity (10, a `switch` counts as 1), nesting (3), parameters (3), file length (300) and function length (100), no nested ternaries, no parameter reassignment | `eslint-plugin-sonarjs` | `eslint-plugin-sonarjs` |
+| `modular-code` | limits on cognitive complexity (10, a `switch` counts as 1), nesting (3), parameters (3), file length (300) and function length (100), no nested ternaries, `no-else-after-guard`, no parameter reassignment | `eslint-plugin-sonarjs` | `eslint-plugin-sonarjs` |
 | `named-values` | no magic numbers except `0`, `1` and `-1`, `no-literal-comparison` | none | `typescript-eslint` |
 | `react-compiler` | no `useMemo`, `useCallback` or `memo` imports from React | none | none |
 
@@ -270,6 +270,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`no-barrel-file`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-barrel-file/no-barrel-file.md) | Disallow files that only re-export other modules, except feature entries | ✅ | ✅ |
 | [`no-console`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-console/no-console.md) | Disallow `console` outside the logger module | ✅ | ✅ |
 | [`no-default-export`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-default-export/no-default-export.md) | Disallow default exports, except in files a framework or tool loads by them | ✅ | ✅ |
+| [`no-else-after-guard`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-else-after-guard/no-else-after-guard.md) | Disallow `else` after a block that ends in `return`, `throw`, `continue` or `break` | ✅ | ✅ |
 | [`no-enum`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-enum/no-enum.md) | Disallow TypeScript enums; use `as const` objects or unions | ✅ | ✅ |
 | [`no-inline-type-operators`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-inline-type-operators/no-inline-type-operators.md) | Disallow conditional and mapped types in component files | ✅ | ✅ |
 | [`no-literal-comparison`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-comparison/no-literal-comparison.md) | Disallow comparing against string literals; compare against a named value | ✅ | ✅ |

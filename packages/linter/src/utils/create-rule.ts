@@ -11,7 +11,8 @@ export type RuleCategory =
   | "design-system"
   | "explicit-behavior"
   | "named-values"
-  | "modern-syntax";
+  | "modern-syntax"
+  | "modular-code";
 
 export interface TstrRuleDocs {
   /** Intent preset that enables the rule. */

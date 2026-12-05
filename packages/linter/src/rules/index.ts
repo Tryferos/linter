@@ -11,6 +11,7 @@ import { noAccumulatingSpread } from "./no-accumulating-spread/no-accumulating-s
 import { noBarrelFile } from "./no-barrel-file/no-barrel-file.ts";
 import { noConsole } from "./no-console/no-console.ts";
 import { noDefaultExport } from "./no-default-export/no-default-export.ts";
+import { noElseAfterGuard } from "./no-else-after-guard/no-else-after-guard.ts";
 import { noEnum } from "./no-enum/no-enum.ts";
 import { noInlineTypeOperators } from "./no-inline-type-operators/no-inline-type-operators.ts";
 import { noLiteralComparison } from "./no-literal-comparison/no-literal-comparison.ts";
@@ -41,6 +42,7 @@ export const rules = {
   "no-barrel-file": noBarrelFile,
   "no-console": noConsole,
   "no-default-export": noDefaultExport,
+  "no-else-after-guard": noElseAfterGuard,
   "no-enum": noEnum,
   "no-inline-type-operators": noInlineTypeOperators,
   "no-literal-comparison": noLiteralComparison,

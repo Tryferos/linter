@@ -5,7 +5,7 @@ export type { ModularCodeOptions };
 
 export function modularCode(options?: ModularCodeOptions): OxlintConfig {
   return {
-    jsPlugins: ["eslint-plugin-sonarjs"],
+    jsPlugins: ["@tstr/linter", "eslint-plugin-sonarjs"],
     rules: modularCodeRules(options),
   };
 }

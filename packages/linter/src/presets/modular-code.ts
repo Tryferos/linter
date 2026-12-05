@@ -34,8 +34,8 @@ export interface ModularCodeOptions {
 }
 
 /**
- * WHAT: Limits complexity, nesting, parameters and length, and bans nested ternaries, `else` after `return` and
- * parameter reassignment.
+ * WHAT: Limits complexity, nesting, parameters and length, and bans nested ternaries, `else` after a block that ends
+ * in `return`, `throw`, `continue` or `break`, and parameter reassignment.
  *
  * WHY: Small, flat functions can be understood, tested and changed one at a time.
  */
@@ -54,7 +54,7 @@ export function modularCodeRules({
     "max-params": ["error", maxParams],
     "max-lines": ["error", { max: maxLinesPerFile, skipBlankLines: true, skipComments: true }],
     "max-lines-per-function": ["error", { max: maxLinesPerFunction, skipBlankLines: true, skipComments: true }],
-    "no-else-return": ["error", { allowElseIf: false }],
+    "tstr/no-else-after-guard": "error",
     "no-lonely-if": "error",
     "no-nested-ternary": "error",
     "no-param-reassign": ["error", { props: true }],
