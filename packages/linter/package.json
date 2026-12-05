@@ -1,6 +1,6 @@
 {
   "name": "@tstr/linter",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Opinionated TypeScript lint rules and presets for oxlint and ESLint",
   "type": "module",
   "license": "MIT",
