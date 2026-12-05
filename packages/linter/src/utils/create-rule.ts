@@ -1,6 +1,16 @@
 import { ESLintUtils } from "@typescript-eslint/utils";
 
-export type RuleCategory = "types" | "naming" | "maintaining" | "meta" | "components" | "models" | "structure" | "design-system";
+export type RuleCategory =
+  | "types"
+  | "naming"
+  | "maintaining"
+  | "meta"
+  | "components"
+  | "models"
+  | "structure"
+  | "design-system"
+  | "explicit-behavior"
+  | "named-values";
 
 export interface TstrRuleDocs {
   /** Intent preset that enables the rule. */

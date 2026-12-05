@@ -24,12 +24,12 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | `structure` | `file-kind-placement`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names` | none |
 | `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `icon-button-tooltip`, `icon-size-classes`, `scroll-area-only` | `@shadcn/lint` |
 
-These presets only configure built-in and third-party rules:
+These presets mostly configure built-in and third-party rules:
 
 | Preset | Enables | Extra install (oxlint) | Extra install (ESLint) |
 | ------ | ------- | ---------------------- | ---------------------- |
 | `strict-types` | typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked` rules, no unsafe type assertions, no `void` expressions | `oxlint-tsgolint` | `typescript-eslint` |
-| `explicit-behavior` | `===` only, explicit `type` on every `<button>` | none | `@eslint-react/eslint-plugin` |
+| `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports` | none | `@eslint-react/eslint-plugin` |
 | `modern-syntax` | property shorthand, `replaceAll`, `Set` for membership checks | none | `eslint-plugin-unicorn` |
 | `modular-code` | limits on cognitive complexity (10, a `switch` counts as 1), nesting (3), parameters (3), file length (300) and function length (100), no nested ternaries, no parameter reassignment | `eslint-plugin-sonarjs` | `eslint-plugin-sonarjs` |
 | `named-values` | no magic numbers except `0`, `1` and `-1` | none | `typescript-eslint` |
@@ -102,6 +102,7 @@ maintaining({
 | `meta` | `root-config-without-rules` |
 | `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component` |
 | `structure` | `concern-folder-size`, `file-kind-placement`, `shared-component-names`, `single-use-file-grouping` |
+| `explicit-behavior` | `no-side-effect-imports` |
 | `design-system` | `icon-button-tooltip`, `icon-size-classes`, `scroll-area-only` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
 | `modular-code` | `maxComplexity`, `maxDepth`, `maxNestedCallbacks`, `maxParams`, `maxLinesPerFile`, `maxLinesPerFunction` |
 | `named-values` | `ignore`, the numbers allowed without a name |
@@ -154,6 +155,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`no-model-classes`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-model-classes/no-model-classes.md) | Disallow classes in model files; write plain functions | ✅ | ✅ |
 | [`no-process-env`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-process-env/no-process-env.md) | Disallow `process.env` / `import.meta.env` outside the environment module | ✅ | ✅ |
 | [`no-raw-fetch`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-raw-fetch/no-raw-fetch.md) | Disallow global `fetch` outside the API client module | ✅ | ✅ |
+| [`no-side-effect-imports`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-side-effect-imports/no-side-effect-imports.md) | Require every import to bind a name, except stylesheets | ✅ | ✅ |
 | [`no-type-casts`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-type-casts/no-type-casts.md) | Disallow `as` / `<T>` type assertions | ✅ | ✅ |
 | [`no-utility-types`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-utility-types/no-utility-types.md) | Disallow TypeScript utility types; declare explicit types | ✅ | ✅ |
 | [`props-above-component`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/props-above-component/props-above-component.md) | Destructure component props, with their named type directly above | ✅ | ✅ |

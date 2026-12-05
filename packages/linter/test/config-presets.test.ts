@@ -31,6 +31,7 @@ interface PresetCase {
 
 const FIXTURE = "fixture.tsx";
 const PACKAGE_ROOT = join(import.meta.dirname, "..");
+const TSTR_SOURCE = join(PACKAGE_ROOT, "src/index.ts");
 const OXLINT_BIN = join(dirname(createRequire(import.meta.url).resolve("oxlint/package.json")), "bin/oxlint");
 
 const presetCases: PresetCase[] = [
@@ -58,9 +59,11 @@ const presetCases: PresetCase[] = [
       export const isSame = (a: unknown, b: unknown) => a == b;
       export const save = <button>Save</button>;
       export const close = <button type="button">Close</button>;
+      import "./setup";
+      import "./globals.css";
     `,
-    oxlintRules: ["eslint(eqeqeq)", "react(button-has-type)"],
-    eslintRules: ["@eslint-react/dom-no-missing-button-type", "eqeqeq"],
+    oxlintRules: ["eslint(eqeqeq)", "react(button-has-type)", "tstr(no-side-effect-imports)"],
+    eslintRules: ["@eslint-react/dom-no-missing-button-type", "eqeqeq", "tstr/no-side-effect-imports"],
   },
   {
     name: "modern-syntax",
@@ -168,7 +171,8 @@ function uniqueSorted(names: string[]): string[] {
 }
 
 function runOxlint(preset: OxlintConfig): string[] {
-  const config = { ...preset, categories: { correctness: "off" } };
+  const jsPlugins = preset.jsPlugins?.map((plugin) => (plugin === "@tstr/linter" ? TSTR_SOURCE : plugin));
+  const config = { ...preset, jsPlugins, categories: { correctness: "off" } };
   writeFileSync(join(projectDir, "oxlintrc.json"), JSON.stringify(config));
   const { stdout, stderr } = spawnSync(
     process.execPath,

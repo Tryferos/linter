@@ -1,13 +1,16 @@
 import eslintReact from "@eslint-react/eslint-plugin";
 import type { Linter } from "eslint";
-import { explicitBehaviorRules } from "../../explicit-behavior.ts";
+import { type ExplicitBehaviorOptions, explicitBehaviorRules } from "../../explicit-behavior.ts";
+import { tstrPlugin } from "./tstr-plugin.ts";
 
-export function explicitBehavior(): Linter.Config[] {
+export type { ExplicitBehaviorOptions };
+
+export function explicitBehavior(options?: ExplicitBehaviorOptions): Linter.Config[] {
   return [
     {
       name: "tstr/explicit-behavior",
-      plugins: { "@eslint-react": eslintReact },
-      rules: explicitBehaviorRules.eslint,
+      plugins: { tstr: tstrPlugin, "@eslint-react": eslintReact },
+      rules: explicitBehaviorRules(options).eslint,
     },
   ];
 }

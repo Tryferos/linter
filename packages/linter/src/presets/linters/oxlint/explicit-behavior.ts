@@ -1,10 +1,13 @@
 import type { OxlintConfig } from "oxlint";
-import { explicitBehaviorRules } from "../../explicit-behavior.ts";
+import { type ExplicitBehaviorOptions, explicitBehaviorRules } from "../../explicit-behavior.ts";
 
-export function explicitBehavior(): OxlintConfig {
+export type { ExplicitBehaviorOptions };
+
+export function explicitBehavior(options?: ExplicitBehaviorOptions): OxlintConfig {
   return {
     plugins: ["react"],
-    rules: explicitBehaviorRules.oxlint,
+    jsPlugins: ["@tstr/linter"],
+    rules: explicitBehaviorRules(options).oxlint,
   };
 }
 

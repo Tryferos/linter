@@ -11,6 +11,7 @@ import { noLiteralDuration } from "./no-literal-duration/no-literal-duration.ts"
 import { noLiteralHttpStatus } from "./no-literal-http-status/no-literal-http-status.ts";
 import { noModelClasses } from "./no-model-classes/no-model-classes.ts";
 import { noProcessEnv } from "./no-process-env/no-process-env.ts";
+import { noSideEffectImports } from "./no-side-effect-imports/no-side-effect-imports.ts";
 import { noRawFetch } from "./no-raw-fetch/no-raw-fetch.ts";
 import { noTypeCasts } from "./no-type-casts/no-type-casts.ts";
 import { noUtilityTypes } from "./no-utility-types/no-utility-types.ts";
@@ -35,6 +36,7 @@ export const rules = {
   "no-model-classes": noModelClasses,
   "no-process-env": noProcessEnv,
   "no-raw-fetch": noRawFetch,
+  "no-side-effect-imports": noSideEffectImports,
   "no-type-casts": noTypeCasts,
   "no-utility-types": noUtilityTypes,
   "props-above-component": propsAboveComponent,
