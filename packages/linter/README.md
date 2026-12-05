@@ -19,7 +19,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | `naming` | `identifier-casing` | none |
 | `maintaining` | `no-literal-http-status`, `no-literal-duration`, `no-process-env`, `no-raw-fetch` | none |
 | `meta` | `root-config-without-rules` | none |
-| `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators` | none |
+| `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type` | ESLint: `typescript-eslint` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
 | `structure` | `file-kind-placement`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names` | none |
 | `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `icon-button-tooltip`, `icon-size-classes`, `scroll-area-only` | `@shadcn/lint` |
@@ -35,7 +35,7 @@ These presets only configure built-in and third-party rules:
 | `named-values` | no magic numbers except `0`, `1` and `-1` | none | `typescript-eslint` |
 | `react-compiler` | no `useMemo`, `useCallback` or `memo` imports from React | none | none |
 
-- `strict-types` is type-aware, so it needs a `tsconfig.json` that covers the linted files. It leaves `consistent-type-definitions` (`type` or `interface`) and `consistent-indexed-object-style` (`Record` or index signature) to you; the `types` preset bans `Record`.
+- `strict-types` is type-aware, so it needs a `tsconfig.json` that covers the linted files. It leaves `consistent-type-definitions` (`type` or `interface`) and `consistent-indexed-object-style` (`Record` or index signature) to you; the `components` preset picks `type`, which `props-above-component` needs, and the `types` preset bans `Record`.
 - `react-compiler` uses `no-restricted-imports`. Setting that rule again in your own config replaces the preset's list instead of adding to it.
 
 ### oxlint
