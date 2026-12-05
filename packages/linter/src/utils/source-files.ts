@@ -1,4 +1,4 @@
-import { relative, resolve } from "node:path";
+import { basename, relative, resolve } from "node:path";
 import { normalizePath } from "./folders.ts";
 
 export const DEFAULT_SOURCE_ROOT = "src";
@@ -42,4 +42,8 @@ export function getSourcePath({ cwd, filename, sourceRoot }: LintedFile): string
   const path = normalizePath(relative(resolve(cwd, sourceRoot), resolve(cwd, filename)));
   const isOutside = path === ".." || path.startsWith("../") || resolve(path) === path;
   return isOutside || isTestFile(path) ? null : path;
+}
+
+export function stripExtensions(file: string): string {
+  return basename(file).replace(/\..*/, "");
 }

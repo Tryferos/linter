@@ -2,7 +2,7 @@ import { basename, dirname, resolve } from "node:path";
 import { createRule } from "../../utils/create-rule.ts";
 import { DEFAULT_IGNORED_FOLDERS, foldersSchema, isInFolder } from "../../utils/folders.ts";
 import { type Aliases, aliasesSchema, getImporters } from "../../utils/importers.ts";
-import { DEFAULT_KIND_FOLDERS, DEFAULT_SOURCE_ROOT, getSourcePath, sourceRootSchema } from "../../utils/source-files.ts";
+import { DEFAULT_KIND_FOLDERS, DEFAULT_SOURCE_ROOT, getSourcePath, sourceRootSchema, stripExtensions } from "../../utils/source-files.ts";
 
 export type SingleUseFileGroupingOptions = {
   /**
@@ -31,8 +31,7 @@ type Options = [SingleUseFileGroupingOptions];
 type MessageIds = "groupWithOwner";
 
 function toFolderName(file: string): string {
-  const [name = ""] = basename(file).split(".");
-  return name
+  return stripExtensions(file)
     .replaceAll(/([a-z0-9])([A-Z])/g, "$1-$2")
     .replaceAll("_", "-")
     .toLowerCase();

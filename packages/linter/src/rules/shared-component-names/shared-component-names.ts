@@ -3,7 +3,7 @@ import { DEFAULT_COMPONENT_FOLDERS, isComponentFile } from "../../utils/componen
 import { createRule } from "../../utils/create-rule.ts";
 import { foldersSchema } from "../../utils/folders.ts";
 import { type Aliases, aliasesSchema, getImporters } from "../../utils/importers.ts";
-import { DEFAULT_SOURCE_ROOT, getSourcePath, sourceRootSchema } from "../../utils/source-files.ts";
+import { DEFAULT_SOURCE_ROOT, getSourcePath, sourceRootSchema, stripExtensions } from "../../utils/source-files.ts";
 
 const SHARED_SUFFIX = ".shared.tsx";
 const MIN_SHARED_IMPORTERS = 2;
@@ -86,7 +86,7 @@ export const sharedComponentNames = createRule<Options, MessageIds>({
         context.report({
           node,
           messageId: isShared ? "markShared" : "unmarkShared",
-          data: { file, count: String(importers.length), name: file.replace(/(\.shared)?\.tsx$/, "") },
+          data: { file, count: String(importers.length), name: stripExtensions(file) },
         });
       },
     };
