@@ -2,7 +2,9 @@ import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
 import { allowedFilesSchema, isAllowedFile } from "../../utils/allowed-files.ts";
 import { createRule } from "../../utils/create-rule.ts";
 import { getNumberLiteral } from "../../utils/number-literal.ts";
+import { getJsxName } from "../../utils/jsx-names.ts";
 import { getMemberName, getPropertyKeyName } from "../../utils/static-name.ts";
+import { getStaticPath } from "../../utils/static-path.ts";
 
 const DEFAULT_PROPERTIES = [
   "duration",
@@ -17,8 +19,7 @@ const DEFAULT_PROPERTIES = [
   "maxAge",
 ];
 const DEFAULT_FUNCTIONS = ["setTimeout", "setInterval"];
-const DEFAULT_ALLOWED_FILES: string[] = [];
-const GLOBAL_OBJECTS = new Set(["globalThis", "window", "self"]);
+const GLOBAL_OBJECTS = ["globalThis", "window", "self"];
 const DURATION_ARGUMENT_INDEX = 1;
 
 export type NoLiteralDurationOptions = {
@@ -44,13 +45,6 @@ type MessageIds = "noLiteralDuration";
 
 const namesSchema = { type: "array", items: { type: "string" }, uniqueItems: true } as const;
 
-function getCalleeName(callee: TSESTree.Expression): string | null {
-  if (callee.type === AST_NODE_TYPES.Identifier) return callee.name;
-  if (callee.type !== AST_NODE_TYPES.MemberExpression) return null;
-  if (callee.object.type !== AST_NODE_TYPES.Identifier || !GLOBAL_OBJECTS.has(callee.object.name)) return null;
-  return getMemberName(callee);
-}
-
 export const noLiteralDuration = createRule<Options, MessageIds>({
   name: "no-literal-duration",
   meta: {
@@ -73,14 +67,14 @@ export const noLiteralDuration = createRule<Options, MessageIds>({
   defaultOptions: [{}],
   create(
     context,
-    [{ properties = DEFAULT_PROPERTIES, functions = DEFAULT_FUNCTIONS, allowedFiles = DEFAULT_ALLOWED_FILES }],
+    [{ properties = DEFAULT_PROPERTIES, functions = DEFAULT_FUNCTIONS, allowedFiles }],
   ) {
     if (isAllowedFile(context.filename, allowedFiles)) return {};
-    const propertyNames = new Set(properties);
-    const functionNames = new Set(functions);
+    const propertyNames = new Set<string | null>(properties);
+    const functionPaths = new Set(functions.flatMap((name) => [name, ...GLOBAL_OBJECTS.map((object) => `${object}.${name}`)]));
 
     function isDurationName(name: string | null): boolean {
-      return name !== null && propertyNames.has(name);
+      return propertyNames.has(name);
     }
 
     function reportIfDuration(node: TSESTree.Node): void {
@@ -98,13 +92,12 @@ export const noLiteralDuration = createRule<Options, MessageIds>({
         if (isDurationName(getMemberName(node.left))) reportIfDuration(node.right);
       },
       JSXAttribute(node) {
-        if (node.name.type !== AST_NODE_TYPES.JSXIdentifier || !isDurationName(node.name.name)) return;
+        if (!isDurationName(getJsxName(node.name))) return;
         if (node.value?.type !== AST_NODE_TYPES.JSXExpressionContainer) return;
         reportIfDuration(node.value.expression);
       },
       CallExpression(node) {
-        const name = getCalleeName(node.callee);
-        if (name === null || !functionNames.has(name)) return;
+        if (!functionPaths.has(getStaticPath(node.callee))) return;
         const durationArgument = node.arguments[DURATION_ARGUMENT_INDEX];
         if (durationArgument !== undefined) reportIfDuration(durationArgument);
       },
