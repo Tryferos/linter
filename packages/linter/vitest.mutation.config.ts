@@ -1,5 +1,8 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
+import baseConfig from "./vitest.config.ts";
+
+const SPAWNING_TESTS = ["test/config-presets.test.ts", "test/tstr.test.ts"];
 
 export default defineConfig({
-  test: { include: ["src/**/*.test.ts"] },
+  test: { ...baseConfig.test, exclude: [...configDefaults.exclude, ...SPAWNING_TESTS] },
 });
