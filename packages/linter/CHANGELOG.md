@@ -1,5 +1,21 @@
 # @tstr/linter
 
+## 0.8.0
+
+### Minor Changes
+
+- [`fe2e969`](https://github.com/Tryferos/linter/commit/fe2e969912d67bb84b8c45c0b99505a823da8e2f) Thanks [@Tryferos](https://github.com/Tryferos)! - oxlint `components` turns off `react/react-in-jsx-scope`, since the automatic JSX runtime imports React by itself.
+
+- [`693145a`](https://github.com/Tryferos/linter/commit/693145a8b9df008279f0bc6f803a3b086f0ff7ba) Thanks [@Tryferos](https://github.com/Tryferos)! - oxlint `explicit-behavior` turns off `import/no-unassigned-import`, which `no-side-effect-imports` replaces with a stylesheet exception.
+
+- [`4b1f8e5`](https://github.com/Tryferos/linter/commit/4b1f8e53a2f9927c871794ef1aefc88c7690b12d) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `tstr()` in `@tstr/linter/oxlint` and `@tstr/linter/eslint`: one config with every preset that fits the project. It reads `package.json`, `tsconfig.json` paths and `components.json` to pick presets, plugins, ignores and the layout, and turns off style rules in vendored files.
+
+- [`b19254c`](https://github.com/Tryferos/linter/commit/b19254c0ad9e380a51db3db9fe6227b0bb24d294) Thanks [@Tryferos](https://github.com/Tryferos)! - `vendored()` leaves `no-unused-vars`, `shadcn/no-unknown-classes` and `module-boundaries` on in vendored files, so `design-system` can be passed to it.
+
+### Patch Changes
+
+- [`1ece7ed`](https://github.com/Tryferos/linter/commit/1ece7ede8b369547b66e693021c484388b5c1eba) Thanks [@Tryferos](https://github.com/Tryferos)! - `icon-size-classes` also checks namespaced icons, like `<Lucide.CheckIcon size={20} />`.
+
 ## 0.7.0
 
 ### Minor Changes
