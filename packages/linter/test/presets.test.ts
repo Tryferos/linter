@@ -202,4 +202,10 @@ describe("oxlint rules the presets replace", () => {
     expect(preset.plugins).toContain("import");
     expect(preset.rules?.["import/no-unassigned-import"]).toBe("off");
   });
+
+  it("turns off react/react-in-jsx-scope in components", () => {
+    const preset = oxlintComponents();
+    expect(preset.plugins).toContain("react");
+    expect(preset.rules?.["react/react-in-jsx-scope"]).toBe("off");
+  });
 });

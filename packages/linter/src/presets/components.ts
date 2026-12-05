@@ -31,3 +31,8 @@ export const typeAliasRules: RulesPerLinter = {
   oxlint: { "typescript/consistent-type-definitions": ["error", "type"] },
   eslint: { "@typescript-eslint/consistent-type-definitions": ["error", "type"] },
 };
+
+/** oxlint only: the automatic JSX runtime imports React by itself. ESLint has no such rule on by default. */
+export const jsxRuntimeRules: PresetRules = {
+  "react/react-in-jsx-scope": "off",
+};
