@@ -24,7 +24,6 @@ function stripJsonc(text: string): string {
 }
 
 function readJson(path: string): Record<string, unknown> {
-  if (!existsSync(path)) return {};
   try {
     const parsed: unknown = JSON.parse(stripJsonc(readFileSync(path, "utf8")));
     return isRecord(parsed) ? parsed : {};
@@ -52,9 +51,9 @@ function readAliases(cwd: string): Aliases | undefined {
   for (const file of TSCONFIG_FILES) {
     const options = recordAt(readJson(join(cwd, file)), "compilerOptions");
     const paths = recordAt(options, "paths");
-    const baseUrl = typeof options["baseUrl"] === "string" ? options["baseUrl"] : ".";
+    const baseUrl = typeof options["baseUrl"] === "string" ? options["baseUrl"] : "";
     const aliases = Object.entries(paths).flatMap(([prefix, targets]) => {
-      const [target] = Array.isArray(targets) ? targets : [];
+      const target: unknown = Array.isArray(targets) ? targets[0] : undefined;
       if (!prefix.endsWith("/*") || typeof target !== "string") return [];
       return [[prefix.slice(0, -1), toFolder(posix.join(baseUrl, target))] as const];
     });
@@ -70,8 +69,10 @@ function readSourceRoot(cwd: string, aliases: Aliases | undefined): string {
 }
 
 function resolveAlias(specifier: string, aliases: Aliases): string | undefined {
-  const prefix = Object.keys(aliases).find((key) => specifier.startsWith(key));
-  return prefix === undefined ? undefined : posix.join(aliases[prefix] ?? ".", specifier.slice(prefix.length));
+  const alias = Object.entries(aliases).find(([prefix]) => specifier.startsWith(prefix));
+  if (alias === undefined) return undefined;
+  const [prefix, folder] = alias;
+  return posix.join(folder, specifier.slice(prefix.length));
 }
 
 /** The shadcn `ui` folder from `components.json`, relative to the source root. */
