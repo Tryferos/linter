@@ -3,3 +3,4 @@ dist
 *.tsbuildinfo
 .DS_Store
 .preset-test-*
+.tstr-test-*

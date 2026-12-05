@@ -9,6 +9,69 @@ bun add -d @tstr/linter oxlint
 # design-system preset: also add @shadcn/lint
 ```
 
+## One config
+
+`tstr()` extends every preset that fits the project and sets up the rest from files the project already has:
+
+```ts
+// oxlint.config.ts
+import { defineConfig } from "oxlint";
+import { tstr } from "@tstr/linter/oxlint";
+
+export default defineConfig(tstr());
+```
+
+```ts
+// eslint.config.ts
+import { tstr } from "@tstr/linter/eslint";
+
+export default await tstr();
+```
+
+| Read from | Sets |
+| --------- | ---- |
+| `package.json` | Which presets are on (see below), the oxlint `react`, `jsx-a11y` and `nextjs` plugins, and ignores for generated files (`next-env.d.ts`, `convex/_generated/**`) |
+| `tsconfig.json` or `tsconfig.app.json` `paths` | `layout.aliases`, and `layout.sourceRoot` from the `@/` alias (otherwise `src` if it exists, else the project root) |
+| `components.json` `aliases.ui` | `layout.vendored` |
+
+A preset with extra packages is on only when the project depends on them:
+
+| Preset | oxlint needs | ESLint needs |
+| ------ | ------------ | ------------ |
+| `strictTypes` | `oxlint-tsgolint` | `typescript-eslint` |
+| `components` | `react` | `react`, `typescript-eslint` |
+| `designSystem` | `@shadcn/lint` | `@shadcn/lint` |
+| `reactCompiler` | `babel-plugin-react-compiler` | `babel-plugin-react-compiler` |
+| `explicitBehavior`, `modernSyntax`, `modularCode`, `namedValues` | nothing | their plugin from the tables below |
+
+The other presets are always on. Vendored files keep only the rules that catch bugs, and in oxlint also skip the category rules that shadcn components break on purpose, like `jsx-a11y/click-events-have-key-events`.
+
+Everything can be changed. `false` turns a preset off, `true` turns it on, and options turn it on with those options:
+
+```ts
+export default defineConfig(
+  tstr({
+    layout: { vendored: ["components/ui", "lib/highlighter.tsx"] },
+    ignorePatterns: [".claude/**"],
+    structure: { "module-boundaries": { allowUnlayered: false } },
+    designSystem: { "no-restyle": { allow: ["layout"] } },
+    reactCompiler: false,
+    extends: [ownOverrides],
+  }),
+);
+```
+
+| Option | Default |
+| ------ | ------- |
+| `cwd` | `process.cwd()`, where the config files are read |
+| `layout` | the detected layout; the keys you pass win (see [Layout](#layout)) |
+| `ignorePatterns` | added to the generated files above |
+| `categories` | oxlint only: `correctness` as errors, `suspicious` as warnings; the keys you pass win |
+| `extends` | your own configs, added after the presets so they win |
+| one key per preset, in camelCase | detected as above |
+
+The result is a plain config, so you can also change it before you export it. For full control, extend the presets yourself, as below.
+
 ## Presets
 
 Each preset is a function that covers one concern. Extend the ones you want; anything you don't import is never loaded.

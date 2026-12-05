@@ -4,6 +4,8 @@ export const config = defineConfig({
   entry: {
     index: "src/index.ts",
     layout: "src/presets/layout.ts",
+    "oxlint/tstr": "src/presets/linters/oxlint/tstr.ts",
+    "eslint/tstr": "src/presets/linters/eslint/tstr.ts",
     "oxlint/vendored": "src/presets/linters/oxlint/vendored.ts",
     "eslint/vendored": "src/presets/linters/eslint/vendored.ts",
     "oxlint/types": "src/presets/linters/oxlint/types.ts",
