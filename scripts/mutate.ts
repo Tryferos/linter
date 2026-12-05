@@ -43,9 +43,10 @@ function runStryker(files: string[] | null): void {
   if (run.status !== 0) process.exit(run.status ?? 1);
 }
 
-function unkilledMutants(): string[] {
+function unkilledMutants(files: string[] | null): string[] {
   const report: Report = JSON.parse(readFileSync(REPORT, "utf8"));
-  return Object.entries(report.files).flatMap(([file, { source, mutants }]) => {
+  const mutated = Object.entries(report.files).filter(([file]) => files === null || files.includes(file));
+  return mutated.flatMap(([file, { source, mutants }]) => {
     const lines = source.split("\n");
     return mutants
       .filter((mutant) => UNKILLED.has(mutant.status))
@@ -62,7 +63,7 @@ if (files?.length === 0) {
   process.exit(0);
 }
 runStryker(files);
-const unkilled = unkilledMutants();
+const unkilled = unkilledMutants(files);
 if (unkilled.length > 0) {
   console.error(`\n${unkilled.length} mutant(s) not killed:\n\n${unkilled.join("\n\n")}`);
   process.exit(1);
