@@ -1,3 +1,4 @@
+import type { NoConsoleOptions } from "../rules/no-console/no-console.ts";
 import type { NoLiteralDurationOptions } from "../rules/no-literal-duration/no-literal-duration.ts";
 import type { NoLiteralHttpStatusOptions } from "../rules/no-literal-http-status/no-literal-http-status.ts";
 import type { NoProcessEnvOptions } from "../rules/no-process-env/no-process-env.ts";
@@ -5,6 +6,7 @@ import type { NoRawFetchOptions } from "../rules/no-raw-fetch/no-raw-fetch.ts";
 import { type PresetRules, withOptions } from "../utils/preset-rules.ts";
 
 export interface MaintainingOptions {
+  "no-console"?: NoConsoleOptions;
   "no-literal-duration"?: NoLiteralDurationOptions;
   "no-literal-http-status"?: NoLiteralHttpStatusOptions;
   "no-process-env"?: NoProcessEnvOptions;
@@ -12,13 +14,14 @@ export interface MaintainingOptions {
 }
 
 /**
- * WHAT: Requires names for HTTP statuses and durations, and one module each for environment variables and `fetch`
- * calls.
+ * WHAT: Requires names for HTTP statuses and durations, and one module each for environment variables, `fetch` calls
+ * and logging.
  *
  * WHY: Values and access points scattered over the code drift apart, and changing one means finding them all.
  */
 export function maintainingRules(options: MaintainingOptions = {}): PresetRules {
   return {
+    "tstr/no-console": withOptions(options["no-console"]),
     "tstr/no-literal-duration": withOptions(options["no-literal-duration"]),
     "tstr/no-literal-http-status": withOptions(options["no-literal-http-status"]),
     "tstr/no-process-env": withOptions(options["no-process-env"]),

@@ -7,6 +7,7 @@ import { identifierCasing } from "./identifier-casing/identifier-casing.ts";
 import { mainComponentFirst } from "./main-component-first/main-component-first.ts";
 import { moduleBoundaries } from "./module-boundaries/module-boundaries.ts";
 import { modelNamespaceImport } from "./model-namespace-import/model-namespace-import.ts";
+import { noConsole } from "./no-console/no-console.ts";
 import { noEnum } from "./no-enum/no-enum.ts";
 import { noInlineTypeOperators } from "./no-inline-type-operators/no-inline-type-operators.ts";
 import { noLiteralComparison } from "./no-literal-comparison/no-literal-comparison.ts";
@@ -33,6 +34,7 @@ export const rules = {
   "main-component-first": mainComponentFirst,
   "model-namespace-import": modelNamespaceImport,
   "module-boundaries": moduleBoundaries,
+  "no-console": noConsole,
   "no-enum": noEnum,
   "no-inline-type-operators": noInlineTypeOperators,
   "no-literal-comparison": noLiteralComparison,
