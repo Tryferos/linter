@@ -42,10 +42,6 @@ function readDependencies(cwd: string): Set<string> {
   return new Set([...Object.keys(recordAt(pkg, "dependencies")), ...Object.keys(recordAt(pkg, "devDependencies"))]);
 }
 
-function toFolder(path: string): string {
-  return posix.normalize(path.replace(/\/?\*$/, "")).replace(/\/$/, "");
-}
-
 /** `paths` like `"@/*": ["./src/*"]` as `{ "@/": "src" }`, from the first tsconfig that has them. */
 function readAliases(cwd: string): Aliases | undefined {
   for (const file of TSCONFIG_FILES) {
@@ -54,8 +50,8 @@ function readAliases(cwd: string): Aliases | undefined {
     const baseUrl = typeof options["baseUrl"] === "string" ? options["baseUrl"] : "";
     const aliases = Object.entries(paths).flatMap(([prefix, targets]) => {
       const target: unknown = Array.isArray(targets) ? targets[0] : undefined;
-      if (!prefix.endsWith("/*") || typeof target !== "string") return [];
-      return [[prefix.slice(0, -1), toFolder(posix.join(baseUrl, target))] as const];
+      if (!prefix.endsWith("/*") || typeof target !== "string" || !target.endsWith("*")) return [];
+      return [[prefix.slice(0, -1), posix.dirname(posix.join(baseUrl, target))] as const];
     });
     if (aliases.length > 0) return Object.fromEntries(aliases);
   }
