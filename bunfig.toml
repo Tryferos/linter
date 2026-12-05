@@ -1,2 +1,2 @@
 [test]
-pathIgnorePatterns = ["**/fixtures/**"]
+pathIgnorePatterns = ["**/fixtures/**", "**/.corpus/**"]
