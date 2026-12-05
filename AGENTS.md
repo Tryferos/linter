@@ -20,3 +20,5 @@ A rule is tested when every case-coverage check passes and no mutant survives. L
 4. A `// Stryker disable next-line <Mutator>: <reason>` is the last resort, only for a quirk no test can reach (like Windows-only paths). Keep it super rare.
 
 Utils get their own `<util>.test.ts` next to them. CI mutates the rule and util files each change touches.
+
+Run `bun run corpus` after changing a rule. It lints real projects pinned in `packages/linter/corpus/` with oxlint and ESLint, and fails when the engines disagree or the reports differ from the snapshot. A new report there is a false positive until proven otherwise; update the snapshot with `--update` only when it is right.
