@@ -1,5 +1,5 @@
-import { dirname, resolve } from "node:path";
-import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
+import { basename, dirname, resolve } from "node:path";
+import { AST_NODE_TYPES, ASTUtils, type TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
 import { type Aliases, aliasesSchema } from "../../utils/importers.ts";
 import {
@@ -76,13 +76,7 @@ function getExportedNames(node: TSESTree.ExportNamedDeclaration): { node: TSESTr
       id.type === AST_NODE_TYPES.Identifier ? [{ node: id, name: id.name }] : [],
     );
   }
-  if ("id" in declaration && declaration.id?.type === AST_NODE_TYPES.Identifier) {
-    const isTypeOnly =
-      declaration.type === AST_NODE_TYPES.TSTypeAliasDeclaration ||
-      declaration.type === AST_NODE_TYPES.TSInterfaceDeclaration;
-    return isTypeOnly ? [] : [{ node: declaration.id, name: declaration.id.name }];
-  }
-  return [];
+  return ASTUtils.isIdentifier(declaration.id) ? [{ node: declaration.id, name: declaration.id.name }] : [];
 }
 
 function getName(node: TSESTree.Identifier | TSESTree.StringLiteral): string {
@@ -164,7 +158,7 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
       if (target !== null) checkTarget(source, target);
     }
 
-    const moduleName = toPascalCase(importerModule.split("/").at(-1) ?? "");
+    const moduleName = toPascalCase(basename(importerModule));
     const isCheckedEntry = importerLayer.isolated === true && importer.isEntry;
     const expectedExports = isCheckedEntry
       ? (importerLayer.entryExports ?? []).map((name) => name.replaceAll("{Module}", moduleName))
