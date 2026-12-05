@@ -1,3 +1,4 @@
+import { classesToComponent } from "./classes-to-component/classes-to-component.ts";
 import { concernFolderSize } from "./concern-folder-size/concern-folder-size.ts";
 import { fileKindPlacement } from "./file-kind-placement/file-kind-placement.ts";
 import { iconButtonTooltip } from "./icon-button-tooltip/icon-button-tooltip.ts";
@@ -18,11 +19,11 @@ import { noTypeCasts } from "./no-type-casts/no-type-casts.ts";
 import { noUtilityTypes } from "./no-utility-types/no-utility-types.ts";
 import { propsAboveComponent } from "./props-above-component/props-above-component.ts";
 import { rootConfigWithoutRules } from "./root-config-without-rules/root-config-without-rules.ts";
-import { scrollAreaOnly } from "./scroll-area-only/scroll-area-only.ts";
 import { sharedComponentNames } from "./shared-component-names/shared-component-names.ts";
 import { singleUseFileGrouping } from "./single-use-file-grouping/single-use-file-grouping.ts";
 
 export const rules = {
+  "classes-to-component": classesToComponent,
   "concern-folder-size": concernFolderSize,
   "file-kind-placement": fileKindPlacement,
   "icon-button-tooltip": iconButtonTooltip,
@@ -43,7 +44,6 @@ export const rules = {
   "no-utility-types": noUtilityTypes,
   "props-above-component": propsAboveComponent,
   "root-config-without-rules": rootConfigWithoutRules,
-  "scroll-area-only": scrollAreaOnly,
   "shared-component-names": sharedComponentNames,
   "single-use-file-grouping": singleUseFileGrouping,
 };

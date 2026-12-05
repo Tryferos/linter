@@ -22,7 +22,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type` | ESLint: `typescript-eslint` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
 | `structure` | `file-kind-placement`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names` | none |
-| `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `icon-button-tooltip`, `icon-size-classes`, `scroll-area-only` | `@shadcn/lint` |
+| `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` | `@shadcn/lint` |
 
 These presets mostly configure built-in and third-party rules:
 
@@ -103,7 +103,7 @@ maintaining({
 | `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component` |
 | `structure` | `concern-folder-size`, `file-kind-placement`, `shared-component-names`, `single-use-file-grouping` |
 | `explicit-behavior` | `no-side-effect-imports` |
-| `design-system` | `icon-button-tooltip`, `icon-size-classes`, `scroll-area-only` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
+| `design-system` | `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
 | `modular-code` | `maxComplexity`, `maxDepth`, `maxNestedCallbacks`, `maxParams`, `maxLinesPerFile`, `maxLinesPerFunction` |
 | `named-values` | `ignore`, the numbers allowed without a name, and `no-literal-comparison` |
 
@@ -141,6 +141,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 
 | Rule | Description | oxlint | ESLint |
 | ---- | ----------- | :----: | :----: |
+| [`classes-to-component`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/classes-to-component/classes-to-component.md) | Disallow classes a design system component replaces, like `overflow-auto` for the scroll area | ✅ | ✅ |
 | [`concern-folder-size`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/concern-folder-size/concern-folder-size.md) | Require at least two files in a concern folder | ✅ | ✅ |
 | [`file-kind-placement`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/file-kind-placement/file-kind-placement.md) | Keep components, hooks, functions and values in the folder of their kind | ✅ | ✅ |
 | [`icon-button-tooltip`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/icon-button-tooltip/icon-button-tooltip.md) | Require a tooltip on buttons that show an icon without text | ✅ | ✅ |
@@ -161,7 +162,6 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`no-utility-types`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-utility-types/no-utility-types.md) | Disallow TypeScript utility types; declare explicit types | ✅ | ✅ |
 | [`props-above-component`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/props-above-component/props-above-component.md) | Destructure component props, with their named type directly above | ✅ | ✅ |
 | [`root-config-without-rules`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/root-config-without-rules/root-config-without-rules.md) | Disallow inline rules in the root lint config; extend intent-named files | ✅ | ✅ |
-| [`scroll-area-only`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/scroll-area-only/scroll-area-only.md) | Disallow `overflow-auto` / `overflow-scroll` classes; use the scroll area component | ✅ | ✅ |
 | [`shared-component-names`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/shared-component-names/shared-component-names.md) | Require `.shared.tsx` on components used by two or more files | ✅ | ✅ |
 | [`single-use-file-grouping`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/single-use-file-grouping/single-use-file-grouping.md) | Group a file used only by one sibling into a folder with it | ✅ | ✅ |
 
