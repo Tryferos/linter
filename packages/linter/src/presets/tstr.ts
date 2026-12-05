@@ -15,19 +15,33 @@ import type { TypesOptions } from "./types.ts";
  * wins over the shared one.
  */
 export type PresetOptions = {
+  /** On when the project depends on `oxlint-tsgolint` (oxlint) or `typescript-eslint` (ESLint). */
   strictTypes?: boolean;
+  /** Always on. */
   types?: boolean | TypesOptions;
+  /** Always on. */
   naming?: boolean;
+  /** Always on. */
   maintaining?: boolean | MaintainingOptions;
+  /** Always on. */
   meta?: boolean | MetaOptions;
+  /** On when the project depends on `react`, and in ESLint also on `typescript-eslint`. */
   components?: boolean | ComponentsOptions;
+  /** Always on. */
   models?: boolean;
+  /** Always on. */
   structure?: boolean | StructureOptions;
+  /** On when the project depends on `tailwindcss`. Adds the shadcn rules when it also depends on `@shadcn/lint`. */
   designSystem?: boolean | DesignSystemOptions;
+  /** Always on in oxlint. In ESLint, on when the project depends on `@eslint-react/eslint-plugin`. */
   explicitBehavior?: boolean | ExplicitBehaviorOptions;
+  /** Always on in oxlint. In ESLint, on when the project depends on `eslint-plugin-unicorn`. */
   modernSyntax?: boolean;
+  /** Always on in oxlint. In ESLint, on when the project depends on `eslint-plugin-sonarjs`. */
   modularCode?: boolean | ModularCodeOptions;
+  /** Always on in oxlint. In ESLint, on when the project depends on `typescript-eslint`. */
   namedValues?: boolean | NamedValuesOptions;
+  /** On when the project depends on `babel-plugin-react-compiler`. */
   reactCompiler?: boolean;
 };
 
