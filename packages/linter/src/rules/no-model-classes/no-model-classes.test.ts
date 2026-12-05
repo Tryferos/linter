@@ -13,7 +13,11 @@ const cases: RuleCasesFor<typeof noModelClasses> = {
     { filename: "src/models/a/b/user.model.ts", code: "class User {}" },
   ],
   invalid: [
-    { filename: "src/models/user.model.ts", code: "export class User {}", errors: [error] },
+    {
+      filename: "src/models/user.model.ts",
+      code: "export class User {}",
+      errors: [{ ...error, line: 1, column: 8, endLine: 1, endColumn: 21 }],
+    },
     { filename: "src/models/user.model.ts", code: "export const User = class {};", errors: [error] },
     { filename: "src/models/blog/blog-post.model.ts", code: "class BlogPost {}", errors: [error] },
     { filename: "models/user.model.ts", code: "class User {}", errors: [error] },
