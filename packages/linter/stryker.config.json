@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "plugins": ["@stryker-mutator/vitest-runner", "./stryker/ignore-rule-meta.ts"],
+  "ignorers": ["rule-meta"],
+  "mutate": ["src/rules/*/*.ts", "src/utils/*.ts", "!src/**/*.test.ts", "!src/rules/index.ts"],
+  "coverageAnalysis": "perTest",
+  "reporters": ["json", "progress"],
+  "jsonReporter": { "fileName": "reports/mutation/mutation.json" },
+  "incremental": true,
+  "incrementalFile": "reports/stryker-incremental.json",
+  "thresholds": { "high": 100, "low": 100, "break": null }
+}

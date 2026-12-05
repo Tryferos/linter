@@ -206,6 +206,9 @@
   "devDependencies": {
     "@eslint-react/eslint-plugin": "^5.30.7",
     "@shadcn/lint": "^0.2.5",
+    "@stryker-mutator/api": "10.1.1",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
     "@typescript-eslint/parser": "^8.74.0",
     "@typescript-eslint/rule-tester": "^8.74.0",
     "eslint": "^10.16.0",
