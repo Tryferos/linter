@@ -5,6 +5,12 @@ import { declareValuePlugin, PluginKind } from "@stryker-mutator/api/plugin";
 const METADATA_KEYS = new Set(["name", "meta"]);
 const META_REASON = "Rule metadata is declarative; the case coverage checks guard it.";
 const NO_OPTIONS_REASON = "An option-less rule passes `[]` only because RuleCreator requires it.";
+const SCHEMA_REASON = "Option schemas are declarative; the case coverage checks guard them.";
+const SCHEMA_NAME = /Schema$/;
+
+function isSchemaDeclaration(path: NodePath): boolean {
+  return path.isVariableDeclarator() && path.node.id.type === "Identifier" && SCHEMA_NAME.test(path.node.id.name);
+}
 
 function isCreateRuleArgument(path: NodePath): boolean {
   const call = path.parentPath?.parentPath?.node;
@@ -13,6 +19,7 @@ function isCreateRuleArgument(path: NodePath): boolean {
 
 const ruleMetaIgnorer: Ignorer = {
   shouldIgnore(path: NodePath) {
+    if (isSchemaDeclaration(path)) return SCHEMA_REASON;
     if (!path.isObjectProperty() || path.node.key.type !== "Identifier" || !isCreateRuleArgument(path)) return undefined;
     const { key, value } = path.node;
     if (METADATA_KEYS.has(key.name)) return META_REASON;
