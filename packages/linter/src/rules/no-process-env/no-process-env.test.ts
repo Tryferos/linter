@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { noProcessEnv } from "./no-process-env.ts";
 
 const error = { messageId: "noProcessEnv", data: { allowedFiles: "`environment.ts`" } } as const;
@@ -20,9 +20,18 @@ const cases: RuleCasesFor<typeof noProcessEnv> = {
     { filename: "src/environment.ts", code: "export const port = settings.PORT ?? 3000;" },
     { filename: "src/environment.ts", code: "const { PORT } = process.env;" },
     { filename: "src/environment.ts", code: "const { PORT = 3000 } = settings;" },
+    { filename: "src/environment.ts", code: "export const port = value ?? 3000;" },
+    { filename: "src/environment.ts", code: "export const port = process.config.PORT ?? 3000;" },
+    { filename: "src/environment.ts", code: "const { PORT = 3000 } = process.config;" },
+    { filename: "src/environment.ts", code: "const env = process.env;" },
+    { filename: "src/environment.ts", code: "const { PORT, ...rest } = process.env;" },
+    { filename: "src/environment.ts", code: "const { [key]: value = 'x' } = process.env;" },
+    { filename: "src/environment.ts", code: "for (const { PORT = 3000 } of servers) {}" },
+    { filename: "src/app.ts", code: "const env = config.settings.env;" },
+    { filename: "src/app.ts", code: "function Server() { return new.target.env; }" },
   ],
   invalid: [
-    { filename: "src/environment.ts", code: "const port = process.env.PORT ?? '3000';", errors: [noDefault("PORT")] },
+    { filename: "src/environment.ts", code: "const port = process.env.PORT ?? '3000';", errors: [{ ...noDefault("PORT"), ...at(1, 14, 1, 40) }] },
     { filename: "src/environment.ts", code: "const url = process.env['API_URL'] || 'x';", errors: [noDefault("API_URL")] },
     { filename: "src/environment.ts", code: "const mode = import.meta.env.MODE ?? 'dev';", errors: [noDefault("MODE")] },
     {
@@ -30,7 +39,7 @@ const cases: RuleCasesFor<typeof noProcessEnv> = {
       code: "const { PORT = '3000', HOST, MODE = 'dev' } = process.env;",
       errors: [noDefault("PORT"), noDefault("MODE")],
     },
-    { filename: "src/app.ts", code: "const url = process.env.API_URL;", errors: [error] },
+    { filename: "src/app.ts", code: "const url = process.env.API_URL;", errors: [{ ...error, ...at(1, 13, 1, 24) }] },
     { filename: "src/app.ts", code: "const url = process.env['API_URL'];", errors: [error] },
     { filename: "src/app.ts", code: "const { API_URL } = process.env;", errors: [error] },
     { filename: "src/app.ts", code: "const mode = import.meta.env.MODE;", errors: [error] },
