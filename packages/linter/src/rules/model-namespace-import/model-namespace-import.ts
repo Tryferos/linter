@@ -21,12 +21,8 @@ function getModuleExportName(node: TSESTree.Identifier | TSESTree.StringLiteral)
 }
 
 function isNamespaceImport(node: TSESTree.ImportDeclaration, name: string): boolean {
-  const [specifier, ...others] = node.specifiers;
-  return (
-    others.length === 0 &&
-    specifier?.type === AST_NODE_TYPES.ImportNamespaceSpecifier &&
-    specifier.local.name === name
-  );
+  const [specifier] = node.specifiers;
+  return specifier?.type === AST_NODE_TYPES.ImportNamespaceSpecifier && specifier.local.name === name;
 }
 
 export const modelNamespaceImport = createRule<Options, MessageIds>({
