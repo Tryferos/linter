@@ -4,9 +4,10 @@ export const TYPESCRIPT_FILES = ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"];
 
 /**
  * WHAT: Turns on typescript-eslint's strict and stylistic type-aware rules, bans unsafe type assertions and `void`
- * expressions, and requires `import type` for imports used only as types.
+ * expressions, requires `import type` for imports used only as types, and requires a `switch` over a union to handle
+ * every member.
  *
- * WHY: `any`, unsafe assertions and unhandled promises get past the compiler and only fail at runtime.
+ * WHY: `any`, unsafe assertions, unhandled promises and forgotten cases get past the compiler and only fail at runtime.
  */
 export const strictTypesRules: RulesPerLinter = {
   /** Added to typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked`, which the ESLint preset extends. */
@@ -14,6 +15,7 @@ export const strictTypesRules: RulesPerLinter = {
     "no-void": ["error", { allowAsStatement: true }],
     "@typescript-eslint/no-unsafe-type-assertion": "error",
     "@typescript-eslint/consistent-type-imports": "error",
+    "@typescript-eslint/switch-exhaustiveness-check": "error",
     "@typescript-eslint/consistent-type-definitions": "off",
     "@typescript-eslint/consistent-indexed-object-style": "off",
   },
@@ -139,6 +141,7 @@ export const strictTypesRules: RulesPerLinter = {
     "no-void": ["error", { allowAsStatement: true }],
     "typescript/no-unsafe-type-assertion": "error",
     "typescript/consistent-type-imports": "error",
+    "typescript/switch-exhaustiveness-check": "error",
   },
 };
 

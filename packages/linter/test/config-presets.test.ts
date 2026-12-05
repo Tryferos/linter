@@ -48,16 +48,24 @@ const presetCases: PresetCase[] = [
       save({ title: "a" });
       void save({ title: "b" });
       export const parsed = JSON.parse("{}") as Props;
+      export function label(size: "small" | "large"): string {
+        switch (size) {
+          case "small": return "S";
+        }
+        return "";
+      }
     `,
     oxlintRules: [
       "typescript(consistent-type-imports)",
       "typescript(no-floating-promises)",
       "typescript(no-unsafe-type-assertion)",
+      "typescript(switch-exhaustiveness-check)",
     ],
     eslintRules: [
       "@typescript-eslint/consistent-type-imports",
       "@typescript-eslint/no-floating-promises",
       "@typescript-eslint/no-unsafe-type-assertion",
+      "@typescript-eslint/switch-exhaustiveness-check",
     ],
   },
   {
@@ -225,7 +233,12 @@ describe.each(presetCases)("$name preset", ({ oxlint, eslint, code, oxlintRules,
 describe("strict-types rule list for oxlint", () => {
   const RULES_ONLY_OFF_IN_ESLINT = ["no-dupe-args", "no-new-symbol", "no-return-await"];
   const PROJECT_CHOICES = ["consistent-type-definitions", "consistent-indexed-object-style"];
-  const ADDED_RULES = ["consistent-type-imports", "no-unsafe-type-assertion", "no-void"];
+  const ADDED_RULES = [
+    "consistent-type-imports",
+    "no-unsafe-type-assertion",
+    "no-void",
+    "switch-exhaustiveness-check",
+  ];
 
   const baseName = (rule: string) => rule.replace(/^(@typescript-eslint|typescript)\//, "");
 
