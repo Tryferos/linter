@@ -92,7 +92,7 @@ These presets mostly configure built-in and third-party rules:
 | Preset | Enables | Extra install (oxlint) | Extra install (ESLint) |
 | ------ | ------- | ---------------------- | ---------------------- |
 | `strict-types` | typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked` rules, no unsafe type assertions, no `void` expressions, `import type` for type-only imports, exhaustive `switch` over unions, a compare function in sorts, booleans in conditions | `oxlint-tsgolint` | `typescript-eslint` |
-| `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports` | none | `@eslint-react/eslint-plugin` |
+| `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports`, no array index as `key` | none | `@eslint-react/eslint-plugin` |
 | `modern-syntax` | property shorthand, `replaceAll`, `Set` for membership checks | none | `eslint-plugin-unicorn` |
 | `modular-code` | limits on cognitive complexity (10, a `switch` counts as 1), nesting (3), parameters (3), file length (300) and function length (100), no nested ternaries, no parameter reassignment | `eslint-plugin-sonarjs` | `eslint-plugin-sonarjs` |
 | `named-values` | no magic numbers except `0`, `1` and `-1`, `no-literal-comparison` | none | `typescript-eslint` |

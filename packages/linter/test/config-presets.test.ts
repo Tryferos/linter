@@ -84,9 +84,20 @@ const presetCases: PresetCase[] = [
       export const close = <button type="button">Close</button>;
       import "./setup";
       import "./globals.css";
+      export const list = (names: string[]) => names.map((name, index) => <li key={index}>{name}</li>);
     `,
-    oxlintRules: ["eslint(eqeqeq)", "react(button-has-type)", "tstr(no-side-effect-imports)"],
-    eslintRules: ["@eslint-react/dom-no-missing-button-type", "eqeqeq", "tstr/no-side-effect-imports"],
+    oxlintRules: [
+      "eslint(eqeqeq)",
+      "react(button-has-type)",
+      "react(no-array-index-key)",
+      "tstr(no-side-effect-imports)",
+    ],
+    eslintRules: [
+      "@eslint-react/dom-no-missing-button-type",
+      "@eslint-react/no-array-index-key",
+      "eqeqeq",
+      "tstr/no-side-effect-imports",
+    ],
   },
   {
     name: "modern-syntax",
