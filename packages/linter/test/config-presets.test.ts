@@ -54,17 +54,20 @@ const presetCases: PresetCase[] = [
         }
         return "";
       }
+      export const sorted = (ages: number[]) => ages.toSorted();
     `,
     oxlintRules: [
       "typescript(consistent-type-imports)",
       "typescript(no-floating-promises)",
       "typescript(no-unsafe-type-assertion)",
+      "typescript(require-array-sort-compare)",
       "typescript(switch-exhaustiveness-check)",
     ],
     eslintRules: [
       "@typescript-eslint/consistent-type-imports",
       "@typescript-eslint/no-floating-promises",
       "@typescript-eslint/no-unsafe-type-assertion",
+      "@typescript-eslint/require-array-sort-compare",
       "@typescript-eslint/switch-exhaustiveness-check",
     ],
   },
@@ -237,6 +240,7 @@ describe("strict-types rule list for oxlint", () => {
     "consistent-type-imports",
     "no-unsafe-type-assertion",
     "no-void",
+    "require-array-sort-compare",
     "switch-exhaustiveness-check",
   ];
 
