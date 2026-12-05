@@ -1,4 +1,3 @@
-import { AST_NODE_TYPES } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
 
 const DEFAULT_BANNED = ["Partial", "Required", "Pick", "Omit", "Readonly", "Record", "Exclude", "Extract"];
@@ -38,9 +37,9 @@ export const noUtilityTypes = createRule<Options, MessageIds>({
     const bannedNames = new Set(banned);
     return {
       TSTypeReference(node) {
-        if (node.typeName.type !== AST_NODE_TYPES.Identifier) return;
-        if (!bannedNames.has(node.typeName.name)) return;
-        context.report({ node, messageId: "noUtilityType", data: { name: node.typeName.name } });
+        const name = context.sourceCode.getText(node.typeName);
+        if (!bannedNames.has(name)) return;
+        context.report({ node, messageId: "noUtilityType", data: { name } });
       },
     };
   },
