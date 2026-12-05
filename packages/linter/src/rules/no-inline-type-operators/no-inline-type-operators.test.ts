@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { noInlineTypeOperators } from "./no-inline-type-operators.ts";
 
 const filename = "src/components/Card.tsx";
@@ -28,7 +28,7 @@ const cases: RuleCasesFor<typeof noInlineTypeOperators> = {
       errors: [error],
     },
     { filename, code: conditional, errors: [error] },
-    { filename, code: mapped, errors: [error] },
+    { filename, code: mapped, errors: [{ ...error, ...at(1, 17, 1, 46) }] },
     { filename, code: "type Flags<T> = { [Key in keyof T]: T[Key] extends string ? true : false };", errors: [error, error] },
     { filename: "src\\components\\Card.tsx", code: mapped, errors: [error] },
     { filename: "src/views/Card.tsx", code: mapped, options: [{ componentFolders: ["views"] }], errors: [error] },
