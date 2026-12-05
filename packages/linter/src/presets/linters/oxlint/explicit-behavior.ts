@@ -5,7 +5,7 @@ export type { ExplicitBehaviorOptions };
 
 export function explicitBehavior(options?: ExplicitBehaviorOptions): OxlintConfig {
   return {
-    plugins: ["react"],
+    plugins: ["react", "import"],
     jsPlugins: ["@tstr/linter"],
     rules: explicitBehaviorRules(options).oxlint,
   };

@@ -195,3 +195,11 @@ describe("vendored", () => {
     ]);
   });
 });
+
+describe("oxlint rules the presets replace", () => {
+  it("turns off import/no-unassigned-import in explicit-behavior", () => {
+    const preset = oxlintExplicitBehavior();
+    expect(preset.plugins).toContain("import");
+    expect(preset.rules?.["import/no-unassigned-import"]).toBe("off");
+  });
+});
