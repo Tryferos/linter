@@ -1,4 +1,4 @@
-import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
+import type { TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
 
 export type NoTypeCastsOptions = {
@@ -11,14 +11,6 @@ export type NoTypeCastsOptions = {
 
 type Options = [NoTypeCastsOptions];
 type MessageIds = "noTypeCast";
-
-function isConstAssertion(typeAnnotation: TSESTree.TypeNode): boolean {
-  return (
-    typeAnnotation.type === AST_NODE_TYPES.TSTypeReference &&
-    typeAnnotation.typeName.type === AST_NODE_TYPES.Identifier &&
-    typeAnnotation.typeName.name === "const"
-  );
-}
 
 export const noTypeCasts = createRule<Options, MessageIds>({
   name: "no-type-casts",
@@ -42,7 +34,7 @@ export const noTypeCasts = createRule<Options, MessageIds>({
   defaultOptions: [{}],
   create(context, [{ allowConst = true }]) {
     function check(node: TSESTree.TSAsExpression | TSESTree.TSTypeAssertion): void {
-      if (allowConst && isConstAssertion(node.typeAnnotation)) return;
+      if (allowConst && context.sourceCode.getText(node.typeAnnotation) === "const") return;
       context.report({ node, messageId: "noTypeCast" });
     }
     return { TSAsExpression: check, TSTypeAssertion: check };
