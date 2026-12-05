@@ -15,6 +15,7 @@
     "typecheck": "node node_modules/typescript7/bin/tsc -b",
     "check:rules": "bun scripts/check-rules.ts",
     "mutate": "bun scripts/mutate.ts",
+    "corpus": "bun packages/linter/corpus/corpus.ts",
     "check": "bun run typecheck && bun run check:rules && bun run test",
     "changeset": "changeset",
     "version-packages": "changeset version",
