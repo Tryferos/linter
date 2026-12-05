@@ -1,0 +1,49 @@
+import { expect, it } from "vitest";
+import { compileLayers, DEFAULT_LAYERS, type Layer, matchLayer, toPascalCase } from "./layers.ts";
+
+function match(path: string, layers: Layer[] = DEFAULT_LAYERS) {
+  return matchLayer(path, compileLayers(layers));
+}
+
+it("strips script extensions only at the end", () => {
+  expect(match("features/home/index.ts")?.isEntry).toBe(true);
+  expect(match("features/home/index.mts")?.isEntry).toBe(true);
+  expect(match("features/home.ts/index.ts")?.module).toBe("features/home.ts");
+});
+
+it("ignores trailing slashes in layer paths", () => {
+  expect(match("components/Card.tsx", [{ name: "components", paths: ["components/"] }])?.layer.name).toBe("components");
+});
+
+it("matches no layer for a path shorter than every layer path", () => {
+  expect(match("features")).toBeNull();
+});
+
+it("prefers the deeper layer path", () => {
+  const layers = [
+    { name: "components", paths: ["components"] },
+    { name: "ui", paths: ["components/ui"] },
+  ];
+  expect(match("components/ui/button.tsx", layers)?.layer.name).toBe("ui");
+});
+
+it("prefers the earlier layer between equally deep paths", () => {
+  const layers = [
+    { name: "shared", paths: ["lib"] },
+    { name: "anything", paths: ["*"] },
+  ];
+  expect(match("lib/format.ts", layers)?.layer.name).toBe("shared");
+});
+
+it("matches nested entries", () => {
+  const layers = [{ name: "features", paths: ["features/*"], entries: ["main/index"] }];
+  expect(match("features/home/main/index.ts", layers)?.isEntry).toBe(true);
+});
+
+it("treats only direct entry files as entries", () => {
+  expect(match("features/home/components/index.ts")?.isEntry).toBe(false);
+});
+
+it("joins words in PascalCase", () => {
+  expect(toPascalCase("site-layout_main.page title")).toBe("SiteLayoutMainPageTitle");
+});
