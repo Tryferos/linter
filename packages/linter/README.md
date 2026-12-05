@@ -84,7 +84,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | `meta` | `root-config-without-rules` | none |
 | `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type` | ESLint: `typescript-eslint` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
-| `structure` | `file-kind-placement`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `module-boundaries`, `no-barrel-file` | none |
+| `structure` | `file-kind-placement`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `module-boundaries`, `no-barrel-file`, `no-default-export` | none |
 | `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` | `@shadcn/lint`, unless `shadcn: false` |
 
 These presets mostly configure built-in and third-party rules:
@@ -164,7 +164,7 @@ maintaining({
 | `maintaining` | `no-console`, `no-literal-duration`, `no-literal-http-status`, `no-process-env`, `no-raw-fetch` |
 | `meta` | `root-config-without-rules` |
 | `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component` |
-| `structure` | `concern-folder-size`, `file-kind-placement`, `module-boundaries`, `no-barrel-file`, `shared-component-names`, `single-use-file-grouping` |
+| `structure` | `concern-folder-size`, `file-kind-placement`, `module-boundaries`, `no-barrel-file`, `no-default-export`, `shared-component-names`, `single-use-file-grouping` |
 | `explicit-behavior` | `no-side-effect-imports` |
 | `design-system` | `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
 | `modular-code` | `maxComplexity`, `maxDepth`, `maxNestedCallbacks`, `maxParams`, `maxLinesPerFile`, `maxLinesPerFunction` |
@@ -200,6 +200,7 @@ extends: [structure({ layout }), components({ layout }), designSystem({ layout }
 | `kindFolders` | every kind folder | `concern-folder-size`, `single-use-file-grouping` |
 | `vendored` | `["components/ui"]` | every rule with `ignoredFolders` |
 | `layers` | shared → ui → components → features → app | `module-boundaries`, `no-barrel-file` |
+| `framework` | none; `tstr()` sets `"next"` when the project depends on `next` | `no-default-export` |
 
 `vendored` lists folders and files of code that follows someone else's conventions, such as shadcn components. An entry matches whole path segments anywhere in the path, so `components/ui` matches `src/components/ui/button.tsx`.
 
@@ -268,6 +269,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`no-accumulating-spread`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-accumulating-spread/no-accumulating-spread.md) | Disallow spreading an accumulator into a copy on every iteration | ✅ | ✅ |
 | [`no-barrel-file`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-barrel-file/no-barrel-file.md) | Disallow files that only re-export other modules, except feature entries | ✅ | ✅ |
 | [`no-console`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-console/no-console.md) | Disallow `console` outside the logger module | ✅ | ✅ |
+| [`no-default-export`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-default-export/no-default-export.md) | Disallow default exports, except in files a framework or tool loads by them | ✅ | ✅ |
 | [`no-enum`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-enum/no-enum.md) | Disallow TypeScript enums; use `as const` objects or unions | ✅ | ✅ |
 | [`no-inline-type-operators`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-inline-type-operators/no-inline-type-operators.md) | Disallow conditional and mapped types in component files | ✅ | ✅ |
 | [`no-literal-comparison`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-comparison/no-literal-comparison.md) | Disallow comparing against string literals; compare against a named value | ✅ | ✅ |

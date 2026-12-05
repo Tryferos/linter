@@ -85,6 +85,13 @@ export function detectProject(cwd: string): Project {
   const aliases = readAliases(cwd);
   const sourceRoot = readSourceRoot(cwd, aliases);
   const vendored = readVendored(cwd, sourceRoot, aliases);
-  const layout: Layout = { sourceRoot, ...(aliases && { aliases }), ...(vendored && { vendored }) };
-  return { dependencies: readDependencies(cwd), layout };
+  const dependencies = readDependencies(cwd);
+  const framework = dependencies.has("next") ? "next" : undefined;
+  const layout: Layout = {
+    sourceRoot,
+    ...(aliases && { aliases }),
+    ...(vendored && { vendored }),
+    ...(framework && { framework }),
+  };
+  return { dependencies, layout };
 }

@@ -1,0 +1,1 @@
+verification/configs/design-system.ts:42:1 tstr/no-default-export Use a named export. A default export lets every importer give it a different name.

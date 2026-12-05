@@ -31,7 +31,12 @@ function tsconfigWithPaths(paths: object, baseUrl?: string): string {
 describe("detectProject", () => {
   it("reads a Next project with shadcn and a commented tsconfig", () => {
     const { dependencies, layout } = detectProject(join(PROJECTS, "next-shadcn"));
-    expect(layout).toEqual({ sourceRoot: "src", aliases: { "@/": "src" }, vendored: ["components/ui"] });
+    expect(layout).toEqual({
+      sourceRoot: "src",
+      aliases: { "@/": "src" },
+      vendored: ["components/ui"],
+      framework: "next",
+    });
     expect([...dependencies]).toEqual(
       expect.arrayContaining(["next", "react", "@shadcn/lint", "babel-plugin-react-compiler", "oxlint-tsgolint"]),
     );
@@ -45,7 +50,7 @@ describe("detectProject", () => {
 
   it("uses the project root as the source root when @/ points there", () => {
     const { layout } = detectProject(join(PROJECTS, "no-src"));
-    expect(layout).toEqual({ sourceRoot: ".", aliases: { "@/": "." }, vendored: ["components/ui"] });
+    expect(layout).toEqual({ sourceRoot: ".", aliases: { "@/": "." }, vendored: ["components/ui"], framework: "next" });
   });
 
   it("leaves the defaults without config files", () => {
