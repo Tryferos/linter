@@ -1,5 +1,6 @@
 import type { ConcernFolderSizeOptions } from "../rules/concern-folder-size/concern-folder-size.ts";
 import type { FileKindPlacementOptions } from "../rules/file-kind-placement/file-kind-placement.ts";
+import type { NoBarrelFileOptions } from "../rules/no-barrel-file/no-barrel-file.ts";
 import type { ModuleBoundariesOptions } from "../rules/module-boundaries/module-boundaries.ts";
 import type { SharedComponentNamesOptions } from "../rules/shared-component-names/shared-component-names.ts";
 import type { SingleUseFileGroupingOptions } from "../rules/single-use-file-grouping/single-use-file-grouping.ts";
@@ -14,13 +15,15 @@ export interface StructureOptions {
   "concern-folder-size"?: ConcernFolderSizeOptions;
   "file-kind-placement"?: FileKindPlacementOptions;
   "module-boundaries"?: ModuleBoundariesOptions;
+  "no-barrel-file"?: NoBarrelFileOptions;
   "shared-component-names"?: SharedComponentNamesOptions;
   "single-use-file-grouping"?: SingleUseFileGroupingOptions;
 }
 
 /**
  * WHAT: Requires code to live in the folder of its kind, files with one concern to share a folder, shared
- * components to be marked in their file name, and imports to respect layers and feature entries.
+ * components to be marked in their file name, imports to respect layers and feature entries, and re-exports to stay
+ * in feature entries.
  *
  * WHY: A predictable layout shows where a file is, where a new one goes and who a change affects.
  */
@@ -31,6 +34,7 @@ export function structureRules({ layout = {}, ...options }: StructureOptions = {
     "tstr/concern-folder-size": withLayoutOptions({ sourceRoot, kindFolders }, options["concern-folder-size"]),
     "tstr/file-kind-placement": withLayoutOptions({ sourceRoot, folders: kinds }, options["file-kind-placement"]),
     "tstr/module-boundaries": withLayoutOptions({ sourceRoot, aliases, layers }, options["module-boundaries"]),
+    "tstr/no-barrel-file": withLayoutOptions({ sourceRoot, layers }, options["no-barrel-file"]),
     "tstr/shared-component-names": withLayoutOptions(
       { sourceRoot, aliases, componentFolders, ignoredFolders: sharedIgnoredFolders },
       options["shared-component-names"],
