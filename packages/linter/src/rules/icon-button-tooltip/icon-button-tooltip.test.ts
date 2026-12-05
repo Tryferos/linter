@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { iconButtonTooltip } from "./icon-button-tooltip.ts";
 
 const filename = "src/app/page.tsx";
@@ -11,6 +11,10 @@ function tooltipError(button = "Button", hint = "Add a tooltip that names the ac
 
 const cases: RuleCasesFor<typeof iconButtonTooltip> = {
   valid: [
+    { filename, code: "const a = <Button><IconX />{0}</Button>;" },
+    { filename, code: "const a = <Close icon={<Button />}><IconX /></Close>;" },
+    { filename, code: "const a = <Button>Close</Button>;", options: [{ hint: "Use IconButton." }] },
+    { filename: "src/legacy/page.tsx", code: iconOnlyButton, options: [{ ignoredFolders: ["legacy"] }] },
     { filename, code: "const a = <Button>Close</Button>;" },
     { filename, code: "const a = <Button><IconX /> Close</Button>;" },
     { filename, code: "const a = <Button><IconX /><span>Close</span></Button>;" },
@@ -35,7 +39,19 @@ const cases: RuleCasesFor<typeof iconButtonTooltip> = {
     { filename, code: 'const a = <Button hint="Close"><IconX /></Button>;', options: [{ tooltipProp: "hint" }] },
   ],
   invalid: [
-    { filename, code: iconOnlyButton, errors: [tooltipError()] },
+    { filename, code: iconOnlyButton, errors: [{ ...tooltipError(), ...at(1, 11, 1, 19) }] },
+    {
+      filename,
+      code: 'const a = <IconButton tooltip="Close"><IconX /></IconButton>;',
+      options: [{ tooltipProp: "hint" }],
+      errors: [tooltipError("IconButton")],
+    },
+    {
+      filename,
+      code: "const a = <Tooltip title='Close'><Button><IconX /></Button></Tooltip>;",
+      options: [{ tooltips: ["Hint"] }],
+      errors: [tooltipError()],
+    },
     { filename, code: "const a = <button type='button'><svg /></button>;", errors: [tooltipError("button")] },
     { filename, code: "const a = <IconButton><XIcon /></IconButton>;", errors: [tooltipError("IconButton")] },
     { filename, code: 'const a = <Button aria-label="Close"><IconX /></Button>;', errors: [tooltipError()] },
@@ -50,6 +66,12 @@ const cases: RuleCasesFor<typeof iconButtonTooltip> = {
       errors: [tooltipError()],
     },
     { filename, code: "const a = <Close render={<Button />}><IconX /></Close>;", errors: [tooltipError()] },
+    { filename, code: "const a = <Close render={<Button><IconX /></Button>}>Close</Close>;", errors: [tooltipError()] },
+    { filename, code: "const a = <Button {...props}><IconX /></Button>;", errors: [tooltipError()] },
+    { filename, code: "const a = <Button>{null}<IconX /></Button>;", errors: [tooltipError()] },
+    { filename, code: "const a = <Button>{false}<IconX /></Button>;", errors: [tooltipError()] },
+    { filename, code: "const a = <Button>{''}<IconX /></Button>;", errors: [tooltipError()] },
+    { filename, code: "const a = <Button>{<IconMoon /> ?? <IconSun />}</Button>;", errors: [tooltipError()] },
     {
       filename,
       code: "const a = <Tooltip.Provider><Button><IconX /></Button></Tooltip.Provider>;",
