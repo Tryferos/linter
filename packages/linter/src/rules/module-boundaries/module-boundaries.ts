@@ -107,7 +107,7 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
         "`{{module}}` can't import `{{source}}` from another {{layer}} module. Move what both need to a lower layer.",
       notEntry: "Import `{{module}}` through its entry ({{entries}}), not its internal files.",
       unlayered: "This file belongs to no layer. Add its folder to a layer in `module-boundaries`.",
-      entryExport: "The entry of `{{module}}` exports only `{{expected}}`, not `{{name}}`.",
+      entryExport: "The entry of `{{module}}` exports only {{expected}}, not `{{name}}`.",
     },
     schema: [
       {
@@ -166,14 +166,16 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
       if (target !== null) checkTarget(source, target);
     }
 
-    const expectedExport =
-      importerLayer.isolated === true && importer.isEntry && importerLayer.entryExport !== undefined
-        ? importerLayer.entryExport.replaceAll("{Module}", toPascalCase(importerModule.split("/").at(-1) ?? ""))
-        : null;
+    const moduleName = toPascalCase(importerModule.split("/").at(-1) ?? "");
+    const isCheckedEntry = importerLayer.isolated === true && importer.isEntry;
+    const expectedExports = isCheckedEntry
+      ? (importerLayer.entryExports ?? []).map((name) => name.replaceAll("{Module}", moduleName))
+      : [];
 
     function checkEntryExport(node: TSESTree.Node, name: string): void {
-      if (expectedExport === null || name === expectedExport) return;
-      context.report({ node, messageId: "entryExport", data: { module: importerModule, expected: expectedExport, name } });
+      if (expectedExports.length === 0 || expectedExports.includes(name)) return;
+      const expected = expectedExports.map((exported) => `\`${exported}\``).join(" or ");
+      context.report({ node, messageId: "entryExport", data: { module: importerModule, expected, name } });
     }
 
     return {

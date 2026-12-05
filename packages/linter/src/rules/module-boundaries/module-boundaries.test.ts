@@ -4,7 +4,7 @@ import { DEFAULT_LAYERS } from "../../utils/layers.ts";
 import { moduleBoundaries } from "./module-boundaries.ts";
 
 const screenLayers = DEFAULT_LAYERS.map((layer) =>
-  layer.name === "features" ? { ...layer, entryExport: "{Module}Screen" } : layer,
+  layer.name === "features" ? { ...layer, entryExports: ["{Module}Screen", "{Module}"] } : layer,
 );
 
 function higherLayer(from: string, to: string, source: string) {
@@ -19,7 +19,7 @@ function notEntry(module: string) {
   return { messageId: "notEntry", data: { module, entries: "`index`" } } as const;
 }
 
-function entryExport(name: string, module = "features/site-layout", expected = "SiteLayoutScreen") {
+function entryExport(name: string, module = "features/site-layout", expected = "`SiteLayoutScreen` or `SiteLayout`") {
   return { messageId: "entryExport", data: { module, expected, name } } as const;
 }
 
@@ -43,6 +43,11 @@ const cases: RuleCasesFor<typeof moduleBoundaries> = {
     {
       filename: "src/features/site-layout/index.tsx",
       code: "export function SiteLayoutScreen() {}\nexport type SiteLayoutProps = { title: string };",
+      options: [{ layers: screenLayers }],
+    },
+    {
+      filename: "src/features/site-layout/index.tsx",
+      code: "export function SiteLayout() {}",
       options: [{ layers: screenLayers }],
     },
     {

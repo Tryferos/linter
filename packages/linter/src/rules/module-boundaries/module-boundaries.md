@@ -63,7 +63,7 @@ Only imports that resolve into `sourceRoot` are checked: relative paths and `ali
     paths: string[];      // folders or files relative to sourceRoot; `*` matches one folder
     isolated?: boolean;
     entries?: string[];   // default: ["index"]
-    entryExport?: string; // the one name an isolated module's entry exports; `{Module}` is the folder in PascalCase
+    entryExports?: string[]; // names an isolated module's entry may export; `{Module}` is the folder in PascalCase
   }[];
 }
 ```
@@ -77,10 +77,10 @@ Set `allowUnlayered: false` to report files in `sourceRoot` that no layer covers
     { name: "shared", paths: ["content", "data", "hooks", "lib", "models", "types"] },
     { name: "ui", paths: ["components/ui"] },
     { name: "components", paths: ["components"] },
-    { name: "features", paths: ["features/*"], isolated: true, entryExport: "{Module}Screen" },
+    { name: "features", paths: ["features/*"], isolated: true, entryExports: ["{Module}Screen"] },
     { name: "app", paths: ["app", "mdx-components.tsx"] },
   ],
 }]
 ```
 
-With `entryExport: "{Module}Screen"`, `features/site-layout/index.tsx` may export only `SiteLayoutScreen`. Type exports are allowed.
+With `entryExports: ["{Module}Screen"]`, `features/site-layout/index.tsx` may export only `SiteLayoutScreen`. Type exports are allowed.

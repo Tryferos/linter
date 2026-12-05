@@ -13,8 +13,8 @@ export type Layer = {
    * @default ["index"]
    */
   entries?: string[];
-  /** Name the entry of an isolated module must export, with `{Module}` for the module's folder in PascalCase. */
-  entryExport?: string;
+  /** Names the entry of an isolated module may export, with `{Module}` for the module's folder in PascalCase. */
+  entryExports?: string[];
 };
 
 export interface LayerMatch {
@@ -49,7 +49,7 @@ export const layersSchema: JSONSchema4 = {
       paths: { type: "array", items: { type: "string", minLength: 1 }, minItems: 1 },
       isolated: { type: "boolean" },
       entries: { type: "array", items: { type: "string", minLength: 1 }, minItems: 1 },
-      entryExport: { type: "string", minLength: 1 },
+      entryExports: { type: "array", items: { type: "string", minLength: 1 }, minItems: 1 },
     },
     required: ["name", "paths"],
     additionalProperties: false,
