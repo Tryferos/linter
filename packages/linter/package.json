@@ -35,6 +35,14 @@
       "types": "./dist/layout.d.mts",
       "default": "./dist/layout.mjs"
     },
+    "./oxlint/vendored": {
+      "types": "./dist/oxlint/vendored.d.mts",
+      "default": "./dist/oxlint/vendored.mjs"
+    },
+    "./eslint/vendored": {
+      "types": "./dist/eslint/vendored.d.mts",
+      "default": "./dist/eslint/vendored.mjs"
+    },
     "./oxlint/types": {
       "types": "./dist/oxlint/types.d.mts",
       "default": "./dist/oxlint/types.mjs"

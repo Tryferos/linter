@@ -140,9 +140,30 @@ extends: [structure({ layout }), components({ layout }), designSystem({ layout }
 
 `vendored` lists folders and files of code that follows someone else's conventions, such as shadcn components. An entry matches whole path segments anywhere in the path, so `components/ui` matches `src/components/ui/button.tsx`.
 
+### Vendored code
+
+`vendored(layout, presets)` turns off every rule of `presets` in the layout's `vendored` files, so generated code keeps its own style while the presets you leave out, such as `design-system`, still check it:
+
+```ts
+// oxlint.config.ts
+import { vendored } from "@tstr/linter/oxlint/vendored";
+
+export default defineConfig({
+  extends: [
+    strictTypes(),
+    naming(),
+    modularCode(),
+    designSystem({ layout }),
+    vendored(layout, [strictTypes(), naming(), modularCode()]),
+  ],
+});
+```
+
+In ESLint, `vendored` from `@tstr/linter/eslint/vendored` takes the presets' config arrays: `...vendored(layout, [strictTypes(), naming()])`. Put it after the presets it relaxes.
+
 ### Overrides
 
-To relax a preset for some files, such as generated shadcn components, use `overrides` in oxlint or a config object with `files` in ESLint:
+To relax single rules for some files, use `overrides` in oxlint or a config object with `files` in ESLint:
 
 ```ts
 // lint/ui-components.ts

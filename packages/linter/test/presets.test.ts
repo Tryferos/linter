@@ -22,6 +22,8 @@ import { models as oxlintModels } from "../src/presets/linters/oxlint/models.ts"
 import { naming as oxlintNaming } from "../src/presets/linters/oxlint/naming.ts";
 import { structure as oxlintStructure } from "../src/presets/linters/oxlint/structure.ts";
 import { types as oxlintTypes } from "../src/presets/linters/oxlint/types.ts";
+import { vendored as eslintVendored } from "../src/presets/linters/eslint/vendored.ts";
+import { vendored as oxlintVendored } from "../src/presets/linters/oxlint/vendored.ts";
 import { defineLayout } from "../src/presets/layout.ts";
 
 const SHADCN_PREFIX = "shadcn/";
@@ -164,3 +166,32 @@ describe("layout", () => {
   });
 });
 
+describe("vendored", () => {
+  const layout = defineLayout({ vendored: ["components/ui", "lib/highlighter.tsx"] });
+  const files = ["**/components/ui", "**/components/ui/**", "**/lib/highlighter.tsx", "**/lib/highlighter.tsx/**"];
+
+  it("turns off every rule of the given presets in vendored files in oxlint", () => {
+    const [override] = oxlintVendored(layout, [oxlintTypes(), oxlintNamedValues()]).overrides ?? [];
+    expect(override?.files).toEqual(files);
+    expect(override?.jsPlugins).toEqual(["@tstr/linter"]);
+    expect(override?.rules).toEqual({
+      "tstr/no-type-casts": "off",
+      "tstr/no-utility-types": "off",
+      "tstr/no-enum": "off",
+      "no-magic-numbers": "off",
+      "tstr/no-literal-comparison": "off",
+    });
+  });
+
+  it("turns off every rule of the given presets in vendored files in ESLint", () => {
+    const [config] = eslintVendored(layout, [eslintTypes(), eslintNamedValues()]);
+    expect(config?.files).toEqual(files);
+    expect(Object.keys(config?.rules ?? {}).toSorted()).toEqual([
+      "@typescript-eslint/no-magic-numbers",
+      "tstr/no-enum",
+      "tstr/no-literal-comparison",
+      "tstr/no-type-casts",
+      "tstr/no-utility-types",
+    ]);
+  });
+});

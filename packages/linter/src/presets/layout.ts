@@ -30,7 +30,7 @@ export type Layout = {
   kindFolders?: string[];
   /**
    * Folders and files of code that follows another project's conventions, such as shadcn components. The layout's
-   * rules skip them.
+   * rules skip them, and `vendored()` turns whole presets off for them.
    * @default ["components/ui"]
    */
   vendored?: string[];
@@ -42,3 +42,7 @@ export function defineLayout(layout: Layout): Layout {
   return layout;
 }
 
+/** Globs that match the vendored folders and files anywhere in the project. */
+export function vendoredFiles({ vendored = ["components/ui"] }: Layout): string[] {
+  return vendored.flatMap((entry) => [`**/${entry}`, `**/${entry}/**`]);
+}
