@@ -1,0 +1,6 @@
+{
+  "name": "no-src",
+  "private": true,
+  "dependencies": { "next": "16.0.0", "react": "19.0.0" },
+  "devDependencies": { "@shadcn/lint": "0.2.5" }
+}

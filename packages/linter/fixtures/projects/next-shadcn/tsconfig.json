@@ -1,0 +1,8 @@
+{
+  // Next writes comments and trailing commas into tsconfig.json.
+  "compilerOptions": {
+    "jsx": "preserve",
+    "paths": { "@/*": ["./src/*"] },
+  },
+  "include": ["src"],
+}
