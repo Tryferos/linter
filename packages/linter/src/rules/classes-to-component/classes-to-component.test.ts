@@ -27,6 +27,7 @@ const cases: RuleCasesFor<typeof classesToComponent> = {
     { filename: "components/ui/table.tsx", code: scrollingDiv },
     { filename: "src\\components\\ui\\table.tsx", code: scrollingDiv },
     { filename: "src/design/table.tsx", code: scrollingDiv, options: [{ ignoredFolders: ["design"] }] },
+    { filename: "src/lib/highlighter.tsx", code: scrollingDiv, options: [{ ignoredFolders: ["lib/highlighter.tsx"] }] },
     { filename, code: 'const row = <div className="border-l border-x" />;', options: [{ replacements: [separator] }] },
     { filename, code: scrollingDiv, options: [{ replacements: [separator] }] },
   ],

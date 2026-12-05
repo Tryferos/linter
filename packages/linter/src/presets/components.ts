@@ -1,9 +1,12 @@
 import type { MainComponentFirstOptions } from "../rules/main-component-first/main-component-first.ts";
 import type { NoInlineTypeOperatorsOptions } from "../rules/no-inline-type-operators/no-inline-type-operators.ts";
 import type { PropsAboveComponentOptions } from "../rules/props-above-component/props-above-component.ts";
-import { type PresetRules, type RulesPerLinter, withOptions } from "../utils/preset-rules.ts";
+import { type PresetRules, type RulesPerLinter, withLayoutOptions } from "../utils/preset-rules.ts";
+import type { Layout } from "./layout.ts";
 
 export interface ComponentsOptions {
+  /** Folders every rule reads. Options passed for a rule override it. */
+  layout?: Layout;
   "main-component-first"?: MainComponentFirstOptions;
   "no-inline-type-operators"?: NoInlineTypeOperatorsOptions;
   "props-above-component"?: PropsAboveComponentOptions;
@@ -15,11 +18,12 @@ export interface ComponentsOptions {
  *
  * WHY: A component file reads top to bottom: what it takes, what it renders, then the details.
  */
-export function componentsRules(options: ComponentsOptions = {}): PresetRules {
+export function componentsRules({ layout = {}, ...options }: ComponentsOptions = {}): PresetRules {
+  const folders = { componentFolders: layout.componentFolders, ignoredFolders: layout.vendored };
   return {
-    "tstr/main-component-first": withOptions(options["main-component-first"]),
-    "tstr/no-inline-type-operators": withOptions(options["no-inline-type-operators"]),
-    "tstr/props-above-component": withOptions(options["props-above-component"]),
+    "tstr/main-component-first": withLayoutOptions(folders, options["main-component-first"]),
+    "tstr/no-inline-type-operators": withLayoutOptions(folders, options["no-inline-type-operators"]),
+    "tstr/props-above-component": withLayoutOptions(folders, options["props-above-component"]),
   };
 }
 

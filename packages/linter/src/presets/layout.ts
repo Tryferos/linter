@@ -1,0 +1,44 @@
+import type { FileKindPlacementOptions } from "../rules/file-kind-placement/file-kind-placement.ts";
+import type { Aliases } from "../utils/importers.ts";
+import type { Layer } from "../utils/layers.ts";
+
+export type { Layer };
+
+/** Where a project keeps its code. Pass it to the presets so every rule reads the same folders. */
+export type Layout = {
+  /**
+   * Folder with the code, relative to where the linter runs.
+   * @default "src"
+   */
+  sourceRoot?: string;
+  /**
+   * Import prefixes mapped to folders, like `paths` in `tsconfig.json`.
+   * @default `@/` points to `sourceRoot`
+   */
+  aliases?: Aliases;
+  /**
+   * Folders whose `.tsx` files hold components.
+   * @default ["components"]
+   */
+  componentFolders?: string[];
+  /** Folder name for each kind in `file-kind-placement`. */
+  kinds?: FileKindPlacementOptions["folders"];
+  /**
+   * Folders that group files by kind.
+   * @default ["actions", "components", "data", "errors", "hooks", "lib", "middleware", "models", "parsers", "providers", "queries", "schemas", "shared", "stores", "tables", "types", "ui", "utils"]
+   */
+  kindFolders?: string[];
+  /**
+   * Folders and files of code that follows another project's conventions, such as shadcn components. The layout's
+   * rules skip them.
+   * @default ["components/ui"]
+   */
+  vendored?: string[];
+  /** Layers for `module-boundaries`, from the bottom up. */
+  layers?: Layer[];
+};
+
+export function defineLayout(layout: Layout): Layout {
+  return layout;
+}
+

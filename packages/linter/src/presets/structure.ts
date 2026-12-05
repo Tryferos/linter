@@ -3,9 +3,14 @@ import type { FileKindPlacementOptions } from "../rules/file-kind-placement/file
 import type { ModuleBoundariesOptions } from "../rules/module-boundaries/module-boundaries.ts";
 import type { SharedComponentNamesOptions } from "../rules/shared-component-names/shared-component-names.ts";
 import type { SingleUseFileGroupingOptions } from "../rules/single-use-file-grouping/single-use-file-grouping.ts";
-import { type PresetRules, withOptions } from "../utils/preset-rules.ts";
+import { type PresetRules, withLayoutOptions } from "../utils/preset-rules.ts";
+import type { Layout } from "./layout.ts";
+
+const ALWAYS_SHARED_FOLDERS = ["components/shared"];
 
 export interface StructureOptions {
+  /** Folders every rule reads. Options passed for a rule override it. */
+  layout?: Layout;
   "concern-folder-size"?: ConcernFolderSizeOptions;
   "file-kind-placement"?: FileKindPlacementOptions;
   "module-boundaries"?: ModuleBoundariesOptions;
@@ -19,12 +24,20 @@ export interface StructureOptions {
  *
  * WHY: A predictable layout shows where a file is, where a new one goes and who a change affects.
  */
-export function structureRules(options: StructureOptions = {}): PresetRules {
+export function structureRules({ layout = {}, ...options }: StructureOptions = {}): PresetRules {
+  const { sourceRoot, aliases, componentFolders, kinds, kindFolders, vendored, layers } = layout;
+  const sharedIgnoredFolders = vendored === undefined ? undefined : [...vendored, ...ALWAYS_SHARED_FOLDERS];
   return {
-    "tstr/concern-folder-size": withOptions(options["concern-folder-size"]),
-    "tstr/file-kind-placement": withOptions(options["file-kind-placement"]),
-    "tstr/module-boundaries": withOptions(options["module-boundaries"]),
-    "tstr/shared-component-names": withOptions(options["shared-component-names"]),
-    "tstr/single-use-file-grouping": withOptions(options["single-use-file-grouping"]),
+    "tstr/concern-folder-size": withLayoutOptions({ sourceRoot, kindFolders }, options["concern-folder-size"]),
+    "tstr/file-kind-placement": withLayoutOptions({ sourceRoot, folders: kinds }, options["file-kind-placement"]),
+    "tstr/module-boundaries": withLayoutOptions({ sourceRoot, aliases, layers }, options["module-boundaries"]),
+    "tstr/shared-component-names": withLayoutOptions(
+      { sourceRoot, aliases, componentFolders, ignoredFolders: sharedIgnoredFolders },
+      options["shared-component-names"],
+    ),
+    "tstr/single-use-file-grouping": withLayoutOptions(
+      { sourceRoot, aliases, kindFolders, ignoredFolders: vendored },
+      options["single-use-file-grouping"],
+    ),
   };
 }

@@ -22,6 +22,7 @@ import { models as oxlintModels } from "../src/presets/linters/oxlint/models.ts"
 import { naming as oxlintNaming } from "../src/presets/linters/oxlint/naming.ts";
 import { structure as oxlintStructure } from "../src/presets/linters/oxlint/structure.ts";
 import { types as oxlintTypes } from "../src/presets/linters/oxlint/types.ts";
+import { defineLayout } from "../src/presets/layout.ts";
 
 const SHADCN_PREFIX = "shadcn/";
 const TSTR_PREFIX = "tstr/";
@@ -124,3 +125,42 @@ describe("preset options", () => {
     expect(eslintDesignSystem(options)[0]?.rules).toMatchObject(expected);
   });
 });
+
+describe("layout", () => {
+  const layout = defineLayout({
+    sourceRoot: "app",
+    aliases: { "~/": "app" },
+    componentFolders: ["views"],
+    vendored: ["views/ui", "lib/highlighter.tsx"],
+  });
+
+  it("reaches every rule that reads folders", () => {
+    expect(oxlintStructure({ layout }).rules).toMatchObject({
+      "tstr/concern-folder-size": ["error", { sourceRoot: "app" }],
+      "tstr/module-boundaries": ["error", { sourceRoot: "app", aliases: { "~/": "app" } }],
+      "tstr/shared-component-names": [
+        "error",
+        { sourceRoot: "app", componentFolders: ["views"], ignoredFolders: ["views/ui", "lib/highlighter.tsx", "components/shared"] },
+      ],
+      "tstr/single-use-file-grouping": ["error", { ignoredFolders: ["views/ui", "lib/highlighter.tsx"] }],
+    });
+    expect(eslintComponents({ layout })[0]?.rules).toMatchObject({
+      "tstr/main-component-first": ["error", { componentFolders: ["views"], ignoredFolders: ["views/ui", "lib/highlighter.tsx"] }],
+    });
+    expect(oxlintDesignSystem({ layout }).rules).toMatchObject({
+      "tstr/classes-to-component": ["error", { ignoredFolders: ["views/ui", "lib/highlighter.tsx"] }],
+      "tstr/icon-size-classes": "error",
+    });
+  });
+
+  it("gives way to options passed for a rule", () => {
+    const rules = oxlintStructure({ layout, "concern-folder-size": { sourceRoot: "lib" } }).rules;
+    expect(rules?.["tstr/concern-folder-size"]).toEqual(["error", { sourceRoot: "lib" }]);
+  });
+
+  it("leaves rules on their defaults when absent", () => {
+    expect(oxlintStructure().rules?.["tstr/module-boundaries"]).toBe("error");
+    expect(oxlintComponents().rules?.["tstr/main-component-first"]).toBe("error");
+  });
+});
+

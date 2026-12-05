@@ -6,7 +6,8 @@ export function normalizePath(path: string): string {
   return path.replaceAll("\\", "/");
 }
 
+/** Whether the file is inside one of the folders, or is one of the entries itself. */
 export function isInFolder(filename: string, folders: string[]): boolean {
   const path = `/${normalizePath(filename)}`;
-  return folders.some((folder) => path.includes(`/${folder}/`));
+  return folders.some((folder) => path.includes(`/${folder}/`) || path.endsWith(`/${folder}`));
 }

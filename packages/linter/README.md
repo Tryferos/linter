@@ -109,6 +109,37 @@ maintaining({
 
 The other presets take no options. Each rule's page below describes its own.
 
+### Layout
+
+Rules that read folders share one `layout`. Define it once and pass it to `structure`, `components` and `design-system`; options passed for a single rule still win:
+
+```ts
+// lint/layout.ts
+import { defineLayout } from "@tstr/linter/layout";
+
+export const layout = defineLayout({
+  sourceRoot: "src",
+  aliases: { "@/": "src" },
+  componentFolders: ["components"],
+  vendored: ["components/ui", "lib/highlighter.tsx"],
+});
+
+// oxlint.config.ts
+extends: [structure({ layout }), components({ layout }), designSystem({ layout })],
+```
+
+| Key | Default | Read by |
+| --- | ------- | ------- |
+| `sourceRoot` | `"src"` | `concern-folder-size`, `file-kind-placement`, `module-boundaries`, `shared-component-names`, `single-use-file-grouping` |
+| `aliases` | `@/` points to `sourceRoot` | `module-boundaries`, `shared-component-names`, `single-use-file-grouping` |
+| `componentFolders` | `["components"]` | `main-component-first`, `no-inline-type-operators`, `props-above-component`, `shared-component-names` |
+| `kinds` | `{ components, hooks, lib, data }` | `file-kind-placement` (as `folders`) |
+| `kindFolders` | every kind folder | `concern-folder-size`, `single-use-file-grouping` |
+| `vendored` | `["components/ui"]` | every rule with `ignoredFolders` |
+| `layers` | shared → ui → components → features → app | `module-boundaries` |
+
+`vendored` lists folders and files of code that follows someone else's conventions, such as shadcn components. An entry matches whole path segments anywhere in the path, so `components/ui` matches `src/components/ui/button.tsx`.
+
 ### Overrides
 
 To relax a preset for some files, such as generated shadcn components, use `overrides` in oxlint or a config object with `files` in ESLint:

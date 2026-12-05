@@ -13,3 +13,9 @@ export interface RulesPerLinter {
 export function withOptions(options: object | undefined): RuleEntry {
   return options === undefined ? "error" : ["error", options];
 }
+
+/** Rule options from the layout, overridden by the ones passed for the rule. Unset values are left to the rule. */
+export function withLayoutOptions(fromLayout: object, explicit: object | undefined): RuleEntry {
+  const merged: object = JSON.parse(JSON.stringify({ ...fromLayout, ...explicit }));
+  return Object.keys(merged).length === 0 ? "error" : ["error", merged];
+}
