@@ -1,5 +1,5 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
-import type { RuleCasesFor } from "../../../test/rule-cases.ts";
+import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { mainComponentFirst } from "./main-component-first.ts";
 
 const filename = "src/components/Card.tsx";
@@ -20,6 +20,8 @@ function smallHelpers(name: string, lines: number, max: number) {
 
 const cases: RuleCasesFor<typeof mainComponentFirst> = {
   valid: [
+    { filename, code: `${main}\nexport function formatTitle() { return 1; }` },
+    { filename, code: `${main}\n${functionOfLines("function format()", 31)}`, options: [{ maxHelperLines: 31 }] },
     { filename, code: "export const Card = () => <div />;" },
     { filename, code: "export default function Card() { return <div />; }" },
     { filename, code: `type Props = { title: string };\nconst gap = 4;\n${main}` },
@@ -42,17 +44,17 @@ const cases: RuleCasesFor<typeof mainComponentFirst> = {
       filename: "src/components/ui/button.tsx",
       code: "function Title() {}",
       options: [{ ignoredFolders: [] }],
-      errors: [{ ...mainFirst, data: { component: "button" } }],
+      errors: [{ ...mainFirst, data: { component: "button" }, ...at(1, 1, 1, 20) }],
     },
     { filename, code: `function Title() { return <h2 />; }\n${main}`, errors: [mainFirst] },
     { filename, code: "function Card() { return <div />; }\nexport { Card };", errors: [mainFirst] },
     { filename, code: "export const Title = () => <h2 />;", errors: [mainFirst] },
     { filename: "components/Card.tsx", code: "function Title() {}", errors: [mainFirst] },
     { filename: "src\\components\\Card.tsx", code: "function Title() {}", errors: [mainFirst] },
-    { filename, code: `${main}\n${functionOfLines("function format()", 31)}`, errors: [smallHelpers("format", 31, 30)] },
+    { filename, code: `${main}\n${functionOfLines("function format()", 31)}`, errors: [{ ...smallHelpers("format", 31, 30), ...at(2, 1, 32, 2) }] },
     { filename, code: `${main}\n${functionOfLines("function CardTitle()", 31)}`, errors: [smallHelpers("CardTitle", 31, 30)] },
     { filename, code: `${main}\n${functionOfLines("export const format = () =>", 31)}`, errors: [smallHelpers("format", 31, 30)] },
-    { filename, code: `${main}\nexport function Title() { return <h2 />; }`, errors: [otherComponent("Title")] },
+    { filename, code: `${main}\nexport function Title() { return <h2 />; }`, errors: [{ ...otherComponent("Title"), ...at(2, 8, 2, 43) }] },
     { filename, code: `${main}\nexport const Badge = () => <span />;`, errors: [otherComponent("Badge")] },
     {
       filename,
