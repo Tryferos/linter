@@ -23,11 +23,11 @@ const RESOLVABLE_SUFFIXES = ["", ".ts", ".tsx", ".js", ".jsx", "/index.ts", "/in
 const MODULE_SPECIFIER = /(?<=(?:from|import)\s*\(?\s*['"])[^'"]+/g;
 const JS_EXTENSION = /\.jsx?$/;
 /** Editors keep the linter process alive, so the graph is rebuilt once it is this old. */
-const MAX_GRAPH_AGE_MS = 5000;
+export const MAX_GRAPH_AGE_MS = 5000;
 
 const graphs = new Map<string, ImportGraph>();
 
-function listSourceFiles(folder: string): string[] {
+export function listSourceFiles(folder: string): string[] {
   return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
     const path = join(folder, entry.name);
     if (entry.isDirectory()) return entry.name === "node_modules" ? [] : listSourceFiles(path);
@@ -35,7 +35,7 @@ function listSourceFiles(folder: string): string[] {
   });
 }
 
-function resolveTarget(specifier: string, importer: string, aliases: Aliases): string | null {
+export function resolveTarget(specifier: string, importer: string, aliases: Aliases): string | null {
   if (specifier.startsWith(".")) return resolve(dirname(importer), specifier);
   const alias = Object.entries(aliases).find(([prefix]) => specifier.startsWith(prefix));
   if (alias === undefined) return null;
@@ -43,7 +43,7 @@ function resolveTarget(specifier: string, importer: string, aliases: Aliases): s
   return join(folder, specifier.slice(prefix.length));
 }
 
-function getCandidates(target: string): string[] {
+export function getCandidates(target: string): string[] {
   const targets = new Set([target, target.replace(JS_EXTENSION, "")]);
   return [...targets].flatMap((path) => RESOLVABLE_SUFFIXES.map((suffix) => `${path}${suffix}`));
 }
