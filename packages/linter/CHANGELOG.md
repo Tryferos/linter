@@ -1,5 +1,19 @@
 # @tstr/linter
 
+## 0.12.0
+
+### Minor Changes
+
+- [`32e7ff6`](https://github.com/Tryferos/linter/commit/32e7ff6b0141d3023324987975583554716e621f) Thanks [@Tryferos](https://github.com/Tryferos)! - `main-component-first` and `props-above-component` name the component of a lowercase file after its whole name in PascalCase, so `workouts.tab.tsx` holds `WorkoutsTab` and `user-card.tsx` holds `UserCard`.
+
+- [`1b9e113`](https://github.com/Tryferos/linter/commit/1b9e113a60dd776da253735350bcdb0ba410f6a7) Thanks [@Tryferos](https://github.com/Tryferos)! - `module-boundaries` layer `entries` take globs, so `entries: ["index", "actions/**"]` lets other modules import every file in `actions/`.
+
+- [`4afc611`](https://github.com/Tryferos/linter/commit/4afc611e16150c0395f219c6a198f4edbe748677) Thanks [@Tryferos](https://github.com/Tryferos)! - `only-export-components` is off in the entries of isolated modules and their submodules, which export a module's hooks and functions next to its components.
+
+### Patch Changes
+
+- [`68fa1c8`](https://github.com/Tryferos/linter/commit/68fa1c8809c14d64d0dc86c08c72917765fdc8d6) Thanks [@Tryferos](https://github.com/Tryferos)! - Export the `PreferredApi` type from `@tstr/linter/oxlint/maintaining` and `@tstr/linter/eslint/maintaining`, to type `preferred-apis` entries kept in their own file.
+
 ## 0.11.0
 
 ### Minor Changes
