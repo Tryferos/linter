@@ -42,7 +42,7 @@ function Avatar() {
 }
 ```
 
-The component name is the file name up to the first dot, so `UserCard.shared.tsx` must start with `UserCard`. Only top-level functions and arrow functions count; types, imports and constants may come first. Exported functions whose name starts with the component's name, such as `UserCardSkeleton`, may be any length. Any other exported PascalCase function is a second component and is reported.
+The component name is the file name up to the first dot, so `UserCard.shared.tsx` must start with `UserCard`. A lowercase file name is turned into PascalCase whole, so `workouts.tab.tsx` must start with `WorkoutsTab` and `user-card.tsx` with `UserCard`. Only top-level functions and arrow functions count; types, imports and constants may come first. Exported functions whose name starts with the component's name, such as `UserCardSkeleton`, may be any length. Any other exported PascalCase function is a second component and is reported.
 
 ## Options
 

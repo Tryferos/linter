@@ -1,8 +1,7 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
-import { DEFAULT_COMPONENT_FOLDERS, isComponentFile } from "../../utils/component-files.ts";
+import { DEFAULT_COMPONENT_FOLDERS, getComponentName, isComponentFile } from "../../utils/component-files.ts";
 import { createRule } from "../../utils/create-rule.ts";
 import { DEFAULT_IGNORED_FOLDERS, foldersSchema } from "../../utils/folders.ts";
-import { stripExtensions } from "../../utils/source-files.ts";
 import { getTopLevelFunctions, unwrapExport } from "../../utils/top-level-declarations.ts";
 
 const COMPONENT_NAME = /^[A-Z]/;
@@ -60,7 +59,7 @@ export const propsAboveComponent = createRule<Options, MessageIds>({
   defaultOptions: [{}],
   create(context, [{ componentFolders = DEFAULT_COMPONENT_FOLDERS, ignoredFolders = DEFAULT_IGNORED_FOLDERS }]) {
     if (!isComponentFile(context.filename, { componentFolders, ignoredFolders })) return {};
-    const mainComponent = stripExtensions(context.filename);
+    const mainComponent = getComponentName(context.filename);
 
     return {
       Program({ body }) {

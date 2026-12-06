@@ -44,7 +44,7 @@ const cases: RuleCasesFor<typeof mainComponentFirst> = {
       filename: "src/components/ui/button.tsx",
       code: "function Title() {}",
       options: [{ ignoredFolders: [] }],
-      errors: [{ ...mainFirst, data: { component: "button" }, ...at(1, 1, 1, 20) }],
+      errors: [{ ...mainFirst, data: { component: "Button" }, ...at(1, 1, 1, 20) }],
     },
     { filename, code: `function Title() { return <h2 />; }\n${main}`, errors: [mainFirst] },
     { filename, code: "function Card() { return <div />; }\nexport { Card };", errors: [mainFirst] },
