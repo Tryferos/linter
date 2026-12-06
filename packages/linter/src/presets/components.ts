@@ -1,7 +1,10 @@
 import type { MainComponentFirstOptions } from "../rules/main-component-first/main-component-first.ts";
 import type { NoInlineTypeOperatorsOptions } from "../rules/no-inline-type-operators/no-inline-type-operators.ts";
 import type { PropsAboveComponentOptions } from "../rules/props-above-component/props-above-component.ts";
+import { posix } from "node:path";
+import { DEFAULT_ENTRIES } from "../utils/layers.ts";
 import { type PresetRules, type RulesPerLinter, withLayoutOptions } from "../utils/preset-rules.ts";
+import { DEFAULT_SOURCE_ROOT } from "../utils/source-files.ts";
 import { type Layout, vendoredFiles } from "./layout.ts";
 
 /** Exports Next.js reads from route files, next to the page or layout component. */
@@ -75,7 +78,21 @@ export function onlyExportComponentsEntry({ framework }: Layout = {}): [
   return ["error", { allowConstantExport: true, allowExportNames: framework === "next" ? NEXT_ROUTE_EXPORTS : [] }];
 }
 
-/** Files Fast Refresh doesn't reload, and vendored ones, which follow their library's conventions. */
+/** Entries of isolated modules and their submodules, which export a module's hooks and functions next to its components. */
+function moduleEntryFiles({ sourceRoot = DEFAULT_SOURCE_ROOT, layers = [] }: Layout): string[] {
+  return layers
+    .filter(({ isolated }) => isolated === true)
+    .flatMap(({ paths, entries = DEFAULT_ENTRIES, submodules }) =>
+      paths.flatMap((path) =>
+        entries.map((entry) => posix.join(sourceRoot, path, submodules === undefined ? "" : "**", `${entry}.*`)),
+      ),
+    );
+}
+
+/**
+ * Files Fast Refresh doesn't reload, vendored ones, which follow their library's conventions, and module entries,
+ * which hold a module's public API.
+ */
 export function notRefreshedFiles(layout: Layout = {}): string[] {
-  return [...vendoredFiles(layout), ...NOT_REFRESHED_FILES];
+  return [...vendoredFiles(layout), ...NOT_REFRESHED_FILES, ...moduleEntryFiles(layout)];
 }

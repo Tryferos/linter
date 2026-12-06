@@ -83,7 +83,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | `naming` | `identifier-casing` | none |
 | `maintaining` | `no-literal-http-status`, `no-literal-duration`, `no-process-env`, `no-raw-fetch`, `no-console`, `preferred-apis` | none |
 | `meta` | `root-config-without-rules` | none |
-| `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type`, `only-export-components` (constants and, with `framework: "next"`, Next's route exports allowed; off in vendored, story and test files) | ESLint: `typescript-eslint`, `eslint-plugin-react-refresh` unless `reactRefresh: false` |
+| `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type`, `only-export-components` (constants and, with `framework: "next"`, Next's route exports allowed; off in vendored, story and test files, and in the entries of isolated modules) | ESLint: `typescript-eslint`, `eslint-plugin-react-refresh` unless `reactRefresh: false` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
 | `structure` | `file-kind-placement`, `kind-file-names`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `module-boundaries`, `no-barrel-file`, `no-default-export`, `no-import-cycle` | none |
 | `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` | `@shadcn/lint`, unless `shadcn: false` |
@@ -203,7 +203,7 @@ extends: [structure({ layout }), components({ layout }), designSystem({ layout }
 | `kindFolders` | every kind folder | `concern-folder-size`, `single-use-file-grouping` |
 | `kindFiles` | none | `kind-file-names` |
 | `vendored` | `["components/ui"]` | every rule with `ignoredFolders` |
-| `layers` | shared → ui → components → features → app | `module-boundaries`, `no-barrel-file` |
+| `layers` | shared → ui → components → features → app | `module-boundaries`, `no-barrel-file`, `only-export-components` |
 | `framework` | none; `tstr()` sets `"next"` when the project depends on `next` | `no-default-export`, `only-export-components` |
 
 `vendored` lists folders and files of code that follows someone else's conventions, such as shadcn components. An entry matches whole path segments anywhere in the path, so `components/ui` matches `src/components/ui/button.tsx`.

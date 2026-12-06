@@ -256,4 +256,27 @@ describe("only-export-components", () => {
     expect(off?.files).toEqual(skipped);
     expect(off?.rules).toEqual({ "react-refresh/only-export-components": "off" });
   });
+
+  it("is off in the entries of isolated modules and their submodules", () => {
+    const layers = [
+      { name: "shared", paths: ["lib"] },
+      { name: "features", paths: ["features/*"], isolated: true, submodules: { paths: ["{name}.*"] } },
+      { name: "services", paths: ["session"], isolated: true, entries: ["index", "public"] },
+    ];
+    const files = oxlintComponents({ layout: defineLayout({ sourceRoot: "app", vendored: [], layers }) }).overrides?.[0]?.files;
+    expect(files).toEqual([
+      "**/*.stories.*",
+      "**/*.test.*",
+      "**/*.spec.*",
+      "app/features/*/**/index.*",
+      "app/session/index.*",
+      "app/session/public.*",
+    ]);
+  });
+
+  it("reads entries from the default source root", () => {
+    const layers = [{ name: "features", paths: ["features/*"], isolated: true }];
+    const files = oxlintComponents({ layout: defineLayout({ vendored: [], layers }) }).overrides?.[0]?.files;
+    expect(files).toContain("src/features/*/index.*");
+  });
 });
