@@ -40,6 +40,12 @@ it("matches nested entries", () => {
   expect(match("features/home/main/index.ts", layers)?.isEntry).toBe(true);
 });
 
+it("matches entries as globs", () => {
+  const layers = [{ name: "services", paths: ["coros"], entries: ["index", "actions/**"] }];
+  expect(match("coros/actions/sign-in/start.ts", layers)?.isEntry).toBe(true);
+  expect(match("coros/parsers/activity.ts", layers)?.isEntry).toBe(false);
+});
+
 it("treats only direct entry files as entries", () => {
   expect(match("features/home/components/index.ts")?.isEntry).toBe(false);
 });

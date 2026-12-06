@@ -35,7 +35,8 @@ export type Layer = {
   /** Modules of an isolated layer can't import each other, and the rest of the code imports them only through their entries. */
   isolated?: boolean;
   /**
-   * Files that other modules import an isolated module through, without extension.
+   * Files that other modules import an isolated module through, without extension. Globs like `actions/**` make a
+   * whole folder public.
    * @default ["index"]
    */
   entries?: string[];
@@ -125,7 +126,7 @@ export function matchLayer(path: string, compiled: CompiledPath[]): LayerMatch |
   const { layer, index, depth } = best;
   const module = segments.slice(0, depth).join("/");
   const { modules, rest } = nestModules(module, segments.slice(depth), layer.submodules);
-  const isEntry = rest === "" || (layer.entries ?? DEFAULT_ENTRIES).includes(rest);
+  const isEntry = rest === "" || (layer.entries ?? DEFAULT_ENTRIES).some((entry) => globToRegExp(entry).test(rest));
   return { layer, index, module, modules, isEntry };
 }
 

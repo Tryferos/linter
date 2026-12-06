@@ -62,7 +62,7 @@ Only imports that resolve into `sourceRoot` are checked: relative paths and `ali
     name: string;
     paths: string[];      // folders or files relative to sourceRoot; `*` matches one folder
     isolated?: boolean;
-    entries?: string[];   // default: ["index"]
+    entries?: string[];   // default: ["index"]; globs like "actions/**" make a folder public
     entryExports?: string[]; // names an isolated module's entry may export; `{Module}` is the folder in PascalCase
     requireEntry?: boolean;  // report files of a module or submodule folder that has no entry
     submodules?: {
