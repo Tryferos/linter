@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
 import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { DEFAULT_LAYERS, type Submodules } from "../../utils/layers.ts";
@@ -30,6 +31,15 @@ function nested(submodules: Submodules, entryExports: string[] = ["{Module}"]): 
 const named = nested({ paths: ["{name}.*"] });
 const folders = nested({ paths: ["modules/*"], ancestor: "entry", descendant: "any", sibling: "none" });
 const closed = nested({ paths: ["modules/*"], descendant: "none" });
+
+const MODULES_ROOT = join(import.meta.dirname, "../../../fixtures/modules/src");
+const moduleFile = (path: string) => join(MODULES_ROOT, path);
+const entryCode = "export const x = 1;";
+
+function requiringEntries(requireEntry: boolean, entries?: string[]): [ModuleBoundariesOptions] {
+  const features = { name: "features", paths: ["features/*"], isolated: true, requireEntry, submodules: { paths: ["{name}.*"] } };
+  return [{ sourceRoot: MODULES_ROOT, layers: [entries === undefined ? features : { ...features, entries }] }];
+}
 
 function submodule(module: string, source: string, relationship: string, target: string) {
   return { messageId: "submodule", data: { module, source, relationship, target } } as const;
@@ -138,8 +148,39 @@ const cases: RuleCasesFor<typeof moduleBoundaries> = {
     { filename: "src/features/home/modules/search/Search.tsx", code: 'import { a } from "../..";', options: folders },
     { filename: "src/features/home/modules/search/Search.tsx", code: 'import { a } from "./lib/query";', options: folders },
     { filename: "src/features/home/modules.ts", code: 'import { a } from "./lib/format";', options: closed },
+    { filename: moduleFile("features/home/components/Hero.tsx"), code: entryCode, options: requiringEntries(true) },
+    {
+      filename: moduleFile("features/search/search.filters/index.ts"),
+      code: entryCode,
+      options: requiringEntries(true, ["index", "main"]),
+    },
+    { filename: moduleFile("features/solo.ts"), code: entryCode, options: requiringEntries(true) },
+    { filename: moduleFile("features/cart/Cart.tsx"), code: entryCode, options: requiringEntries(false) },
   ],
   invalid: [
+    {
+      filename: moduleFile("features/cart/Cart.tsx"),
+      code: entryCode,
+      options: requiringEntries(true, ["index", "lib/index"]),
+      errors: [
+        { messageId: "missingEntry", data: { module: "features/cart", entries: "`index`, `lib/index`" }, ...at(1, 1, 1, 20) },
+      ],
+    },
+    {
+      filename: moduleFile("features/notes/Note.tsx"),
+      code: entryCode,
+      options: requiringEntries(true),
+      errors: [{ messageId: "missingEntry", data: { module: "features/notes", entries: "`index`" } }],
+    },
+    {
+      filename: moduleFile("features/search/search.results/List.tsx"),
+      code: entryCode,
+      options: requiringEntries(true),
+      errors: [
+        { messageId: "missingEntry", data: { module: "features/search", entries: "`index`" } },
+        { messageId: "missingEntry", data: { module: "features/search/search.results", entries: "`index`" } },
+      ],
+    },
     {
       filename: "src/features/article/components/Header.tsx",
       code: 'import { a } from "../article.layout/components/Banner";',

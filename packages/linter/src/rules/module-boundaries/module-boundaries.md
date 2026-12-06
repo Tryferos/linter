@@ -64,6 +64,7 @@ Only imports that resolve into `sourceRoot` are checked: relative paths and `ali
     isolated?: boolean;
     entries?: string[];   // default: ["index"]
     entryExports?: string[]; // names an isolated module's entry may export; `{Module}` is the folder in PascalCase
+    requireEntry?: boolean;  // report files of a module or submodule folder that has no entry
     submodules?: {
       paths: string[];             // paths inside a module that are modules of their own; `{name}` is the module's folder
       ancestor?: "any" | "entry" | "none";   // default: "any"
@@ -88,6 +89,8 @@ Set `allowUnlayered: false` to report files in `sourceRoot` that no layer covers
   ],
 }]
 ```
+
+With `requireEntry: true`, every file of `features/cart/` is reported until `features/cart/index.tsx` exists, so a module can't be imported only by its internals. A module that is a single file is its own entry.
 
 With `entryExports: ["{Module}Screen"]`, `features/site-layout/index.tsx` may export only `SiteLayoutScreen`. Type exports are allowed.
 

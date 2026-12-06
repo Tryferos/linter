@@ -1,3 +1,4 @@
+import { existsSync, readdirSync } from "node:fs";
 import { basename, dirname, resolve } from "node:path";
 import { AST_NODE_TYPES, ASTUtils, type TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
@@ -11,6 +12,7 @@ import {
   type LayerMatch,
   layersSchema,
   matchLayer,
+  SCRIPT_EXTENSION,
   toPascalCase,
 } from "../../utils/layers.ts";
 import { DEFAULT_SOURCE_ROOT, getPathInside, getSourcePath, sourceRootSchema } from "../../utils/source-files.ts";
@@ -41,7 +43,14 @@ export type ModuleBoundariesOptions = {
 };
 
 type Options = [ModuleBoundariesOptions];
-type MessageIds = "higherLayer" | "otherModule" | "notEntry" | "unlayered" | "entryExport" | "submodule";
+type MessageIds =
+  | "higherLayer"
+  | "otherModule"
+  | "notEntry"
+  | "unlayered"
+  | "entryExport"
+  | "submodule"
+  | "missingEntry";
 type Relationship = "ancestor" | "descendant" | "sibling";
 
 const DEFAULT_POLICIES: Record<Relationship, ImportPolicy> = { ancestor: "any", descendant: "entry", sibling: "entry" };
@@ -83,6 +92,16 @@ function getExportedNames(node: TSESTree.ExportNamedDeclaration): { node: TSESTr
   return ASTUtils.isIdentifier(declaration.id) ? [{ node: declaration.id, name: declaration.id.name }] : [];
 }
 
+function hasScript(folder: string, name: string): boolean {
+  return existsSync(folder) && readdirSync(folder).some((file) => SCRIPT_EXTENSION.test(file) && file.replace(SCRIPT_EXTENSION, "") === name);
+}
+
+/** Whether `folder` is a module folder without an entry file. A module that is a single file is its own entry. */
+function lacksEntry(folder: string, { entries = DEFAULT_ENTRIES }: Layer): boolean {
+  if (!existsSync(folder)) return false;
+  return !entries.some((entry) => hasScript(resolve(folder, dirname(entry)), basename(entry)));
+}
+
 function formatEntries({ entries = DEFAULT_ENTRIES }: Layer): string {
   return entries.map((entry) => `\`${entry}\``).join(", ");
 }
@@ -114,6 +133,7 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
       unlayered: "This file belongs to no layer. Add its folder to a layer in `module-boundaries`.",
       entryExport: "The entry of `{{module}}` exports only {{expected}}, not `{{name}}`.",
       submodule: "`{{module}}` can't import `{{source}}` from its {{relationship}} `{{target}}`.",
+      missingEntry: "`{{module}}` has no entry ({{entries}}). Add one, so other modules import it through it.",
     },
     schema: [
       {
@@ -204,7 +224,17 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
       context.report({ node, messageId: "entryExport", data: { module: importerModule, expected, name } });
     }
 
+    const modulesWithoutEntry =
+      importerLayer.requireEntry === true
+        ? importerModules.filter((module) => lacksEntry(resolve(root, module), importerLayer))
+        : [];
+
     return {
+      Program(node) {
+        for (const module of modulesWithoutEntry) {
+          context.report({ node, messageId: "missingEntry", data: { module, entries: formatEntries(importerLayer) } });
+        }
+      },
       ImportDeclaration(node) {
         checkSource(node.source);
       },

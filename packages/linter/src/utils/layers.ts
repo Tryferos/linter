@@ -41,6 +41,8 @@ export type Layer = {
   entries?: string[];
   /** Names the entry of an isolated module may export, with `{Module}` for the module's folder in PascalCase. */
   entryExports?: string[];
+  /** Report files of a module, or of a submodule, that has no entry file. */
+  requireEntry?: boolean;
   /** Modules nested inside each module of the layer, and how they import each other. */
   submodules?: Submodules;
 };
@@ -63,7 +65,7 @@ interface CompiledPath {
 }
 
 export const DEFAULT_ENTRIES = ["index"];
-const EXTENSION = /\.[cm]?[jt]sx?$/;
+export const SCRIPT_EXTENSION = /\.[cm]?[jt]sx?$/;
 const textsSchema: JSONSchema4 = { type: "array", items: { type: "string", minLength: 1 }, minItems: 1 };
 const policySchema: JSONSchema4 = { type: "string", enum: ["any", "entry", "none"] };
 
@@ -85,6 +87,7 @@ export const layersSchema: JSONSchema4 = {
       isolated: { type: "boolean" },
       entries: textsSchema,
       entryExports: textsSchema,
+      requireEntry: { type: "boolean" },
       submodules: {
         type: "object",
         properties: { paths: textsSchema, ancestor: policySchema, descendant: policySchema, sibling: policySchema },
@@ -98,7 +101,7 @@ export const layersSchema: JSONSchema4 = {
 };
 
 function toSegments(path: string): string[] {
-  return path.replace(EXTENSION, "").split("/").filter(Boolean);
+  return path.replace(SCRIPT_EXTENSION, "").split("/").filter(Boolean);
 }
 
 export function compileLayers(layers: Layer[]): CompiledPath[] {
