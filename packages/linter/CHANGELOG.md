@@ -1,5 +1,17 @@
 # @tstr/linter
 
+## 0.11.0
+
+### Minor Changes
+
+- [`0dd8366`](https://github.com/Tryferos/linter/commit/0dd8366d664a41198f6bc0bb3ee6c0f275db58e2) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `kind-file-names` to the `structure` preset: set `kindFiles` in the layout to give each kind folder its file name patterns, like `{kebab-case}.model.ts` for `models/`.
+
+- [`e4e81fe`](https://github.com/Tryferos/linter/commit/e4e81fec01585021fec5fe4bae4a5500c1fe2eee) Thanks [@Tryferos](https://github.com/Tryferos)! - `module-boundaries` layers take `requireEntry`, which reports the files of a module or submodule folder that has no entry file.
+
+### Patch Changes
+
+- [`d1a63e3`](https://github.com/Tryferos/linter/commit/d1a63e3123ac5c171016ec4fc363d5516fae417f) Thanks [@Tryferos](https://github.com/Tryferos)! - `tstr()` allows array index keys in vendored files, such as shadcn components, while `eqeqeq`, button types and `no-side-effect-imports` stay on there.
+
 ## 0.10.0
 
 ### Minor Changes
