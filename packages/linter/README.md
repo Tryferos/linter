@@ -42,6 +42,7 @@ A preset with extra packages is on only when the project depends on them:
 | `components` | `react` | `react`, `typescript-eslint` |
 | `designSystem` | `tailwindcss`, plus `@shadcn/lint` for its shadcn rules | same |
 | `reactCompiler` | `babel-plugin-react-compiler` | `babel-plugin-react-compiler` |
+| `reactEffects` | `react`, `eslint-plugin-react-you-might-not-need-an-effect` | `react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-you-might-not-need-an-effect` |
 | `explicitBehavior`, `modernSyntax`, `modularCode`, `namedValues` | nothing | their plugin from the tables below |
 
 `designSystem` without `@shadcn/lint` keeps its own rules (`classes-to-component`, `icon-button-tooltip`, `icon-size-classes`); pass `designSystem: { shadcn: true }` or `false` to decide yourself. The other presets are always on. Vendored files keep only the rules that catch bugs, and in oxlint also skip the category rules that shadcn components break on purpose, like `jsx-a11y/click-events-have-key-events`.
@@ -97,6 +98,7 @@ These presets mostly configure built-in and third-party rules:
 | `modular-code` | limits on cognitive complexity (10, a `switch` counts as 1), nesting (3), parameters (3), file length (300) and function length (100), no nested ternaries, `no-else-after-guard`, no parameter reassignment | `eslint-plugin-sonarjs` | `eslint-plugin-sonarjs` |
 | `named-values` | no magic numbers except `0`, `1` and `-1`, `no-literal-comparison` | none | `typescript-eslint` |
 | `react-compiler` | no `useMemo`, `useCallback` or `memo` imports from React | none | none |
+| `react-effects` | every rule of [`eslint-plugin-react-you-might-not-need-an-effect`](https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect), `set-state-in-effect`, `exhaustive-deps` | `eslint-plugin-react-you-might-not-need-an-effect` | `eslint-plugin-react-you-might-not-need-an-effect`, `eslint-plugin-react-hooks` |
 
 - `strict-types` is type-aware, so it needs a `tsconfig.json` that covers the linted files. It leaves `consistent-type-definitions` (`type` or `interface`) and `consistent-indexed-object-style` (`Record` or index signature) to you; the `components` preset picks `type`, which `props-above-component` needs, and the `types` preset bans `Record`.
 - `react-compiler` uses `no-restricted-imports`. Setting that rule again in your own config replaces the preset's list instead of adding to it.

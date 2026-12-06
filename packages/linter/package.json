@@ -107,6 +107,10 @@
       "types": "./dist/oxlint/react-compiler.d.mts",
       "default": "./dist/oxlint/react-compiler.mjs"
     },
+    "./oxlint/react-effects": {
+      "types": "./dist/oxlint/react-effects.d.mts",
+      "default": "./dist/oxlint/react-effects.mjs"
+    },
     "./eslint/types": {
       "types": "./dist/eslint/types.d.mts",
       "default": "./dist/eslint/types.mjs"
@@ -162,6 +166,10 @@
     "./eslint/react-compiler": {
       "types": "./dist/eslint/react-compiler.d.mts",
       "default": "./dist/eslint/react-compiler.mjs"
+    },
+    "./eslint/react-effects": {
+      "types": "./dist/eslint/react-effects.d.mts",
+      "default": "./dist/eslint/react-effects.mjs"
     },
     "./package.json": "./package.json"
   },

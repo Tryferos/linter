@@ -20,6 +20,7 @@ import { modularCode } from "./modular-code.ts";
 import { namedValues } from "./named-values.ts";
 import { naming } from "./naming.ts";
 import { reactCompiler } from "./react-compiler.ts";
+import { reactEffects } from "./react-effects.ts";
 import { strictTypes } from "./strict-types.ts";
 import { structure } from "./structure.ts";
 import { types } from "./types.ts";
@@ -57,6 +58,7 @@ const builders: Builders = {
   modularCode: (options) => modularCode(presetOptions(options.modularCode)),
   namedValues: (options) => namedValues(presetOptions(options.namedValues)),
   reactCompiler: () => reactCompiler(),
+  reactEffects: () => reactEffects(),
 };
 
 /** Rules from oxlint's categories that flag patterns shadcn-style components use on purpose. */

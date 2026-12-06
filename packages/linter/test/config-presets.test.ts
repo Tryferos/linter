@@ -11,12 +11,14 @@ import { modernSyntax as eslintModernSyntax } from "../src/presets/linters/eslin
 import { modularCode as eslintModularCode } from "../src/presets/linters/eslint/modular-code.ts";
 import { namedValues as eslintNamedValues } from "../src/presets/linters/eslint/named-values.ts";
 import { reactCompiler as eslintReactCompiler } from "../src/presets/linters/eslint/react-compiler.ts";
+import { reactEffects as eslintReactEffects } from "../src/presets/linters/eslint/react-effects.ts";
 import { strictTypes as eslintStrictTypes } from "../src/presets/linters/eslint/strict-types.ts";
 import { explicitBehavior as oxlintExplicitBehavior } from "../src/presets/linters/oxlint/explicit-behavior.ts";
 import { modernSyntax as oxlintModernSyntax } from "../src/presets/linters/oxlint/modern-syntax.ts";
 import { modularCode as oxlintModularCode } from "../src/presets/linters/oxlint/modular-code.ts";
 import { namedValues as oxlintNamedValues } from "../src/presets/linters/oxlint/named-values.ts";
 import { reactCompiler as oxlintReactCompiler } from "../src/presets/linters/oxlint/react-compiler.ts";
+import { reactEffects as oxlintReactEffects } from "../src/presets/linters/oxlint/react-effects.ts";
 import { compilerCoveredRules, strictTypesRules } from "../src/presets/strict-types.ts";
 import { strictTypes as oxlintStrictTypes } from "../src/presets/linters/oxlint/strict-types.ts";
 
@@ -207,6 +209,34 @@ const presetCases: PresetCase[] = [
     code: `import { useMemo, useState } from "react"; export const hooks = [useMemo, useState];`,
     oxlintRules: ["eslint(no-restricted-imports)"],
     eslintRules: ["no-restricted-imports"],
+  },
+  {
+    name: "react-effects",
+    oxlint: oxlintReactEffects(),
+    eslint: eslintReactEffects(),
+    code: `
+      import { useEffect, useState } from "react";
+      export function FullName({ first, last }: { first: string; last: string }) {
+        const [fullName, setFullName] = useState("");
+        useEffect(() => { setFullName(first + " " + last); }, [first, last]);
+        return <p>{fullName}</p>;
+      }
+      export function Counter({ step }: { step: number }) {
+        const [count, setCount] = useState(0);
+        useEffect(() => { document.title = String(count + step); }, [count]);
+        return <p>{count}</p>;
+      }
+    `,
+    oxlintRules: [
+      "react(set-state-in-effect)",
+      "react-hooks(exhaustive-deps)",
+      "react-you-might-not-need-an-effect(no-derived-state)",
+    ],
+    eslintRules: [
+      "react-hooks/exhaustive-deps",
+      "react-hooks/set-state-in-effect",
+      "react-you-might-not-need-an-effect/no-derived-state",
+    ],
   },
 ];
 

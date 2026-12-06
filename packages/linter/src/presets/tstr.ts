@@ -43,6 +43,11 @@ export type PresetOptions = {
   namedValues?: boolean | NamedValuesOptions;
   /** On when the project depends on `babel-plugin-react-compiler`. */
   reactCompiler?: boolean;
+  /**
+   * On when the project depends on `react` and `eslint-plugin-react-you-might-not-need-an-effect`, and in ESLint also on
+   * `eslint-plugin-react-hooks`.
+   */
+  reactEffects?: boolean;
 };
 
 export type PresetName = keyof PresetOptions;
@@ -77,6 +82,7 @@ export const PRESET_ORDER: PresetName[] = [
   "modularCode",
   "namedValues",
   "reactCompiler",
+  "reactEffects",
 ];
 
 /** Presets whose rules are about style, so they are turned off in vendored files. */
@@ -99,6 +105,7 @@ const PRESET_DEPENDENCIES: Record<Linter, Partial<Record<PresetName, string[]>>>
     components: ["react"],
     designSystem: ["tailwindcss"],
     reactCompiler: ["babel-plugin-react-compiler"],
+    reactEffects: ["react", "eslint-plugin-react-you-might-not-need-an-effect"],
   },
   eslint: {
     strictTypes: ["typescript-eslint"],
@@ -109,6 +116,7 @@ const PRESET_DEPENDENCIES: Record<Linter, Partial<Record<PresetName, string[]>>>
     modularCode: ["eslint-plugin-sonarjs"],
     namedValues: ["typescript-eslint"],
     reactCompiler: ["babel-plugin-react-compiler"],
+    reactEffects: ["react", "eslint-plugin-react-hooks", "eslint-plugin-react-you-might-not-need-an-effect"],
   },
 };
 
