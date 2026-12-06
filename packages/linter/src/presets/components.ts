@@ -2,11 +2,37 @@ import type { MainComponentFirstOptions } from "../rules/main-component-first/ma
 import type { NoInlineTypeOperatorsOptions } from "../rules/no-inline-type-operators/no-inline-type-operators.ts";
 import type { PropsAboveComponentOptions } from "../rules/props-above-component/props-above-component.ts";
 import { type PresetRules, type RulesPerLinter, withLayoutOptions } from "../utils/preset-rules.ts";
-import type { Layout } from "./layout.ts";
+import { type Layout, vendoredFiles } from "./layout.ts";
+
+/** Exports Next.js reads from route files, next to the page or layout component. */
+const NEXT_ROUTE_EXPORTS = [
+  "metadata",
+  "generateMetadata",
+  "viewport",
+  "generateViewport",
+  "generateStaticParams",
+  "generateImageMetadata",
+  "generateSitemaps",
+  "revalidate",
+  "dynamic",
+  "dynamicParams",
+  "fetchCache",
+  "runtime",
+  "preferredRegion",
+  "maxDuration",
+  "experimental_ppr",
+];
+
+const NOT_REFRESHED_FILES = ["**/*.stories.*", "**/*.test.*", "**/*.spec.*"];
 
 export interface ComponentsOptions {
   /** Folders every rule reads. Options passed for a rule override it. */
   layout?: Layout;
+  /**
+   * ESLint only: adds `only-export-components` from `eslint-plugin-react-refresh`. oxlint has the rule built in.
+   * @default true
+   */
+  reactRefresh?: boolean;
   "main-component-first"?: MainComponentFirstOptions;
   "no-inline-type-operators"?: NoInlineTypeOperatorsOptions;
   "props-above-component"?: PropsAboveComponentOptions;
@@ -14,7 +40,8 @@ export interface ComponentsOptions {
 
 /**
  * WHAT: Puts a file's main component first, with its named props type directly above it, and keeps helpers small and
- * type logic out of component files. Object types are declared with `type`, the only form `props-above-component` reads.
+ * type logic out of component files, and lets files that export components export nothing else but constants. Object
+ * types are declared with `type`, the only form `props-above-component` reads.
  *
  * WHY: A component file reads top to bottom: what it takes, what it renders, then the details.
  */
@@ -36,3 +63,19 @@ export const typeAliasRules: RulesPerLinter = {
 export const jsxRuntimeRules: PresetRules = {
   "react/react-in-jsx-scope": "off",
 };
+
+/**
+ * Options for `only-export-components`, which keeps Fast Refresh working: a file that exports anything but components
+ * reloads the page instead of the component. Constants and the exports a framework reads from route files are allowed.
+ */
+export function onlyExportComponentsEntry({ framework }: Layout = {}): [
+  "error",
+  { allowConstantExport: boolean; allowExportNames: string[] },
+] {
+  return ["error", { allowConstantExport: true, allowExportNames: framework === "next" ? NEXT_ROUTE_EXPORTS : [] }];
+}
+
+/** Files Fast Refresh doesn't reload, and vendored ones, which follow their library's conventions. */
+export function notRefreshedFiles(layout: Layout = {}): string[] {
+  return [...vendoredFiles(layout), ...NOT_REFRESHED_FILES];
+}

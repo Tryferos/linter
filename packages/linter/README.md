@@ -39,7 +39,7 @@ A preset with extra packages is on only when the project depends on them:
 | Preset | oxlint needs | ESLint needs |
 | ------ | ------------ | ------------ |
 | `strictTypes` | `oxlint-tsgolint` | `typescript-eslint` |
-| `components` | `react` | `react`, `typescript-eslint` |
+| `components` | `react` | `react`, `typescript-eslint`, plus `eslint-plugin-react-refresh` for `only-export-components` |
 | `designSystem` | `tailwindcss`, plus `@shadcn/lint` for its shadcn rules | same |
 | `reactCompiler` | `babel-plugin-react-compiler` | `babel-plugin-react-compiler` |
 | `reactEffects` | `react`, `eslint-plugin-react-you-might-not-need-an-effect` | `react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-you-might-not-need-an-effect` |
@@ -83,7 +83,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | `naming` | `identifier-casing` | none |
 | `maintaining` | `no-literal-http-status`, `no-literal-duration`, `no-process-env`, `no-raw-fetch`, `no-console` | none |
 | `meta` | `root-config-without-rules` | none |
-| `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type` | ESLint: `typescript-eslint` |
+| `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type`, `only-export-components` (constants and, with `framework: "next"`, Next's route exports allowed; off in vendored, story and test files) | ESLint: `typescript-eslint`, `eslint-plugin-react-refresh` unless `reactRefresh: false` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
 | `structure` | `file-kind-placement`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `module-boundaries`, `no-barrel-file`, `no-default-export`, `no-import-cycle` | none |
 | `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` | `@shadcn/lint`, unless `shadcn: false` |
@@ -165,7 +165,7 @@ maintaining({
 | `types` | `no-type-casts`, `no-utility-types` |
 | `maintaining` | `no-console`, `no-literal-duration`, `no-literal-http-status`, `no-process-env`, `no-raw-fetch` |
 | `meta` | `root-config-without-rules` |
-| `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component` |
+| `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component`, and `reactRefresh` (ESLint) |
 | `structure` | `concern-folder-size`, `file-kind-placement`, `module-boundaries`, `no-barrel-file`, `no-default-export`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping` |
 | `explicit-behavior` | `no-side-effect-imports` |
 | `design-system` | `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
@@ -203,7 +203,7 @@ extends: [structure({ layout }), components({ layout }), designSystem({ layout }
 | `kindFolders` | every kind folder | `concern-folder-size`, `single-use-file-grouping` |
 | `vendored` | `["components/ui"]` | every rule with `ignoredFolders` |
 | `layers` | shared → ui → components → features → app | `module-boundaries`, `no-barrel-file` |
-| `framework` | none; `tstr()` sets `"next"` when the project depends on `next` | `no-default-export` |
+| `framework` | none; `tstr()` sets `"next"` when the project depends on `next` | `no-default-export`, `only-export-components` |
 
 `vendored` lists folders and files of code that follows someone else's conventions, such as shadcn components. An entry matches whole path segments anywhere in the path, so `components/ui` matches `src/components/ui/button.tsx`.
 

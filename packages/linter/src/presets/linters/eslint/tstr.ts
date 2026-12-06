@@ -27,8 +27,8 @@ const builders: Builders = {
   naming: async () => (await import("./naming.ts")).naming(),
   maintaining: async (options) => (await import("./maintaining.ts")).maintaining(presetOptions(options.maintaining)),
   meta: async (options) => (await import("./meta.ts")).meta(presetOptions(options.meta)),
-  components: async (options, { layout }) =>
-    (await import("./components.ts")).components({ layout, ...presetOptions(options.components) }),
+  components: async (options, { layout, reactRefresh }) =>
+    (await import("./components.ts")).components({ layout, reactRefresh, ...presetOptions(options.components) }),
   models: async () => (await import("./models.ts")).models(),
   structure: async (options, { layout }) =>
     (await import("./structure.ts")).structure({ layout, ...presetOptions(options.structure) }),

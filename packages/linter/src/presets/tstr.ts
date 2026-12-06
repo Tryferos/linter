@@ -132,6 +132,8 @@ export type PresetContext = {
   layout: Layout;
   /** Whether `design-system` adds the `@shadcn/lint` rules, which it does when the project depends on it. */
   shadcn: boolean;
+  /** Whether ESLint's `components` adds `only-export-components`, which it does when the project depends on its plugin. */
+  reactRefresh: boolean;
 };
 
 export type ResolvedTstr = {
@@ -154,7 +156,11 @@ export function resolveTstr(linter: Linter, options: TstrOptions): ResolvedTstr 
   const generated = [...project.dependencies].flatMap((name) => GENERATED_FILES[name] ?? []);
   return {
     project,
-    context: { layout: { ...project.layout, ...options.layout }, shadcn: project.dependencies.has("@shadcn/lint") },
+    context: {
+      layout: { ...project.layout, ...options.layout },
+      shadcn: project.dependencies.has("@shadcn/lint"),
+      reactRefresh: project.dependencies.has("eslint-plugin-react-refresh"),
+    },
     ignorePatterns: [...generated, ...(options.ignorePatterns ?? [])],
     presets: PRESET_ORDER.filter(isOn),
     isOn,

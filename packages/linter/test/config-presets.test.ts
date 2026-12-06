@@ -11,6 +11,7 @@ import { modernSyntax as eslintModernSyntax } from "../src/presets/linters/eslin
 import { modularCode as eslintModularCode } from "../src/presets/linters/eslint/modular-code.ts";
 import { namedValues as eslintNamedValues } from "../src/presets/linters/eslint/named-values.ts";
 import { reactCompiler as eslintReactCompiler } from "../src/presets/linters/eslint/react-compiler.ts";
+import { components as eslintComponents } from "../src/presets/linters/eslint/components.ts";
 import { reactEffects as eslintReactEffects } from "../src/presets/linters/eslint/react-effects.ts";
 import { strictTypes as eslintStrictTypes } from "../src/presets/linters/eslint/strict-types.ts";
 import { explicitBehavior as oxlintExplicitBehavior } from "../src/presets/linters/oxlint/explicit-behavior.ts";
@@ -18,6 +19,7 @@ import { modernSyntax as oxlintModernSyntax } from "../src/presets/linters/oxlin
 import { modularCode as oxlintModularCode } from "../src/presets/linters/oxlint/modular-code.ts";
 import { namedValues as oxlintNamedValues } from "../src/presets/linters/oxlint/named-values.ts";
 import { reactCompiler as oxlintReactCompiler } from "../src/presets/linters/oxlint/react-compiler.ts";
+import { components as oxlintComponents } from "../src/presets/linters/oxlint/components.ts";
 import { reactEffects as oxlintReactEffects } from "../src/presets/linters/oxlint/react-effects.ts";
 import { compilerCoveredRules, strictTypesRules } from "../src/presets/strict-types.ts";
 import { strictTypes as oxlintStrictTypes } from "../src/presets/linters/oxlint/strict-types.ts";
@@ -209,6 +211,41 @@ const presetCases: PresetCase[] = [
     code: `import { useMemo, useState } from "react"; export const hooks = [useMemo, useState];`,
     oxlintRules: ["eslint(no-restricted-imports)"],
     eslintRules: ["no-restricted-imports"],
+  },
+  {
+    name: "components",
+    oxlint: oxlintComponents(),
+    eslint: eslintComponents(),
+    code: `
+      export const pageSize = 20;
+      export const metadata = { title: "Users" };
+      export function Users() { return <p>{pageSize}</p>; }
+    `,
+    oxlintRules: ["react(only-export-components)"],
+    eslintRules: ["react-refresh/only-export-components"],
+  },
+  {
+    name: "components with Next",
+    oxlint: oxlintComponents({ layout: { framework: "next" } }),
+    eslint: eslintComponents({ layout: { framework: "next" } }),
+    code: `
+      export const pageSize = 20;
+      export const metadata = { title: "Users" };
+      export function Users() { return <p>{pageSize}</p>; }
+    `,
+    oxlintRules: [],
+    eslintRules: [],
+  },
+  {
+    name: "components without react-refresh",
+    oxlint: oxlintComponents(),
+    eslint: eslintComponents({ reactRefresh: false }),
+    code: `
+      export const formatName = (name: string) => name.trim();
+      export function Users() { return <p>{formatName("a")}</p>; }
+    `,
+    oxlintRules: ["react(only-export-components)"],
+    eslintRules: [],
   },
   {
     name: "react-effects",

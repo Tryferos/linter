@@ -236,3 +236,24 @@ describe("oxlint rules the presets replace", () => {
     expect(preset.rules?.["react/react-in-jsx-scope"]).toBe("off");
   });
 });
+
+describe("only-export-components", () => {
+  const layout = defineLayout({ vendored: ["design"] });
+  const skipped = ["**/design", "**/design/**", "**/*.stories.*", "**/*.test.*", "**/*.spec.*"];
+
+  it("is off in vendored, story and test files in oxlint", () => {
+    expect(oxlintComponents({ layout }).overrides).toEqual([
+      { files: skipped, rules: { "react/only-export-components": "off" } },
+    ]);
+  });
+
+  it("is off in vendored, story and test files in ESLint", () => {
+    const [, rule, off] = eslintComponents({ layout });
+    expect(rule?.rules?.["react-refresh/only-export-components"]).toEqual([
+      "error",
+      { allowConstantExport: true, allowExportNames: [] },
+    ]);
+    expect(off?.files).toEqual(skipped);
+    expect(off?.rules).toEqual({ "react-refresh/only-export-components": "off" });
+  });
+});
