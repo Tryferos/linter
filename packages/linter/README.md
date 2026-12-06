@@ -85,7 +85,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | `meta` | `root-config-without-rules` | none |
 | `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type`, `only-export-components` (constants and, with `framework: "next"`, Next's route exports allowed; off in vendored, story and test files) | ESLint: `typescript-eslint`, `eslint-plugin-react-refresh` unless `reactRefresh: false` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
-| `structure` | `file-kind-placement`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `module-boundaries`, `no-barrel-file`, `no-default-export`, `no-import-cycle` | none |
+| `structure` | `file-kind-placement`, `kind-file-names`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `module-boundaries`, `no-barrel-file`, `no-default-export`, `no-import-cycle` | none |
 | `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` | `@shadcn/lint`, unless `shadcn: false` |
 
 These presets mostly configure built-in and third-party rules:
@@ -166,7 +166,7 @@ maintaining({
 | `maintaining` | `no-console`, `no-literal-duration`, `no-literal-http-status`, `no-process-env`, `no-raw-fetch`, `preferred-apis` |
 | `meta` | `root-config-without-rules` |
 | `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component`, and `reactRefresh` (ESLint) |
-| `structure` | `concern-folder-size`, `file-kind-placement`, `module-boundaries`, `no-barrel-file`, `no-default-export`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping` |
+| `structure` | `concern-folder-size`, `file-kind-placement`, `kind-file-names`, `module-boundaries`, `no-barrel-file`, `no-default-export`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping` |
 | `explicit-behavior` | `no-side-effect-imports` |
 | `design-system` | `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
 | `modular-code` | `maxComplexity`, `maxDepth`, `maxNestedCallbacks`, `maxParams`, `maxLinesPerFile`, `maxLinesPerFunction` |
@@ -196,11 +196,12 @@ extends: [structure({ layout }), components({ layout }), designSystem({ layout }
 
 | Key | Default | Read by |
 | --- | ------- | ------- |
-| `sourceRoot` | `"src"` | `concern-folder-size`, `file-kind-placement`, `module-boundaries`, `no-barrel-file`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping` |
+| `sourceRoot` | `"src"` | `concern-folder-size`, `file-kind-placement`, `kind-file-names`, `module-boundaries`, `no-barrel-file`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping` |
 | `aliases` | `@/` points to `sourceRoot` | `module-boundaries`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping` |
 | `componentFolders` | `["components"]` | `main-component-first`, `no-inline-type-operators`, `props-above-component`, `shared-component-names` |
 | `kinds` | `{ components, hooks, lib, data }` | `file-kind-placement` (as `folders`) |
 | `kindFolders` | every kind folder | `concern-folder-size`, `single-use-file-grouping` |
+| `kindFiles` | none | `kind-file-names` |
 | `vendored` | `["components/ui"]` | every rule with `ignoredFolders` |
 | `layers` | shared → ui → components → features → app | `module-boundaries`, `no-barrel-file` |
 | `framework` | none; `tstr()` sets `"next"` when the project depends on `next` | `no-default-export`, `only-export-components` |
@@ -266,6 +267,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`icon-button-tooltip`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/icon-button-tooltip/icon-button-tooltip.md) | Require a tooltip on buttons that show an icon without text | ✅ | ✅ |
 | [`icon-size-classes`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/icon-size-classes/icon-size-classes.md) | Disallow the `size` prop on icons; use a `size-*` class | ✅ | ✅ |
 | [`identifier-casing`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/identifier-casing/identifier-casing.md) | Require camelCase or PascalCase for values, PascalCase for types | ✅ | ✅ |
+| [`kind-file-names`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/kind-file-names/kind-file-names.md) | Require the files in each kind folder to follow its name pattern | ✅ | ✅ |
 | [`main-component-first`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/main-component-first/main-component-first.md) | Start component files with the component they are named after, export no other component, keep helpers small | ✅ | ✅ |
 | [`model-namespace-import`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/model-namespace-import/model-namespace-import.md) | Import and use models as a namespace named after the file | ✅ | ✅ |
 | [`module-boundaries`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/module-boundaries/module-boundaries.md) | Let each layer import only itself and lower layers, and features only through their entry | ✅ | ✅ |

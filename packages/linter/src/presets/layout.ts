@@ -29,6 +29,8 @@ export type Layout = {
    * @default ["actions", "components", "data", "errors", "hooks", "lib", "middleware", "models", "parsers", "providers", "queries", "schemas", "shared", "stores", "tables", "types", "ui", "utils"]
    */
   kindFolders?: string[];
+  /** File name patterns for each kind folder, for `kind-file-names`, like `{ models: ["{kebab-case}.model.ts"] }`. */
+  kindFiles?: Record<string, string[]>;
   /**
    * Folders and files of code that follows another project's conventions, such as shadcn components. The layout's
    * rules skip them, and `vendored()` turns whole presets off for them.

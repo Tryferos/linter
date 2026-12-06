@@ -4,6 +4,7 @@ import { fileKindPlacement } from "./file-kind-placement/file-kind-placement.ts"
 import { iconButtonTooltip } from "./icon-button-tooltip/icon-button-tooltip.ts";
 import { iconSizeClasses } from "./icon-size-classes/icon-size-classes.ts";
 import { identifierCasing } from "./identifier-casing/identifier-casing.ts";
+import { kindFileNames } from "./kind-file-names/kind-file-names.ts";
 import { mainComponentFirst } from "./main-component-first/main-component-first.ts";
 import { moduleBoundaries } from "./module-boundaries/module-boundaries.ts";
 import { modelNamespaceImport } from "./model-namespace-import/model-namespace-import.ts";
@@ -38,6 +39,7 @@ export const rules = {
   "icon-button-tooltip": iconButtonTooltip,
   "icon-size-classes": iconSizeClasses,
   "identifier-casing": identifierCasing,
+  "kind-file-names": kindFileNames,
   "main-component-first": mainComponentFirst,
   "model-namespace-import": modelNamespaceImport,
   "module-boundaries": moduleBoundaries,

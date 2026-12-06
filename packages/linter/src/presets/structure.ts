@@ -3,6 +3,7 @@ import type { FileKindPlacementOptions } from "../rules/file-kind-placement/file
 import type { NoDefaultExportOptions } from "../rules/no-default-export/no-default-export.ts";
 import type { NoImportCycleOptions } from "../rules/no-import-cycle/no-import-cycle.ts";
 import type { NoBarrelFileOptions } from "../rules/no-barrel-file/no-barrel-file.ts";
+import type { KindFileNamesOptions } from "../rules/kind-file-names/kind-file-names.ts";
 import type { ModuleBoundariesOptions } from "../rules/module-boundaries/module-boundaries.ts";
 import type { SharedComponentNamesOptions } from "../rules/shared-component-names/shared-component-names.ts";
 import type { SingleUseFileGroupingOptions } from "../rules/single-use-file-grouping/single-use-file-grouping.ts";
@@ -16,6 +17,7 @@ export interface StructureOptions {
   layout?: Layout;
   "concern-folder-size"?: ConcernFolderSizeOptions;
   "file-kind-placement"?: FileKindPlacementOptions;
+  "kind-file-names"?: KindFileNamesOptions;
   "module-boundaries"?: ModuleBoundariesOptions;
   "no-barrel-file"?: NoBarrelFileOptions;
   "no-default-export"?: NoDefaultExportOptions;
@@ -25,18 +27,22 @@ export interface StructureOptions {
 }
 
 /**
- * WHAT: Requires code to live in the folder of its kind, files with one concern to share a folder, shared
+ * WHAT: Requires code to live in the folder of its kind, files in kind folders to follow their name patterns, files with one concern to share a folder, shared
  * components to be marked in their file name, imports to respect layers and feature entries and never lead back,
  * re-exports to stay in feature entries, and exports to be named.
  *
  * WHY: A predictable layout shows where a file is, where a new one goes and who a change affects.
  */
 export function structureRules({ layout = {}, ...options }: StructureOptions = {}): PresetRules {
-  const { sourceRoot, aliases, componentFolders, kinds, kindFolders, vendored, layers, framework } = layout;
+  const { sourceRoot, aliases, componentFolders, kinds, kindFolders, kindFiles, vendored, layers, framework } = layout;
   const sharedIgnoredFolders = vendored === undefined ? undefined : [...vendored, ...ALWAYS_SHARED_FOLDERS];
   return {
     "tstr/concern-folder-size": withLayoutOptions({ sourceRoot, kindFolders }, options["concern-folder-size"]),
     "tstr/file-kind-placement": withLayoutOptions({ sourceRoot, folders: kinds }, options["file-kind-placement"]),
+    "tstr/kind-file-names": withLayoutOptions(
+      { sourceRoot, kindFiles, ignoredFolders: vendored },
+      options["kind-file-names"],
+    ),
     "tstr/module-boundaries": withLayoutOptions({ sourceRoot, aliases, layers }, options["module-boundaries"]),
     "tstr/no-barrel-file": withLayoutOptions({ sourceRoot, layers }, options["no-barrel-file"]),
     "tstr/no-default-export": withLayoutOptions({ framework }, options["no-default-export"]),

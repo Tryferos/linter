@@ -9,7 +9,7 @@ function translateToken(token: string, alternatives: string | undefined): string
   return `\\${token}`;
 }
 
-function escapeRegExp(text: string): string {
+export function escapeRegExp(text: string): string {
   return text.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
