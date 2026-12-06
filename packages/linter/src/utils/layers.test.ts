@@ -47,3 +47,19 @@ it("treats only direct entry files as entries", () => {
 it("joins words in PascalCase", () => {
   expect(toPascalCase("site-layout_main.page title")).toBe("SiteLayoutMainPageTitle");
 });
+
+it("nests submodules inside submodules", () => {
+  const layers = [{ name: "features", paths: ["features/*"], submodules: { paths: ["{name}.*"] } }];
+  expect(match("features/article/article.body/article.body.code/Code.tsx", layers)?.modules).toEqual([
+    "features/article",
+    "features/article/article.body",
+    "features/article/article.body/article.body.code",
+  ]);
+  expect(match("features/article/article.body/index.ts", layers)?.isEntry).toBe(true);
+  expect(match("features/article/article.share.ts", layers)?.isEntry).toBe(true);
+});
+
+it("stops nesting when a submodule path matches an empty rest", () => {
+  const layers = [{ name: "features", paths: ["features/*"], submodules: { paths: ["*"] } }];
+  expect(match("features/home/search", layers)?.modules).toEqual(["features/home", "features/home/search"]);
+});

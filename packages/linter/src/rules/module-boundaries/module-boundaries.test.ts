@@ -1,7 +1,7 @@
 import { runRuleCases } from "../../../test/run-rule-cases.ts";
 import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
-import { DEFAULT_LAYERS } from "../../utils/layers.ts";
-import { moduleBoundaries } from "./module-boundaries.ts";
+import { DEFAULT_LAYERS, type Submodules } from "../../utils/layers.ts";
+import { type ModuleBoundariesOptions, moduleBoundaries } from "./module-boundaries.ts";
 
 const screenLayers = DEFAULT_LAYERS.map((layer) =>
   layer.name === "features" ? { ...layer, entryExports: ["{Module}Screen", "{Module}"] } : layer,
@@ -15,6 +15,25 @@ const mainEntryLayers = [
   { name: "features", paths: ["features/*"], isolated: true, entries: ["index", "main"] },
   { name: "app", paths: ["app"] },
 ];
+
+function nested(submodules: Submodules, entryExports: string[] = ["{Module}"]): [ModuleBoundariesOptions] {
+  return [
+    {
+      layers: [
+        { name: "features", paths: ["features/*"], isolated: true, submodules, entryExports },
+        { name: "app", paths: ["app"] },
+      ],
+    },
+  ];
+}
+
+const named = nested({ paths: ["{name}.*"] });
+const folders = nested({ paths: ["modules/*"], ancestor: "entry", descendant: "any", sibling: "none" });
+const closed = nested({ paths: ["modules/*"], descendant: "none" });
+
+function submodule(module: string, source: string, relationship: string, target: string) {
+  return { messageId: "submodule", data: { module, source, relationship, target } } as const;
+}
 
 function higherLayer(from: string, to: string, source: string) {
   return { messageId: "higherLayer", data: { from, to, source } } as const;
@@ -100,8 +119,80 @@ const cases: RuleCasesFor<typeof moduleBoundaries> = {
       code: "export class SiteLayout {}",
       options: [{ layers: screenLayers }],
     },
+    { filename: "src/features/article/article.sidebar/components/Toc.tsx", code: 'import { a } from "../../lib/format";', options: named },
+    { filename: "src/features/article/article.sidebar/components/Toc.tsx", code: 'import { a } from "../hooks/useActive";', options: named },
+    { filename: "src/features/article/components/Header.tsx", code: 'import { a } from "../article.layout";', options: named },
+    { filename: "src/features/article/index.tsx", code: 'import { a } from "./article.layout/index";', options: named },
+    { filename: "src/features/article/article.body/index.tsx", code: 'import { a } from "../article.layout";', options: named },
+    { filename: "src/features/article/article.body/article.body.code/Code.tsx", code: 'import { a } from "../../lib/format";', options: named },
+    { filename: "src/features/article/article.body/article.body.code/Code.tsx", code: 'import { a } from "../components/Tabs";', options: named },
+    { filename: "src/features/article/article.body/article.body.code/Code.tsx", code: 'import { a } from "../../article.sidebar";', options: named },
+    { filename: "src/features/article/components/Header.tsx", code: 'import { a } from "../article.share";', options: named },
+    { filename: "src/app/page.tsx", code: 'import { a } from "@/features/article";', options: named },
+    {
+      filename: "src/features/site-layout/site-layout.header/index.tsx",
+      code: "export function Header() {}",
+      options: nested({ paths: ["{name}.*"] }, ["{Module}Screen"]),
+    },
+    { filename: "src/features/home/components/Hero.tsx", code: 'import { a } from "../modules/search/lib/query";', options: folders },
+    { filename: "src/features/home/modules/search/Search.tsx", code: 'import { a } from "../..";', options: folders },
+    { filename: "src/features/home/modules/search/Search.tsx", code: 'import { a } from "./lib/query";', options: folders },
+    { filename: "src/features/home/modules.ts", code: 'import { a } from "./lib/format";', options: closed },
   ],
   invalid: [
+    {
+      filename: "src/features/article/components/Header.tsx",
+      code: 'import { a } from "../article.layout/components/Banner";',
+      options: named,
+      errors: [{ ...notEntry("features/article/article.layout"), ...at(1, 19, 1, 56) }],
+    },
+    {
+      filename: "src/features/article/article.body/index.tsx",
+      code: 'import { a } from "../article.sidebar/hooks/useActive";',
+      options: named,
+      errors: [notEntry("features/article/article.sidebar")],
+    },
+    {
+      filename: "src/features/article/index.tsx",
+      code: 'import { a } from "./article.body/article.body.code";',
+      options: named,
+      errors: [notEntry("features/article/article.body")],
+    },
+    {
+      filename: "src/features/article/article.body/article.body.code/Code.tsx",
+      code: 'import { a } from "../../article.sidebar/hooks/useActive";',
+      options: named,
+      errors: [notEntry("features/article/article.sidebar")],
+    },
+    {
+      filename: "src/app/page.tsx",
+      code: 'import { a } from "@/features/article/article.layout";',
+      options: named,
+      errors: [notEntry("features/article")],
+    },
+    {
+      filename: "src/features/home/modules/search/Search.tsx",
+      code: 'import { a } from "../filters";',
+      options: folders,
+      errors: [
+        {
+          ...submodule("features/home/modules/search", "../filters", "sibling", "features/home/modules/filters"),
+          ...at(1, 19, 1, 31),
+        },
+      ],
+    },
+    {
+      filename: "src/features/home/modules/search/Search.tsx",
+      code: 'import { a } from "../../lib/format";',
+      options: folders,
+      errors: [notEntry("features/home")],
+    },
+    {
+      filename: "src/features/home/components/Hero.tsx",
+      code: 'import { a } from "../modules/search";',
+      options: closed,
+      errors: [submodule("features/home", "../modules/search", "descendant", "features/home/modules/search")],
+    },
     {
       filename: "src/lib/format.ts",
       code: 'import { Card } from "@/components/Card";',

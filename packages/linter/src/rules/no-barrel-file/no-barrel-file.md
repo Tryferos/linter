@@ -33,7 +33,7 @@ import { Card } from "@/components/Card";
 export { HomeScreen } from "./HomeScreen";
 ```
 
-A file is a barrel when it has at least one re-export and nothing but imports and re-exports: `export * from`, `export { name } from` and `export { importedName }`. The entry of a module in an isolated layer of [`module-boundaries`](../module-boundaries/module-boundaries.md) is allowed, since it is the module's public API.
+A file is a barrel when it has at least one re-export and nothing but imports and re-exports: `export * from`, `export { name } from` and `export { importedName }`. The entry of a module in an isolated layer of [`module-boundaries`](../module-boundaries/module-boundaries.md), or of one of its submodules, is allowed, since it is the module's public API.
 
 ## Options
 

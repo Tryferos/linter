@@ -64,6 +64,12 @@ Only imports that resolve into `sourceRoot` are checked: relative paths and `ali
     isolated?: boolean;
     entries?: string[];   // default: ["index"]
     entryExports?: string[]; // names an isolated module's entry may export; `{Module}` is the folder in PascalCase
+    submodules?: {
+      paths: string[];             // paths inside a module that are modules of their own; `{name}` is the module's folder
+      ancestor?: "any" | "entry" | "none";   // default: "any"
+      descendant?: "any" | "entry" | "none"; // default: "entry"
+      sibling?: "any" | "entry" | "none";    // default: "entry"
+    };
   }[];
 }
 ```
@@ -84,3 +90,30 @@ Set `allowUnlayered: false` to report files in `sourceRoot` that no layer covers
 ```
 
 With `entryExports: ["{Module}Screen"]`, `features/site-layout/index.tsx` may export only `SiteLayoutScreen`. Type exports are allowed.
+
+## Submodules
+
+A module can hold modules of its own, found by `submodules.paths`, relative to the module. `{name}` is the containing module's folder, so `{name}.*` finds `features/article/article.sidebar`, and `modules/*` finds `features/home/modules/search`. Each `*` matches one folder or file, and the paths apply again inside every submodule.
+
+How a file imports another module of the same tree depends on how the two relate:
+
+| Relationship | Example, from `article.sidebar` | Default |
+| ------------ | ------------------------------- | ------- |
+| `ancestor` | `features/article/lib/format` | `any`: children use what their parents own |
+| `descendant` | `article.sidebar/article.sidebar.toc` | `entry`: only through the child's entry |
+| `sibling` | `features/article/article.body` | `entry`: only through the entry of the branch |
+
+`none` reports every import of that relationship. A file's own module is always open.
+
+```ts
+{ name: "features", paths: ["features/*"], isolated: true, submodules: { paths: ["{name}.*"] } }
+```
+
+```ts
+// src/features/article/article.body/components/Code.tsx
+import { format } from "../../lib/format";            // ✅ parent's internals
+import { Toc } from "../../article.sidebar";          // ✅ sibling's entry
+import { useToc } from "../../article.sidebar/hooks"; // ❌ sibling's internals
+```
+
+Outside the tree nothing changes: the rest of the code imports `features/article` only through its own entry, and `entryExports` applies only there.

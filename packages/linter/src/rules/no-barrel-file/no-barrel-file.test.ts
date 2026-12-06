@@ -8,6 +8,11 @@ const domains = [{ name: "domains", paths: ["domains/*"], isolated: true, entrie
 const cases: RuleCasesFor<typeof noBarrelFile> = {
   valid: [
     { filename: "src/lib/format.ts", code: "export const format = (value: number) => String(value);" },
+    {
+      filename: "src/features/article/article.body/index.ts",
+      code: "export * from './Body';",
+      options: [{ layers: [{ name: "features", paths: ["features/*"], isolated: true, submodules: { paths: ["{name}.*"] } }] }],
+    },
     { filename: "src/lib/format.ts", code: "import { round } from './round'; export const format = round;" },
     { filename: "src/lib/format.ts", code: "export { round } from './round'; export const format = () => '';" },
     { filename: "src/lib/format.ts", code: "export * from './round'; function format() {}" },

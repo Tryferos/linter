@@ -6,6 +6,7 @@ import {
   compileLayers,
   DEFAULT_ENTRIES,
   DEFAULT_LAYERS,
+  type ImportPolicy,
   type Layer,
   type LayerMatch,
   layersSchema,
@@ -40,7 +41,10 @@ export type ModuleBoundariesOptions = {
 };
 
 type Options = [ModuleBoundariesOptions];
-type MessageIds = "higherLayer" | "otherModule" | "notEntry" | "unlayered" | "entryExport";
+type MessageIds = "higherLayer" | "otherModule" | "notEntry" | "unlayered" | "entryExport" | "submodule";
+type Relationship = "ancestor" | "descendant" | "sibling";
+
+const DEFAULT_POLICIES: Record<Relationship, ImportPolicy> = { ancestor: "any", descendant: "entry", sibling: "entry" };
 
 interface ResolveContext {
   cwd: string;
@@ -79,6 +83,15 @@ function getExportedNames(node: TSESTree.ExportNamedDeclaration): { node: TSESTr
   return ASTUtils.isIdentifier(declaration.id) ? [{ node: declaration.id, name: declaration.id.name }] : [];
 }
 
+function formatEntries({ entries = DEFAULT_ENTRIES }: Layer): string {
+  return entries.map((entry) => `\`${entry}\``).join(", ");
+}
+
+function countShared(first: string[], second: string[]): number {
+  const index = first.findIndex((module, position) => module !== second[position]);
+  return index === -1 ? first.length : index;
+}
+
 function getName(node: TSESTree.Identifier | TSESTree.StringLiteral): string {
   return node.type === AST_NODE_TYPES.Identifier ? node.name : node.value;
 }
@@ -100,6 +113,7 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
       notEntry: "Import `{{module}}` through its entry ({{entries}}), not its internal files.",
       unlayered: "This file belongs to no layer. Add its folder to a layer in `module-boundaries`.",
       entryExport: "The entry of `{{module}}` exports only {{expected}}, not `{{name}}`.",
+      submodule: "`{{module}}` can't import `{{source}}` from its {{relationship}} `{{target}}`.",
     },
     schema: [
       {
@@ -132,11 +146,32 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
 
     const root = resolve(cwd, sourceRoot);
     const resolveContext = { cwd, filename, root, aliases: aliases ?? { "@/": sourceRoot } };
-    const { module: importerModule, layer: importerLayer, index: importerIndex } = importer;
+    const { module: importerModule, modules: importerModules, layer: importerLayer, index: importerIndex } = importer;
+    const policies = { ...DEFAULT_POLICIES, ...importerLayer.submodules };
+
+    function checkSubmodule(node: TSESTree.StringLiteral, target: LayerMatch): void {
+      const shared = countShared(target.modules, importerModules);
+      const isAncestor = shared === target.modules.length;
+      if (isAncestor && shared === importerModules.length) return;
+      const relationship = isAncestor ? "ancestor" : shared === importerModules.length ? "descendant" : "sibling";
+      const policy = policies[relationship];
+      if (policy === "any") return;
+      const module = isAncestor ? target.modules[shared - 1] : target.modules[shared];
+      if (policy === "entry") {
+        const isPublic = target.isEntry && target.modules.length <= shared + 1;
+        if (!isPublic) context.report({ node, messageId: "notEntry", data: { module, entries: formatEntries(target.layer) } });
+        return;
+      }
+      const data = { module: importerModules.at(-1), source: node.value, relationship, target: module };
+      context.report({ node, messageId: "submodule", data });
+    }
 
     function checkTarget(node: TSESTree.StringLiteral, target: LayerMatch): void {
       const source = node.value;
-      if (target.module === importerModule) return;
+      if (target.module === importerModule) {
+        checkSubmodule(node, target);
+        return;
+      }
       if (target.index > importerIndex) {
         context.report({ node, messageId: "higherLayer", data: { from: importerLayer.name, to: target.layer.name, source } });
         return;
@@ -146,9 +181,8 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
         context.report({ node, messageId: "otherModule", data: { module: importerModule, layer: target.layer.name, source } });
         return;
       }
-      if (target.isEntry) return;
-      const entries = (target.layer.entries ?? DEFAULT_ENTRIES).map((entry) => `\`${entry}\``).join(", ");
-      context.report({ node, messageId: "notEntry", data: { module: target.module, entries } });
+      if (target.isEntry && target.modules.length === 1) return;
+      context.report({ node, messageId: "notEntry", data: { module: target.module, entries: formatEntries(target.layer) } });
     }
 
     function checkSource(source: TSESTree.Node | null): void {
@@ -159,7 +193,7 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
     }
 
     const moduleName = toPascalCase(basename(importerModule));
-    const isCheckedEntry = importerLayer.isolated === true && importer.isEntry;
+    const isCheckedEntry = importerLayer.isolated === true && importer.isEntry && importerModules.length === 1;
     const expectedExports = isCheckedEntry
       ? (importerLayer.entryExports ?? []).map((name) => name.replaceAll("{Module}", moduleName))
       : [];
