@@ -98,7 +98,7 @@ These presets mostly configure built-in and third-party rules:
 | `modular-code` | limits on cognitive complexity (10, a `switch` counts as 1), nesting (3), parameters (3), file length (300) and function length (100), no nested ternaries, `no-else-after-guard`, no parameter reassignment | `eslint-plugin-sonarjs` | `eslint-plugin-sonarjs` |
 | `named-values` | no magic numbers except `0`, `1` and `-1`, `no-literal-comparison` | none | `typescript-eslint` |
 | `react-compiler` | no `useMemo`, `useCallback` or `memo` imports from React | none | none |
-| `react-effects` | every rule of [`eslint-plugin-react-you-might-not-need-an-effect`](https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect), `set-state-in-effect`, `exhaustive-deps` | `eslint-plugin-react-you-might-not-need-an-effect` | `eslint-plugin-react-you-might-not-need-an-effect`, `eslint-plugin-react-hooks` |
+| `react-effects` | every rule of [`eslint-plugin-react-you-might-not-need-an-effect`](https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect), `set-state-in-effect`, `exhaustive-deps`, `no-restricted-effect-calls` | `eslint-plugin-react-you-might-not-need-an-effect` | `eslint-plugin-react-you-might-not-need-an-effect`, `eslint-plugin-react-hooks` |
 
 - `strict-types` is type-aware, so it needs a `tsconfig.json` that covers the linted files. It leaves `consistent-type-definitions` (`type` or `interface`) and `consistent-indexed-object-style` (`Record` or index signature) to you; the `components` preset picks `type`, which `props-above-component` needs, and the `types` preset bans `Record`.
 - `react-compiler` uses `no-restricted-imports`. Setting that rule again in your own config replaces the preset's list instead of adding to it.
@@ -171,6 +171,7 @@ maintaining({
 | `design-system` | `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
 | `modular-code` | `maxComplexity`, `maxDepth`, `maxNestedCallbacks`, `maxParams`, `maxLinesPerFile`, `maxLinesPerFunction` |
 | `named-values` | `ignore`, the numbers allowed without a name, and `no-literal-comparison` |
+| `react-effects` | `no-restricted-effect-calls` |
 
 The other presets take no options. Each rule's page below describes its own.
 
@@ -282,6 +283,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`no-model-classes`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-model-classes/no-model-classes.md) | Disallow classes in model files; write plain functions | ✅ | ✅ |
 | [`no-process-env`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-process-env/no-process-env.md) | Disallow `process.env` / `import.meta.env` outside the environment module, and defaults inside it | ✅ | ✅ |
 | [`no-raw-fetch`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-raw-fetch/no-raw-fetch.md) | Disallow global `fetch` outside the API client module | ✅ | ✅ |
+| [`no-restricted-effect-calls`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-restricted-effect-calls/no-restricted-effect-calls.md) | Disallow calls in effects that have a better place, such as data fetching | ✅ | ✅ |
 | [`no-side-effect-imports`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-side-effect-imports/no-side-effect-imports.md) | Require every import to bind a name, except stylesheets | ✅ | ✅ |
 | [`no-type-casts`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-type-casts/no-type-casts.md) | Disallow `as` / `<T>` type assertions | ✅ | ✅ |
 | [`no-utility-types`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-utility-types/no-utility-types.md) | Disallow TypeScript utility types; declare explicit types | ✅ | ✅ |

@@ -226,16 +226,22 @@ const presetCases: PresetCase[] = [
         useEffect(() => { document.title = String(count + step); }, [count]);
         return <p>{count}</p>;
       }
+      export function Users() {
+        useEffect(() => { void fetch("/users"); }, []);
+        return null;
+      }
     `,
     oxlintRules: [
       "react(set-state-in-effect)",
       "react-hooks(exhaustive-deps)",
       "react-you-might-not-need-an-effect(no-derived-state)",
+      "tstr(no-restricted-effect-calls)",
     ],
     eslintRules: [
       "react-hooks/exhaustive-deps",
       "react-hooks/set-state-in-effect",
       "react-you-might-not-need-an-effect/no-derived-state",
+      "tstr/no-restricted-effect-calls",
     ],
   },
 ];

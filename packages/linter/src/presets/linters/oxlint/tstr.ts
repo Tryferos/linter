@@ -58,7 +58,7 @@ const builders: Builders = {
   modularCode: (options) => modularCode(presetOptions(options.modularCode)),
   namedValues: (options) => namedValues(presetOptions(options.namedValues)),
   reactCompiler: () => reactCompiler(),
-  reactEffects: () => reactEffects(),
+  reactEffects: (options) => reactEffects(presetOptions(options.reactEffects)),
 };
 
 /** Rules from oxlint's categories that flag patterns shadcn-style components use on purpose. */

@@ -7,6 +7,7 @@ import type { MaintainingOptions } from "./maintaining.ts";
 import type { MetaOptions } from "./meta.ts";
 import type { ModularCodeOptions } from "./modular-code.ts";
 import type { NamedValuesOptions } from "./named-values.ts";
+import type { ReactEffectsOptions } from "./react-effects.ts";
 import type { StructureOptions } from "./structure.ts";
 import type { TypesOptions } from "./types.ts";
 
@@ -47,7 +48,7 @@ export type PresetOptions = {
    * On when the project depends on `react` and `eslint-plugin-react-you-might-not-need-an-effect`, and in ESLint also on
    * `eslint-plugin-react-hooks`.
    */
-  reactEffects?: boolean;
+  reactEffects?: boolean | ReactEffectsOptions;
 };
 
 export type PresetName = keyof PresetOptions;

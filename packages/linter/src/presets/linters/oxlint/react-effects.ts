@@ -1,11 +1,13 @@
 import type { OxlintConfig } from "oxlint";
-import { reactEffectsRules } from "../../react-effects.ts";
+import { type ReactEffectsOptions, reactEffectsRules } from "../../react-effects.ts";
 
-export function reactEffects(): OxlintConfig {
+export type { ReactEffectsOptions };
+
+export function reactEffects(options?: ReactEffectsOptions): OxlintConfig {
   return {
     plugins: ["react"],
-    jsPlugins: ["eslint-plugin-react-you-might-not-need-an-effect"],
-    rules: reactEffectsRules.oxlint,
+    jsPlugins: ["@tstr/linter", "eslint-plugin-react-you-might-not-need-an-effect"],
+    rules: reactEffectsRules(options).oxlint,
   };
 }
 

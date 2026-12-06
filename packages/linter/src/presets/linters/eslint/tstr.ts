@@ -40,7 +40,8 @@ const builders: Builders = {
   modularCode: async (options) => (await import("./modular-code.ts")).modularCode(presetOptions(options.modularCode)),
   namedValues: async (options) => (await import("./named-values.ts")).namedValues(presetOptions(options.namedValues)),
   reactCompiler: async () => (await import("./react-compiler.ts")).reactCompiler(),
-  reactEffects: async () => (await import("./react-effects.ts")).reactEffects(),
+  reactEffects: async (options) =>
+    (await import("./react-effects.ts")).reactEffects(presetOptions(options.reactEffects)),
 };
 
 function build(name: PresetName, options: PresetOptions, context: PresetContext): Promise<Linter.Config[]> {

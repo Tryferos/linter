@@ -9,6 +9,7 @@ import { designSystem as eslintDesignSystem } from "../src/presets/linters/eslin
 import { maintaining as eslintMaintaining } from "../src/presets/linters/eslint/maintaining.ts";
 import { modernSyntax as eslintModernSyntax } from "../src/presets/linters/eslint/modern-syntax.ts";
 import { modularCode as eslintModularCode } from "../src/presets/linters/eslint/modular-code.ts";
+import { reactEffects as eslintReactEffects } from "../src/presets/linters/eslint/react-effects.ts";
 import { meta as eslintMeta } from "../src/presets/linters/eslint/meta.ts";
 import { models as eslintModels } from "../src/presets/linters/eslint/models.ts";
 import { naming as eslintNaming } from "../src/presets/linters/eslint/naming.ts";
@@ -21,6 +22,7 @@ import { designSystem as oxlintDesignSystem } from "../src/presets/linters/oxlin
 import { maintaining as oxlintMaintaining } from "../src/presets/linters/oxlint/maintaining.ts";
 import { modernSyntax as oxlintModernSyntax } from "../src/presets/linters/oxlint/modern-syntax.ts";
 import { modularCode as oxlintModularCode } from "../src/presets/linters/oxlint/modular-code.ts";
+import { reactEffects as oxlintReactEffects } from "../src/presets/linters/oxlint/react-effects.ts";
 import { meta as oxlintMeta } from "../src/presets/linters/oxlint/meta.ts";
 import { models as oxlintModels } from "../src/presets/linters/oxlint/models.ts";
 import { naming as oxlintNaming } from "../src/presets/linters/oxlint/naming.ts";
@@ -48,6 +50,7 @@ const oxlintPresets = {
   "named-values": oxlintNamedValues(),
   "modern-syntax": oxlintModernSyntax(),
   "modular-code": oxlintModularCode(),
+  "react-effects": oxlintReactEffects(),
 };
 
 const eslintPresets = {
@@ -63,6 +66,7 @@ const eslintPresets = {
   "named-values": eslintNamedValues(),
   "modern-syntax": eslintModernSyntax(),
   "modular-code": eslintModularCode(),
+  "react-effects": eslintReactEffects(),
 };
 
 function isTstrRule(name: string): boolean {
