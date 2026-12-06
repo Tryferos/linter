@@ -84,7 +84,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | `meta` | `root-config-without-rules` | none |
 | `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type` | ESLint: `typescript-eslint` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
-| `structure` | `file-kind-placement`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `module-boundaries`, `no-barrel-file`, `no-default-export` | none |
+| `structure` | `file-kind-placement`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `module-boundaries`, `no-barrel-file`, `no-default-export`, `no-import-cycle` | none |
 | `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` | `@shadcn/lint`, unless `shadcn: false` |
 
 These presets mostly configure built-in and third-party rules:
@@ -164,7 +164,7 @@ maintaining({
 | `maintaining` | `no-console`, `no-literal-duration`, `no-literal-http-status`, `no-process-env`, `no-raw-fetch` |
 | `meta` | `root-config-without-rules` |
 | `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component` |
-| `structure` | `concern-folder-size`, `file-kind-placement`, `module-boundaries`, `no-barrel-file`, `no-default-export`, `shared-component-names`, `single-use-file-grouping` |
+| `structure` | `concern-folder-size`, `file-kind-placement`, `module-boundaries`, `no-barrel-file`, `no-default-export`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping` |
 | `explicit-behavior` | `no-side-effect-imports` |
 | `design-system` | `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
 | `modular-code` | `maxComplexity`, `maxDepth`, `maxNestedCallbacks`, `maxParams`, `maxLinesPerFile`, `maxLinesPerFunction` |
@@ -193,8 +193,8 @@ extends: [structure({ layout }), components({ layout }), designSystem({ layout }
 
 | Key | Default | Read by |
 | --- | ------- | ------- |
-| `sourceRoot` | `"src"` | `concern-folder-size`, `file-kind-placement`, `module-boundaries`, `no-barrel-file`, `shared-component-names`, `single-use-file-grouping` |
-| `aliases` | `@/` points to `sourceRoot` | `module-boundaries`, `shared-component-names`, `single-use-file-grouping` |
+| `sourceRoot` | `"src"` | `concern-folder-size`, `file-kind-placement`, `module-boundaries`, `no-barrel-file`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping` |
+| `aliases` | `@/` points to `sourceRoot` | `module-boundaries`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping` |
 | `componentFolders` | `["components"]` | `main-component-first`, `no-inline-type-operators`, `props-above-component`, `shared-component-names` |
 | `kinds` | `{ components, hooks, lib, data }` | `file-kind-placement` (as `folders`) |
 | `kindFolders` | every kind folder | `concern-folder-size`, `single-use-file-grouping` |
@@ -272,6 +272,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`no-default-export`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-default-export/no-default-export.md) | Disallow default exports, except in files a framework or tool loads by them | ✅ | ✅ |
 | [`no-else-after-guard`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-else-after-guard/no-else-after-guard.md) | Disallow `else` after a block that ends in `return`, `throw`, `continue` or `break` | ✅ | ✅ |
 | [`no-enum`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-enum/no-enum.md) | Disallow TypeScript enums; use `as const` objects or unions | ✅ | ✅ |
+| [`no-import-cycle`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-import-cycle/no-import-cycle.md) | Disallow imports that lead back to the importing file | ✅ | ✅ |
 | [`no-inline-type-operators`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-inline-type-operators/no-inline-type-operators.md) | Disallow conditional and mapped types in component files | ✅ | ✅ |
 | [`no-literal-comparison`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-comparison/no-literal-comparison.md) | Disallow comparing against string literals; compare against a named value | ✅ | ✅ |
 | [`no-literal-duration`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-duration/no-literal-duration.md) | Disallow numeric duration literals; use shared named durations | ✅ | ✅ |

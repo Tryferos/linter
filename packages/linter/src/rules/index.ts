@@ -13,6 +13,7 @@ import { noConsole } from "./no-console/no-console.ts";
 import { noDefaultExport } from "./no-default-export/no-default-export.ts";
 import { noElseAfterGuard } from "./no-else-after-guard/no-else-after-guard.ts";
 import { noEnum } from "./no-enum/no-enum.ts";
+import { noImportCycle } from "./no-import-cycle/no-import-cycle.ts";
 import { noInlineTypeOperators } from "./no-inline-type-operators/no-inline-type-operators.ts";
 import { noLiteralComparison } from "./no-literal-comparison/no-literal-comparison.ts";
 import { noLiteralDuration } from "./no-literal-duration/no-literal-duration.ts";
@@ -44,6 +45,7 @@ export const rules = {
   "no-default-export": noDefaultExport,
   "no-else-after-guard": noElseAfterGuard,
   "no-enum": noEnum,
+  "no-import-cycle": noImportCycle,
   "no-inline-type-operators": noInlineTypeOperators,
   "no-literal-comparison": noLiteralComparison,
   "no-literal-duration": noLiteralDuration,
