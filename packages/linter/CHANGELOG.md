@@ -1,5 +1,45 @@
 # @tstr/linter
 
+## 0.10.0
+
+### Minor Changes
+
+- [`b4510b6`](https://github.com/Tryferos/linter/commit/b4510b6e97cbc8504e38abfadd892758f75f2dd1) Thanks [@Tryferos](https://github.com/Tryferos)! - The `strict-types` preset requires `import type` for imports used only as types (`consistent-type-imports`).
+
+- [`c38848c`](https://github.com/Tryferos/linter/commit/c38848ce99d878b45f189ca70a1020a1e66f2d78) Thanks [@Tryferos](https://github.com/Tryferos)! - `module-boundaries` layers take `submodules`: modules nested inside a module, found by folder or name pattern, with an import policy for ancestors, descendants and siblings. By default children use their parents' internals, and parents and siblings import a child only through its entry.
+
+- [`47e579c`](https://github.com/Tryferos/linter/commit/47e579c7587fd2222e4bff2da0f5db6a5478871d) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `no-accumulating-spread` rule to the `modern-syntax` preset. It reports a `reduce` accumulator, or a variable a loop reassigns, that is spread into a new copy on every iteration.
+
+- [`1ed6a5e`](https://github.com/Tryferos/linter/commit/1ed6a5e79bda8b7302a2945b12f92ce13859c656) Thanks [@Tryferos](https://github.com/Tryferos)! - The `explicit-behavior` preset disallows an array index as a React `key` (`no-array-index-key`).
+
+- [`8c3a2da`](https://github.com/Tryferos/linter/commit/8c3a2daa490998c0cc80107a57b601f67f7a5006) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `no-barrel-file` rule to the `structure` preset. It reports files that only re-export other modules. The entries of isolated `module-boundaries` modules, such as `features/home/index.ts`, may still re-export.
+
+- [`f92c40d`](https://github.com/Tryferos/linter/commit/f92c40d1f803be353f291560f6c30075a724e3f9) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `no-console` rule to the `maintaining` preset. It reports `console` outside the logger module, `logger.ts` by default. Name your own with `allowedFiles`.
+
+- [`63d4bc3`](https://github.com/Tryferos/linter/commit/63d4bc3e2b980a23d1f5b957453d183b84b9e939) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `no-default-export` rule to the `structure` preset. It reports default exports, except in config, Storybook, declaration and Convex files. With the new `framework: "next"` layout key, which `tstr()` sets when the project depends on `next`, Next.js route files and `pages/` may default-export too.
+
+- [`9076768`](https://github.com/Tryferos/linter/commit/90767681253ee01c53c22dd66f39ea06ee725c0a) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `no-else-after-guard` rule to the `modular-code` preset, in place of `no-else-return`. It reports an `else` after an `if` block that ends in `return`, `throw`, `continue` or `break`.
+
+- [`2780ff3`](https://github.com/Tryferos/linter/commit/2780ff3ee9f3c4238b9fafe4d7d888a353fce5c6) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `no-import-cycle` rule to the `structure` preset. It reports an import that leads back to the importing file and lists the files of the cycle. Type-only and dynamic imports don't count.
+
+- [`57db5b8`](https://github.com/Tryferos/linter/commit/57db5b833cca34f5bbf130fd3eaf6d08a593f822) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `no-restricted-effect-calls` rule to the `react-effects` preset. It reports calls in effects that have a better place, data fetching with `fetch`, `axios`, `ky` and `apiClient` by default. List your own calls and where they belong with `restricted`.
+
+- [`f6f2fdf`](https://github.com/Tryferos/linter/commit/f6f2fdf49ac8b8e772a6de6157caea87fa5aec9b) Thanks [@Tryferos](https://github.com/Tryferos)! - The `components` preset turns on `only-export-components`, so a file that exports components exports nothing else but constants and Fast Refresh keeps working. With `framework: "next"`, Next's route exports such as `metadata` are allowed. It is off in vendored, story and test files. ESLint needs `eslint-plugin-react-refresh`; `tstr()` adds the rule when the project depends on it, and `components({ reactRefresh: false })` leaves it out.
+
+- [`bcb5fef`](https://github.com/Tryferos/linter/commit/bcb5fef960aea9ec4388ebb554274c849a905a85) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `preferred-apis` to the `maintaining` preset: list the imports, calls, classes, JSX children and literals the project replaces, with what to use instead and the files that may still use them.
+
+- [`3ee8a63`](https://github.com/Tryferos/linter/commit/3ee8a635742938231e8257d5b8dbb92c11feabf7) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `react-effects` preset. It turns on every rule of `eslint-plugin-react-you-might-not-need-an-effect`, plus `set-state-in-effect` and `exhaustive-deps`, so effects that React's "You Might Not Need an Effect" replaces are reported. `tstr()` turns it on when the project depends on `react` and the plugin, and in ESLint also on `eslint-plugin-react-hooks`.
+
+- [`5bb9d75`](https://github.com/Tryferos/linter/commit/5bb9d755b327bcbff990982db530481ba4e4850f) Thanks [@Tryferos](https://github.com/Tryferos)! - The `strict-types` preset requires a compare function when sorting anything but strings (`require-array-sort-compare`).
+
+- [`7b64166`](https://github.com/Tryferos/linter/commit/7b64166ff5e8fccf19c3c0c18dbada55a0e29f49) Thanks [@Tryferos](https://github.com/Tryferos)! - The `strict-types` preset requires booleans in conditions, strings and numbers included (`strict-boolean-expressions`), so `count && <Badge />` can't render `0`.
+
+- [`f9f6b64`](https://github.com/Tryferos/linter/commit/f9f6b6498728d99892d2fc7516d3bc7153b7609b) Thanks [@Tryferos](https://github.com/Tryferos)! - The `strict-types` preset requires a `switch` over a union to handle every member (`switch-exhaustiveness-check`).
+
+### Patch Changes
+
+- [`9a86dc1`](https://github.com/Tryferos/linter/commit/9a86dc1e1b1e0f2570f4353022e47b0fc9b96aae) Thanks [@Tryferos](https://github.com/Tryferos)! - Project detection ignores tsconfig `paths` whose target has no `*`, since they point to one file rather than a folder.
+
 ## 0.9.0
 
 ### Minor Changes
