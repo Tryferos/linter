@@ -81,7 +81,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | ------ | ------- | ------------- |
 | `types` | `no-type-casts`, `no-utility-types`, `no-enum` | none |
 | `naming` | `identifier-casing` | none |
-| `maintaining` | `no-literal-http-status`, `no-literal-duration`, `no-process-env`, `no-raw-fetch`, `no-console` | none |
+| `maintaining` | `no-literal-http-status`, `no-literal-duration`, `no-process-env`, `no-raw-fetch`, `no-console`, `preferred-apis` | none |
 | `meta` | `root-config-without-rules` | none |
 | `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type`, `only-export-components` (constants and, with `framework: "next"`, Next's route exports allowed; off in vendored, story and test files) | ESLint: `typescript-eslint`, `eslint-plugin-react-refresh` unless `reactRefresh: false` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
@@ -163,7 +163,7 @@ maintaining({
 | Preset | Options |
 | ------ | ------- |
 | `types` | `no-type-casts`, `no-utility-types` |
-| `maintaining` | `no-console`, `no-literal-duration`, `no-literal-http-status`, `no-process-env`, `no-raw-fetch` |
+| `maintaining` | `no-console`, `no-literal-duration`, `no-literal-http-status`, `no-process-env`, `no-raw-fetch`, `preferred-apis` |
 | `meta` | `root-config-without-rules` |
 | `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component`, and `reactRefresh` (ESLint) |
 | `structure` | `concern-folder-size`, `file-kind-placement`, `module-boundaries`, `no-barrel-file`, `no-default-export`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping` |
@@ -287,6 +287,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`no-side-effect-imports`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-side-effect-imports/no-side-effect-imports.md) | Require every import to bind a name, except stylesheets | ✅ | ✅ |
 | [`no-type-casts`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-type-casts/no-type-casts.md) | Disallow `as` / `<T>` type assertions | ✅ | ✅ |
 | [`no-utility-types`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-utility-types/no-utility-types.md) | Disallow TypeScript utility types; declare explicit types | ✅ | ✅ |
+| [`preferred-apis`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/preferred-apis/preferred-apis.md) | Disallow APIs the project replaces with its own, such as a wrapper, a prop or a named value | ✅ | ✅ |
 | [`props-above-component`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/props-above-component/props-above-component.md) | Destructure component props, with their named type directly above | ✅ | ✅ |
 | [`root-config-without-rules`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/root-config-without-rules/root-config-without-rules.md) | Disallow inline rules in the root lint config; extend intent-named files | ✅ | ✅ |
 | [`shared-component-names`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/shared-component-names/shared-component-names.md) | Require `.shared.tsx` on components used by two or more files | ✅ | ✅ |

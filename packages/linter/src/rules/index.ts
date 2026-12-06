@@ -25,6 +25,7 @@ import { noSideEffectImports } from "./no-side-effect-imports/no-side-effect-imp
 import { noRawFetch } from "./no-raw-fetch/no-raw-fetch.ts";
 import { noTypeCasts } from "./no-type-casts/no-type-casts.ts";
 import { noUtilityTypes } from "./no-utility-types/no-utility-types.ts";
+import { preferredApis } from "./preferred-apis/preferred-apis.ts";
 import { propsAboveComponent } from "./props-above-component/props-above-component.ts";
 import { rootConfigWithoutRules } from "./root-config-without-rules/root-config-without-rules.ts";
 import { sharedComponentNames } from "./shared-component-names/shared-component-names.ts";
@@ -58,6 +59,7 @@ export const rules = {
   "no-side-effect-imports": noSideEffectImports,
   "no-type-casts": noTypeCasts,
   "no-utility-types": noUtilityTypes,
+  "preferred-apis": preferredApis,
   "props-above-component": propsAboveComponent,
   "root-config-without-rules": rootConfigWithoutRules,
   "shared-component-names": sharedComponentNames,
