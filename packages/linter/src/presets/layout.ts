@@ -56,4 +56,8 @@ export const VENDORED_KEPT_RULES = [
   "@typescript-eslint/no-unused-vars",
   "shadcn/no-unknown-classes",
   "tstr/module-boundaries",
+  "eqeqeq",
+  "react/button-has-type",
+  "@eslint-react/dom-no-missing-button-type",
+  "tstr/no-side-effect-imports",
 ];

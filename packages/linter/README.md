@@ -209,7 +209,7 @@ extends: [structure({ layout }), components({ layout }), designSystem({ layout }
 
 ### Vendored code
 
-`vendored(layout, presets)` turns off the rules of `presets` in the layout's `vendored` files, so generated code keeps its own style while the presets you leave out still check it. Rules that catch bugs stay on: `no-unused-vars`, `shadcn/no-unknown-classes` and `module-boundaries`:
+`vendored(layout, presets)` turns off the rules of `presets` in the layout's `vendored` files, so generated code keeps its own style while the presets you leave out still check it. Rules that catch bugs stay on: `no-unused-vars`, `shadcn/no-unknown-classes`, `module-boundaries`, `eqeqeq`, the button type rule and `no-side-effect-imports`. `tstr()` relaxes `explicit-behavior` this way too, so vendored lists can key by index:
 
 ```ts
 // oxlint.config.ts

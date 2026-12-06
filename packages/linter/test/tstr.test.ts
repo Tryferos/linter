@@ -43,6 +43,14 @@ describe("oxlint tstr", () => {
     expect(vendoredOverride(config)?.rules).toMatchObject({ "jsx-a11y/anchor-has-content": "off" });
   });
 
+  it("allows index keys in vendored files but keeps explicit-behavior bug rules", () => {
+    const rules = vendoredOverride(oxlintTstr({ cwd: project("next-shadcn") }))?.rules ?? {};
+    expect(rules).toHaveProperty("react/no-array-index-key", "off");
+    expect(rules).not.toHaveProperty("eqeqeq");
+    expect(rules).not.toHaveProperty("react/button-has-type");
+    expect(rules).not.toHaveProperty("tstr/no-side-effect-imports");
+  });
+
   it("leaves out presets whose packages a Vite project lacks", () => {
     const config = oxlintTstr({ cwd: project("vite-react") });
     expect(config.plugins).not.toContain("nextjs");

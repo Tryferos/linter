@@ -88,6 +88,7 @@ export const PRESET_ORDER: PresetName[] = [
 
 /** Presets whose rules are about style, so they are turned off in vendored files. */
 export const VENDORED_PRESETS: PresetName[] = [
+  "explicitBehavior",
   "strictTypes",
   "types",
   "naming",
