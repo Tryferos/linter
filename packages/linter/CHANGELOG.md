@@ -1,5 +1,13 @@
 # @tstr/linter
 
+## 0.14.0
+
+### Minor Changes
+
+- [`b489ec7`](https://github.com/Tryferos/linter/commit/b489ec7bd9cc871674b334c0968f5195c42515bf) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `cognitive-complexity` and use it in the `modular-code` preset instead of `sonarjs/cognitive-complexity`. It counts the same way, except that the cases of a `switch` add no nesting, so an `if` inside a case costs 1.
+
+- [`99dceed`](https://github.com/Tryferos/linter/commit/99dceed527caa4ceee114b5b34e13f475e6a4728) Thanks [@Tryferos](https://github.com/Tryferos)! - Drop `eslint-plugin-sonarjs`: `modular-code` now needs no extra package and is always on in ESLint too.
+
 ## 0.13.0
 
 ### Minor Changes
