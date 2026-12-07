@@ -2,7 +2,7 @@ import type { PresetRules } from "../utils/preset-rules.ts";
 
 export interface ModularCodeOptions {
   /**
-   * Cognitive complexity of a function. A `switch` counts as 1, however many cases it has.
+   * Cognitive complexity of a function. A `switch` counts as 1, and its cases add no nesting.
    * @default 10
    */
   maxComplexity?: number;
@@ -48,7 +48,7 @@ export function modularCodeRules({
   maxLinesPerFunction = 100,
 }: ModularCodeOptions = {}): PresetRules {
   return {
-    "sonarjs/cognitive-complexity": ["error", maxComplexity],
+    "tstr/cognitive-complexity": ["error", { max: maxComplexity }],
     "max-depth": ["error", maxDepth],
     "max-nested-callbacks": ["error", maxNestedCallbacks],
     "max-params": ["error", maxParams],

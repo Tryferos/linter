@@ -1,4 +1,5 @@
 import { classesToComponent } from "./classes-to-component/classes-to-component.ts";
+import { cognitiveComplexity } from "./cognitive-complexity/cognitive-complexity.ts";
 import { concernFolderSize } from "./concern-folder-size/concern-folder-size.ts";
 import { fileKindPlacement } from "./file-kind-placement/file-kind-placement.ts";
 import { iconButtonTooltip } from "./icon-button-tooltip/icon-button-tooltip.ts";
@@ -35,6 +36,7 @@ import { typePlacement } from "./type-placement/type-placement.ts";
 
 export const rules = {
   "classes-to-component": classesToComponent,
+  "cognitive-complexity": cognitiveComplexity,
   "concern-folder-size": concernFolderSize,
   "file-kind-placement": fileKindPlacement,
   "icon-button-tooltip": iconButtonTooltip,

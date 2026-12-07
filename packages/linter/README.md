@@ -95,7 +95,7 @@ These presets mostly configure built-in and third-party rules:
 | `strict-types` | typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked` rules, no unsafe type assertions, no `void` expressions, `import type` for type-only imports, exhaustive `switch` over unions, a compare function in sorts, booleans in conditions | `oxlint-tsgolint` | `typescript-eslint` |
 | `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports`, no array index as `key` | none | `@eslint-react/eslint-plugin` |
 | `modern-syntax` | property shorthand, `replaceAll`, `Set` for membership checks, `no-accumulating-spread` | none | `eslint-plugin-unicorn` |
-| `modular-code` | limits on cognitive complexity (10, a `switch` counts as 1), nesting (3), parameters (3), file length (300) and function length (100), no nested ternaries, `no-else-after-guard`, no parameter reassignment | `eslint-plugin-sonarjs` | `eslint-plugin-sonarjs` |
+| `modular-code` | limits on cognitive complexity (10, `cognitive-complexity`: a `switch` counts as 1 and its cases add no nesting), nesting (3), parameters (3), file length (300) and function length (100), no nested ternaries, `no-else-after-guard`, no parameter reassignment | `eslint-plugin-sonarjs` | `eslint-plugin-sonarjs` |
 | `named-values` | no magic numbers except `0`, `1` and `-1`, `no-literal-comparison` | none | `typescript-eslint` |
 | `react-compiler` | no `useMemo`, `useCallback` or `memo` imports from React | none | none |
 | `react-effects` | every rule of [`eslint-plugin-react-you-might-not-need-an-effect`](https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect), `set-state-in-effect`, `exhaustive-deps`, `no-restricted-effect-calls` | `eslint-plugin-react-you-might-not-need-an-effect` | `eslint-plugin-react-you-might-not-need-an-effect`, `eslint-plugin-react-hooks` |
@@ -261,6 +261,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 
 | Rule | Description | oxlint | ESLint |
 | ---- | ----------- | :----: | :----: |
+| [`cognitive-complexity`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/cognitive-complexity/cognitive-complexity.md) | Limit the cognitive complexity of each function; a `switch` counts as 1 and its cases add no nesting | ✅ | ✅ |
 | [`classes-to-component`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/classes-to-component/classes-to-component.md) | Disallow classes a design system component replaces, like `overflow-auto` for the scroll area | ✅ | ✅ |
 | [`concern-folder-size`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/concern-folder-size/concern-folder-size.md) | Require at least two files in a concern folder | ✅ | ✅ |
 | [`file-kind-placement`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/file-kind-placement/file-kind-placement.md) | Keep components, hooks, functions and values in the folder of their kind | ✅ | ✅ |
