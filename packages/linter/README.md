@@ -43,7 +43,7 @@ A preset with extra packages is on only when the project depends on them:
 | `designSystem` | `tailwindcss`, plus `@shadcn/lint` for its shadcn rules | same |
 | `reactCompiler` | `babel-plugin-react-compiler` | `babel-plugin-react-compiler` |
 | `reactEffects` | `react`, `eslint-plugin-react-you-might-not-need-an-effect` | `react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-you-might-not-need-an-effect` |
-| `explicitBehavior`, `modernSyntax`, `modularCode`, `namedValues` | nothing | their plugin from the tables below |
+| `explicitBehavior`, `modernSyntax`, `namedValues` | nothing | their plugin from the tables below |
 
 `designSystem` without `@shadcn/lint` keeps its own rules (`classes-to-component`, `icon-button-tooltip`, `icon-size-classes`); pass `designSystem: { shadcn: true }` or `false` to decide yourself. The other presets are always on. Vendored files keep only the rules that catch bugs, and in oxlint also skip the category rules that shadcn components break on purpose, like `jsx-a11y/click-events-have-key-events`.
 
@@ -95,7 +95,7 @@ These presets mostly configure built-in and third-party rules:
 | `strict-types` | typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked` rules, no unsafe type assertions, no `void` expressions, `import type` for type-only imports, exhaustive `switch` over unions, a compare function in sorts, booleans in conditions | `oxlint-tsgolint` | `typescript-eslint` |
 | `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports`, no array index as `key` | none | `@eslint-react/eslint-plugin` |
 | `modern-syntax` | property shorthand, `replaceAll`, `Set` for membership checks, `no-accumulating-spread` | none | `eslint-plugin-unicorn` |
-| `modular-code` | limits on cognitive complexity (10, `cognitive-complexity`: a `switch` counts as 1 and its cases add no nesting), nesting (3), parameters (3), file length (300) and function length (100), no nested ternaries, `no-else-after-guard`, no parameter reassignment | `eslint-plugin-sonarjs` | `eslint-plugin-sonarjs` |
+| `modular-code` | limits on cognitive complexity (10, `cognitive-complexity`: a `switch` counts as 1 and its cases add no nesting), nesting (3), parameters (3), file length (300) and function length (100), no nested ternaries, `no-else-after-guard`, no parameter reassignment | none | none |
 | `named-values` | no magic numbers except `0`, `1` and `-1`, `no-literal-comparison` | none | `typescript-eslint` |
 | `react-compiler` | no `useMemo`, `useCallback` or `memo` imports from React | none | none |
 | `react-effects` | every rule of [`eslint-plugin-react-you-might-not-need-an-effect`](https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect), `set-state-in-effect`, `exhaustive-deps`, `no-restricted-effect-calls` | `eslint-plugin-react-you-might-not-need-an-effect` | `eslint-plugin-react-you-might-not-need-an-effect`, `eslint-plugin-react-hooks` |

@@ -38,7 +38,7 @@ export type PresetOptions = {
   explicitBehavior?: boolean | ExplicitBehaviorOptions;
   /** Always on in oxlint. In ESLint, on when the project depends on `eslint-plugin-unicorn`. */
   modernSyntax?: boolean;
-  /** Always on in oxlint. In ESLint, on when the project depends on `eslint-plugin-sonarjs`. */
+  /** Always on. */
   modularCode?: boolean | ModularCodeOptions;
   /** Always on in oxlint. In ESLint, on when the project depends on `typescript-eslint`. */
   namedValues?: boolean | NamedValuesOptions;
@@ -115,7 +115,6 @@ const PRESET_DEPENDENCIES: Record<Linter, Partial<Record<PresetName, string[]>>>
     designSystem: ["tailwindcss"],
     explicitBehavior: ["@eslint-react/eslint-plugin"],
     modernSyntax: ["eslint-plugin-unicorn"],
-    modularCode: ["eslint-plugin-sonarjs"],
     namedValues: ["typescript-eslint"],
     reactCompiler: ["babel-plugin-react-compiler"],
     reactEffects: ["react", "eslint-plugin-react-hooks", "eslint-plugin-react-you-might-not-need-an-effect"],

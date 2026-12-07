@@ -132,10 +132,17 @@ describe("ESLint tstr", () => {
   it("turns on only the presets whose plugins the project declares", async () => {
     const names = (await eslintTstr({ cwd: project("next-shadcn") })).map(({ name }) => name);
     expect(names).toEqual(
-      expect.arrayContaining(["tstr/ignores", "tstr/types", "tstr/design-system", "tstr/react-compiler", "tstr/vendored"]),
+      expect.arrayContaining([
+        "tstr/ignores",
+        "tstr/types",
+        "tstr/design-system",
+        "tstr/react-compiler",
+        "tstr/modular-code",
+        "tstr/vendored",
+      ]),
     );
     expect(names).not.toContain("tstr/components");
-    expect(names).not.toContain("tstr/modular-code");
+    expect(names).not.toContain("tstr/modern-syntax");
   });
 
   it("lints an example project", async () => {
