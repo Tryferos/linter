@@ -1,5 +1,11 @@
 # @tstr/linter
 
+## 0.13.0
+
+### Minor Changes
+
+- [`00e03f3`](https://github.com/Tryferos/linter/commit/00e03f3a27593535694a6772c330bfd740af028b) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `type-placement` to the `structure` preset: types live in files of a `types/` folder, and `.tsx` files declare only the props type of each of their components.
+
 ## 0.12.0
 
 ### Minor Changes
