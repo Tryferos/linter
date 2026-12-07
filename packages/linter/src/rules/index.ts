@@ -31,6 +31,7 @@ import { propsAboveComponent } from "./props-above-component/props-above-compone
 import { rootConfigWithoutRules } from "./root-config-without-rules/root-config-without-rules.ts";
 import { sharedComponentNames } from "./shared-component-names/shared-component-names.ts";
 import { singleUseFileGrouping } from "./single-use-file-grouping/single-use-file-grouping.ts";
+import { typePlacement } from "./type-placement/type-placement.ts";
 
 export const rules = {
   "classes-to-component": classesToComponent,
@@ -66,4 +67,5 @@ export const rules = {
   "root-config-without-rules": rootConfigWithoutRules,
   "shared-component-names": sharedComponentNames,
   "single-use-file-grouping": singleUseFileGrouping,
+  "type-placement": typePlacement,
 };

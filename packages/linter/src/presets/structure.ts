@@ -6,6 +6,7 @@ import type { NoBarrelFileOptions } from "../rules/no-barrel-file/no-barrel-file
 import type { KindFileNamesOptions } from "../rules/kind-file-names/kind-file-names.ts";
 import type { ModuleBoundariesOptions } from "../rules/module-boundaries/module-boundaries.ts";
 import type { SharedComponentNamesOptions } from "../rules/shared-component-names/shared-component-names.ts";
+import type { TypePlacementOptions } from "../rules/type-placement/type-placement.ts";
 import type { SingleUseFileGroupingOptions } from "../rules/single-use-file-grouping/single-use-file-grouping.ts";
 import { type PresetRules, withLayoutOptions } from "../utils/preset-rules.ts";
 import type { Layout } from "./layout.ts";
@@ -24,10 +25,11 @@ export interface StructureOptions {
   "no-import-cycle"?: NoImportCycleOptions;
   "shared-component-names"?: SharedComponentNamesOptions;
   "single-use-file-grouping"?: SingleUseFileGroupingOptions;
+  "type-placement"?: TypePlacementOptions;
 }
 
 /**
- * WHAT: Requires code to live in the folder of its kind, files in kind folders to follow their name patterns, files with one concern to share a folder, shared
+ * WHAT: Requires code to live in the folder of its kind, types to live in `types/` folders, files in kind folders to follow their name patterns, files with one concern to share a folder, shared
  * components to be marked in their file name, imports to respect layers and feature entries and never lead back,
  * re-exports to stay in feature entries, and exports to be named.
  *
@@ -55,5 +57,6 @@ export function structureRules({ layout = {}, ...options }: StructureOptions = {
       { sourceRoot, aliases, kindFolders, ignoredFolders: vendored },
       options["single-use-file-grouping"],
     ),
+    "tstr/type-placement": withLayoutOptions({ sourceRoot, ignoredFolders: vendored }, options["type-placement"]),
   };
 }
