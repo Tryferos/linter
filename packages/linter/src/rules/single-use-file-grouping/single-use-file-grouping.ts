@@ -1,8 +1,16 @@
-import { basename, dirname, resolve } from "node:path";
+import { readdirSync } from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
 import { createRule } from "../../utils/create-rule.ts";
 import { DEFAULT_IGNORED_FOLDERS, foldersSchema, isInFolder } from "../../utils/folders.ts";
 import { type Aliases, aliasesSchema, getImporters } from "../../utils/importers.ts";
-import { DEFAULT_KIND_FOLDERS, DEFAULT_SOURCE_ROOT, getSourcePath, sourceRootSchema, stripExtensions } from "../../utils/source-files.ts";
+import {
+  DEFAULT_KIND_FOLDERS,
+  DEFAULT_SOURCE_ROOT,
+  getSourcePath,
+  isTestFile,
+  sourceRootSchema,
+  stripExtensions,
+} from "../../utils/source-files.ts";
 
 export type SingleUseFileGroupingOptions = {
   /**
@@ -83,7 +91,15 @@ export const singleUseFileGrouping = createRule<Options, MessageIds>({
     if (importers === null) return {};
     const [owner, ...otherImporters] = importers;
     if (owner === undefined || otherImporters.length > 0) return {};
-    if (dirname(owner) !== dirname(resolve(cwd, filename))) return {};
+    const kindFolder = dirname(owner);
+    if (kindFolder !== dirname(resolve(cwd, filename))) return {};
+    const staysInKindFolder = (name: string) => {
+      const path = join(kindFolder, name);
+      if (isTestFile(name) || path === owner) return false;
+      const pathImporters = getImporters({ cwd, filename: path, sourceRoot, aliases });
+      return pathImporters?.length !== 1 || pathImporters[0] !== owner;
+    };
+    if (!readdirSync(kindFolder).some(staysInKindFolder)) return {};
     return {
       Program(node) {
         context.report({

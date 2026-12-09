@@ -31,6 +31,16 @@ components/
     Logo.tsx
 ```
 
+When every other file in the kind folder would move along, the rule stays silent: a folder holding only `header/` groups nothing.
+
+```text
+features/trip/
+  index.tsx        imports TripList
+  components/
+    TripList.tsx   imports TripItem
+    TripItem.tsx   used only by TripList
+```
+
 ## Options
 
 ```ts

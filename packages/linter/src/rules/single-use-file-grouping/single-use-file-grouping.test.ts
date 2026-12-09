@@ -22,6 +22,7 @@ const cases: RuleCasesFor<typeof singleUseFileGrouping> = {
     { filename: fixtureFile("components/Logo.tsx"), code, options: [{ sourceRoot, ignoredFolders: ["components"] }] },
     { filename: fixtureFile("components/Badge.shared.tsx"), code, options: [{ sourceRoot, aliases: { "~/": sourceRoot } }] },
     { filename: fixtureFile("components/missing.tsx"), code, options: [{ sourceRoot }] },
+    { filename: fixtureFile("features/trip/components/TripItem.tsx"), code, options: [{ sourceRoot }] },
   ],
   invalid: [
     {
@@ -48,6 +49,18 @@ const cases: RuleCasesFor<typeof singleUseFileGrouping> = {
       code,
       options: [{ sourceRoot }],
       errors: [groupWithHeader("Badge.shared.tsx")],
+    },
+    {
+      filename: fixtureFile("features/plan/components/PlanItem.tsx"),
+      code,
+      options: [{ sourceRoot }],
+      errors: [{ messageId: "groupWithOwner", data: { file: "PlanItem.tsx", owner: "PlanList.tsx", kind: "components", folder: "plan-list" } }],
+    },
+    {
+      filename: fixtureFile("features/route/components/RoutePin.tsx"),
+      code,
+      options: [{ sourceRoot }],
+      errors: [{ messageId: "groupWithOwner", data: { file: "RoutePin.tsx", owner: "RouteMap.tsx", kind: "components", folder: "route-map" } }],
     },
   ],
 };
