@@ -45,6 +45,20 @@ function toFolderName(file: string): string {
     .toLowerCase();
 }
 
+/** The root and every entry that is imported, only from inside the group. */
+function collectGroup(root: string, entries: string[], importersOf: (path: string) => string[] | null): Set<string> {
+  const group = new Set([root]);
+  let size = 0;
+  while (group.size > size) {
+    size = group.size;
+    for (const entry of entries) {
+      const importers = importersOf(entry);
+      if (importers !== null && importers.length > 0 && importers.every((importer) => group.has(importer))) group.add(entry);
+    }
+  }
+  return group;
+}
+
 export const singleUseFileGrouping = createRule<Options, MessageIds>({
   name: "single-use-file-grouping",
   meta: {
@@ -93,13 +107,12 @@ export const singleUseFileGrouping = createRule<Options, MessageIds>({
     if (owner === undefined || otherImporters.length > 0) return {};
     const kindFolder = dirname(owner);
     if (kindFolder !== dirname(resolve(cwd, filename))) return {};
-    const staysInKindFolder = (name: string) => {
-      const path = join(kindFolder, name);
-      if (isTestFile(name) || path === owner) return false;
-      const pathImporters = getImporters({ cwd, filename: path, sourceRoot, aliases });
-      return pathImporters?.length !== 1 || pathImporters[0] !== owner;
-    };
-    if (!readdirSync(kindFolder).some(staysInKindFolder)) return {};
+    const entries = readdirSync(kindFolder)
+      .filter((name) => !isTestFile(name))
+      .map((name) => join(kindFolder, name));
+    const importersOf = (path: string) => getImporters({ cwd, filename: path, sourceRoot, aliases });
+    const isOneConcern = entries.some((root) => collectGroup(root, entries, importersOf).size === entries.length);
+    if (isOneConcern) return {};
     return {
       Program(node) {
         context.report({

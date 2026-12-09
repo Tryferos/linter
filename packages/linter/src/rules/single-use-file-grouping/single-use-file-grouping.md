@@ -31,14 +31,15 @@ components/
     Logo.tsx
 ```
 
-When every other file in the kind folder would move along, the rule stays silent: a folder holding only `header/` groups nothing.
+When the whole kind folder would move along, the rule stays silent: a folder holding only `trip-list/` groups nothing. That holds for chains too, where each file is used only by files of the same tree.
 
 ```text
 features/trip/
-  index.tsx        imports TripList
+  index.tsx         imports TripList
   components/
-    TripList.tsx   imports TripItem
-    TripItem.tsx   used only by TripList
+    TripList.tsx    imports TripItem
+    TripItem.tsx    used only by TripList, imports TripBadge
+    TripBadge.tsx   used only by TripItem
 ```
 
 ## Options

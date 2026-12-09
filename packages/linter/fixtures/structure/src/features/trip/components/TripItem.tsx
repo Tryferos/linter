@@ -1,3 +1,5 @@
+import { TripBadge } from "./TripBadge";
+
 export function TripItem() {
-  return <li />;
+  return <TripBadge />;
 }
