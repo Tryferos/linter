@@ -1,5 +1,15 @@
 # @tstr/linter
 
+## 0.15.0
+
+### Minor Changes
+
+- [`9850480`](https://github.com/Tryferos/linter/commit/9850480e08351f0439d653758415f0665496679f) Thanks [@Tryferos](https://github.com/Tryferos)! - `concern-folder-size` reports a concern folder that is the only entry in its kind folder, like `components/trip-list/` with nothing beside it.
+
+### Patch Changes
+
+- [`6571b6d`](https://github.com/Tryferos/linter/commit/6571b6d70f13130b2edf8abcebf8d3dca5f3d55a) Thanks [@Tryferos](https://github.com/Tryferos)! - `single-use-file-grouping` no longer asks to group files when every other file in the kind folder would move too, which left `components/` holding a single folder.
+
 ## 0.14.0
 
 ### Minor Changes
