@@ -263,7 +263,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | ---- | ----------- | :----: | :----: |
 | [`cognitive-complexity`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/cognitive-complexity/cognitive-complexity.md) | Limit the cognitive complexity of each function; a `switch` counts as 1 and its cases add no nesting | ✅ | ✅ |
 | [`classes-to-component`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/classes-to-component/classes-to-component.md) | Disallow classes a design system component replaces, like `overflow-auto` for the scroll area | ✅ | ✅ |
-| [`concern-folder-size`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/concern-folder-size/concern-folder-size.md) | Require at least two files in a concern folder | ✅ | ✅ |
+| [`concern-folder-size`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/concern-folder-size/concern-folder-size.md) | Require at least two files and a sibling for a concern folder | ✅ | ✅ |
 | [`file-kind-placement`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/file-kind-placement/file-kind-placement.md) | Keep components, hooks, functions and values in the folder of their kind | ✅ | ✅ |
 | [`icon-button-tooltip`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/icon-button-tooltip/icon-button-tooltip.md) | Require a tooltip on buttons that show an icon without text | ✅ | ✅ |
 | [`icon-size-classes`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/icon-size-classes/icon-size-classes.md) | Disallow the `size` prop on icons; use a `size-*` class | ✅ | ✅ |

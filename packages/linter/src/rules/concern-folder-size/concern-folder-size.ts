@@ -26,10 +26,14 @@ export type ConcernFolderSizeOptions = {
 };
 
 type Options = [ConcernFolderSizeOptions];
-type MessageIds = "tooFew";
+type MessageIds = "tooFew" | "onlyFolder";
 
 function countFiles(folder: string): number {
   return readdirSync(folder, { withFileTypes: true }).filter((entry) => entry.isFile() && !isTestFile(entry.name)).length;
+}
+
+function isOnlyEntry(folder: string): boolean {
+  return readdirSync(dirname(folder)).filter((name) => !isTestFile(name)).length === 1;
 }
 
 export const concernFolderSize = createRule<Options, MessageIds>({
@@ -38,11 +42,13 @@ export const concernFolderSize = createRule<Options, MessageIds>({
     type: "suggestion",
     docs: {
       category: "structure",
-      description: "Require a concern folder inside a kind folder, such as `components/header/`, to hold at least two files.",
+      description:
+        "Require a concern folder inside a kind folder, such as `components/header/`, to hold at least two files and to have siblings.",
     },
     messages: {
       tooFew:
         "The concern folder `{{folder}}/` holds one file. Move it back to `{{kind}}/`, or add the files that share its concern.",
+      onlyFolder: "`{{folder}}/` is the only entry in `{{kind}}/`, so it groups nothing. Move its files up into `{{kind}}/`.",
     },
     schema: [
       {
@@ -61,10 +67,13 @@ export const concernFolderSize = createRule<Options, MessageIds>({
     const kind = basename(dirname(dirname(sourcePath)));
     if (kindFolders.includes(folder) || !kindFolders.includes(kind)) return {};
     const folderPath = dirname(resolve(cwd, filename));
-    if (!existsSync(folderPath) || countFiles(folderPath) >= MIN_FILES) return {};
+    if (!existsSync(folderPath)) return {};
+    const messageIds: MessageIds[] = [];
+    if (countFiles(folderPath) < MIN_FILES) messageIds.push("tooFew");
+    if (isOnlyEntry(folderPath)) messageIds.push("onlyFolder");
     return {
       Program(node) {
-        context.report({ node, messageId: "tooFew", data: { folder, kind } });
+        for (const messageId of messageIds) context.report({ node, messageId, data: { folder, kind } });
       },
     };
   },

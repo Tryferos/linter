@@ -46,7 +46,7 @@ The [package README](packages/linter/README.md) covers the presets, options, lay
 | `components` | [`props-above-component`](packages/linter/src/rules/props-above-component/props-above-component.md) | Destructure component props, with their named type directly above |
 | `models` | [`model-namespace-import`](packages/linter/src/rules/model-namespace-import/model-namespace-import.md) | Import and use models as a namespace named after the file |
 | `models` | [`no-model-classes`](packages/linter/src/rules/no-model-classes/no-model-classes.md) | Disallow classes in model files; write plain functions |
-| `structure` | [`concern-folder-size`](packages/linter/src/rules/concern-folder-size/concern-folder-size.md) | Require at least two files in a concern folder |
+| `structure` | [`concern-folder-size`](packages/linter/src/rules/concern-folder-size/concern-folder-size.md) | Require at least two files and a sibling for a concern folder |
 | `structure` | [`file-kind-placement`](packages/linter/src/rules/file-kind-placement/file-kind-placement.md) | Keep components, hooks, functions and values in the folder of their kind |
 | `structure` | [`module-boundaries`](packages/linter/src/rules/module-boundaries/module-boundaries.md) | Let each layer import only itself and lower layers, and features only through their entry |
 | `structure` | [`shared-component-names`](packages/linter/src/rules/shared-component-names/shared-component-names.md) | Require `.shared.tsx` on components used by two or more files |

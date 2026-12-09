@@ -1,6 +1,6 @@
 # `tstr/concern-folder-size`
 
-Require a concern folder inside a kind folder, such as `components/header/`, to hold at least two files.
+Require a concern folder inside a kind folder, such as `components/header/`, to hold at least two files and to have siblings.
 
 | Linter | Supported |
 | ------ | --------- |
@@ -10,7 +10,7 @@ Require a concern folder inside a kind folder, such as `components/header/`, to 
 
 ## Why
 
-A subfolder groups files that belong together. With one file in it, there is nothing to group: it only adds a level to every path.
+A subfolder groups files that belong together. With one file in it, or as the only entry in its kind folder, there is nothing to group: it only adds a level to every path.
 
 ## ❌ Incorrect
 
@@ -18,6 +18,13 @@ A subfolder groups files that belong together. With one file in it, there is not
 components/
   load/
     Spinner.tsx
+```
+
+```text
+components/
+  trip-list/
+    TripList.tsx
+    TripItem.tsx
 ```
 
 ## ✅ Correct

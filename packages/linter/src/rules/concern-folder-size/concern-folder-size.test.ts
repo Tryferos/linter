@@ -15,6 +15,7 @@ const cases: RuleCasesFor<typeof concernFolderSize> = {
     { filename: fixtureFile("components/load/Spinner.tsx"), code, options: [{ sourceRoot, kindFolders: ["hooks"] }] },
     { filename: fixtureFile("components/missing/File.tsx"), code, options: [{ sourceRoot }] },
     { filename: fixtureFile("components/load/Spinner.tsx"), code, options: [{ sourceRoot: fixtureFile("app") }] },
+    { filename: fixtureFile("features/route/components/pins/Pin.tsx"), code, options: [{ sourceRoot }] },
   ],
   invalid: [
     {
@@ -28,6 +29,12 @@ const cases: RuleCasesFor<typeof concernFolderSize> = {
       code,
       options: [{ sourceRoot, kindFolders: ["components"] }],
       errors: [{ messageId: "tooFew", data: { folder: "load", kind: "components" } }],
+    },
+    {
+      filename: fixtureFile("features/stay/components/stay-list/StayList.tsx"),
+      code,
+      options: [{ sourceRoot }],
+      errors: [{ messageId: "onlyFolder", data: { folder: "stay-list", kind: "components" }, ...at(1, 1, 1, 24) }],
     },
   ],
 };
