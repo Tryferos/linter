@@ -1,5 +1,11 @@
 # @tstr/linter
 
+## 0.15.1
+
+### Patch Changes
+
+- [`12df363`](https://github.com/Tryferos/linter/commit/12df363c9cf814728d1dc2341c0f7c1c2a296d0c) Thanks [@Tryferos](https://github.com/Tryferos)! - `single-use-file-grouping` stays silent when the whole kind folder is one chain of files used only by each other, like `AgentChat` → `ChatThread` → `ChatMessage`.
+
 ## 0.15.0
 
 ### Minor Changes
