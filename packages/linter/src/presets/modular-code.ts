@@ -18,7 +18,7 @@ export interface ModularCodeOptions {
   maxNestedCallbacks?: number;
   /**
    * Parameters of a function.
-   * @default 3
+   * @default 4
    */
   maxParams?: number;
   /**
@@ -43,7 +43,7 @@ export function modularCodeRules({
   maxComplexity = 10,
   maxDepth = 3,
   maxNestedCallbacks = 3,
-  maxParams = 3,
+  maxParams = 4,
   maxLinesPerFile = 300,
   maxLinesPerFunction = 100,
 }: ModularCodeOptions = {}): PresetRules {

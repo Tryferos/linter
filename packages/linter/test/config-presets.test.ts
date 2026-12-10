@@ -133,7 +133,7 @@ const presetCases: PresetCase[] = [
     oxlint: oxlintModularCode(),
     eslint: eslintModularCode(),
     code: `
-      export function nested(a: boolean, b: boolean, c: boolean, d: boolean) {
+      export function nested(a: boolean, b: boolean, c: boolean, d: boolean, e: boolean) {
         if (a) { if (b) { if (c) { if (d) { return a ? 1 : b ? 2 : 3; } } } }
         return 0;
       }
@@ -187,10 +187,10 @@ const presetCases: PresetCase[] = [
   },
   {
     name: "modular-code with options",
-    oxlint: oxlintModularCode({ maxParams: 4 }),
-    eslint: eslintModularCode({ maxParams: 4 }),
+    oxlint: oxlintModularCode({ maxParams: 5 }),
+    eslint: eslintModularCode({ maxParams: 5 }),
     code: `
-      export const four = (a: number, b: number, c: number, d: number) => [a, b, c, d];
+      export const five = (a: number, b: number, c: number, d: number, e: number) => [a, b, c, d, e];
       export const nested = (a: boolean, b: boolean) => (a ? 1 : b ? 2 : 3);
     `,
     oxlintRules: ["eslint(no-nested-ternary)"],
