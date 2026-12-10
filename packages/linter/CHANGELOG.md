@@ -1,5 +1,29 @@
 # @tstr/linter
 
+## 0.16.0
+
+### Minor Changes
+
+- [`6e57548`](https://github.com/Tryferos/linter/commit/6e575489c525747cce7ffa375fcdb395716b9a7b) Thanks [@Tryferos](https://github.com/Tryferos)! - ESLint `tstr()` adds `eslint-config-next/core-web-vitals` before the presets when the project depends on `eslint-config-next`. `next: false` leaves it out. Plugins that both load, like `react-hooks`, share one instance, so ESLint no longer fails with "Cannot redefine plugin".
+
+- [`e5ab4b5`](https://github.com/Tryferos/linter/commit/e5ab4b50945abf35fb9441c2e9f58d5b5b0db318) Thanks [@Tryferos](https://github.com/Tryferos)! - `identifier-casing` takes a casing per kind of name: `globalConstant`, `localConstant`, `variable`, `function`, `object`, `class`, `interface`, `typeAlias`, `enum` and `typeParameter`, each a list of `camelCase`, `PascalCase`, `UPPER_CASE` or `snake_case`. Defaults are unchanged. The `naming` preset passes them on, like `naming({ "identifier-casing": { globalConstant: ["UPPER_CASE"] } })`.
+
+- [`a35b650`](https://github.com/Tryferos/linter/commit/a35b6500ebe93f2ec328d47a9fd89014adbec156) Thanks [@Tryferos](https://github.com/Tryferos)! - `modular-code` allows 4 parameters per function by default, up from 3.
+
+- [`d315497`](https://github.com/Tryferos/linter/commit/d3154977ec28f032d9dd317785b56adc6e3800d8) Thanks [@Tryferos](https://github.com/Tryferos)! - ESLint `tstr()` reports no warnings from `eslint-config-next`: its warnings become errors, with their options kept. Rules that report code the React Compiler skips, or that TypeScript and React 19 make moot, are off.
+
+- [`8fab925`](https://github.com/Tryferos/linter/commit/8fab9258f6c5bb4e6c4bfec433cc8193bebefb46) Thanks [@Tryferos](https://github.com/Tryferos)! - ESLint `tstr()` turns off `eslint-config-next`'s `jsx-a11y` and style rules, like `@next/next/no-img-element`, in vendored files. Its bug rules, like `react/jsx-key` and `react-hooks/rules-of-hooks`, stay on.
+
+- [`a4f83ae`](https://github.com/Tryferos/linter/commit/a4f83ae55b1b2c63d9e36d9e249ca07aa1ebc7e7) Thanks [@Tryferos](https://github.com/Tryferos)! - Breaking: `tstr/no-default-export` is now `tstr/no-anonymous-default-export`. Like `import/no-anonymous-default-export`, it allows named default exports and reports anonymous ones, with the same `allow*` options. ESLint `tstr()` turns Next's copy off while `structure` is on. The `framework` layout option now only affects `only-export-components`.
+
+- [`46c49ec`](https://github.com/Tryferos/linter/commit/46c49ec8053ab96dcace84e75bbd20955dfe8244) Thanks [@Tryferos](https://github.com/Tryferos)! - New `prefer-ui-primitives` rule in `design-system`. It reports HTML elements that a UI primitive replaces, like `<button>` when `components/ui` has `button.tsx` or `Button.tsx`. The primitive folders come from `layout.vendored`, and `primitives` maps elements to components.
+
+- [`a34df3d`](https://github.com/Tryferos/linter/commit/a34df3d023d211d94112a5287103be4c7b94381d) Thanks [@Tryferos](https://github.com/Tryferos)! - oxlint `tstr()` runs the `suspicious` category as errors instead of warnings. Pass `categories: { suspicious: "off" }` to skip it.
+
+- [`c0c2ff4`](https://github.com/Tryferos/linter/commit/c0c2ff49c26855ac866a45c45e58695e2e2379a2) Thanks [@Tryferos](https://github.com/Tryferos)! - `tstr()` reports unused disable directives as errors in oxlint and ESLint.
+
+- [`7ff8d34`](https://github.com/Tryferos/linter/commit/7ff8d342dfb3dfd97f57d802f00378c1cf98ebfb) Thanks [@Tryferos](https://github.com/Tryferos)! - `no-utility-types` bans only `Omit`, `Exclude` and `Extract` by default. `Partial`, `Required`, `Pick`, `Readonly` and `Record` are allowed unless listed in `banned`.
+
 ## 0.15.1
 
 ### Patch Changes
