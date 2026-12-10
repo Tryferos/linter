@@ -1,16 +1,85 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
 
-type Options = [];
-type MessageIds = "valueCasing" | "typeCasing";
+export type Casing = "camelCase" | "PascalCase" | "UPPER_CASE" | "snake_case";
 
-function hasUnderscore(name: string): boolean {
-  return name.includes("_");
-}
+const VALUE_CASINGS: Casing[] = ["camelCase", "PascalCase"];
+const TYPE_CASINGS: Casing[] = ["PascalCase"];
 
-function isPascalCase(name: string): boolean {
-  return name.startsWith(name.charAt(0).toUpperCase()) && !hasUnderscore(name);
-}
+export type IdentifierCasingOptions = {
+  /**
+   * `const` declared at the top of a module, like `const maxRetries = 3`.
+   * @default ["camelCase", "PascalCase"]
+   */
+  globalConstant?: Casing[];
+  /**
+   * `const` declared inside a function or block.
+   * @default ["camelCase", "PascalCase"]
+   */
+  localConstant?: Casing[];
+  /**
+   * `let` and `var`.
+   * @default ["camelCase", "PascalCase"]
+   */
+  variable?: Casing[];
+  /**
+   * Function declarations and expressions, and variables holding one.
+   * @default ["camelCase", "PascalCase"]
+   */
+  function?: Casing[];
+  /**
+   * Variables holding an object literal, like `const Duration = { Fast: 150 } as const`.
+   * @default ["camelCase", "PascalCase"]
+   */
+  object?: Casing[];
+  /** @default ["PascalCase"] */
+  class?: Casing[];
+  /** @default ["PascalCase"] */
+  interface?: Casing[];
+  /** @default ["PascalCase"] */
+  typeAlias?: Casing[];
+  /** @default ["PascalCase"] */
+  enum?: Casing[];
+  /** @default ["PascalCase"] */
+  typeParameter?: Casing[];
+};
+
+type Kind = keyof IdentifierCasingOptions;
+type Options = [IdentifierCasingOptions];
+type MessageIds = "casing";
+
+const DEFAULT_CASINGS: Required<IdentifierCasingOptions> = {
+  globalConstant: VALUE_CASINGS,
+  localConstant: VALUE_CASINGS,
+  variable: VALUE_CASINGS,
+  function: VALUE_CASINGS,
+  object: VALUE_CASINGS,
+  class: TYPE_CASINGS,
+  interface: TYPE_CASINGS,
+  typeAlias: TYPE_CASINGS,
+  enum: TYPE_CASINGS,
+  typeParameter: TYPE_CASINGS,
+};
+
+const KIND_LABELS: Record<Kind, string> = {
+  globalConstant: "global constant",
+  localConstant: "local constant",
+  variable: "variable",
+  function: "function",
+  object: "object",
+  class: "class",
+  interface: "interface",
+  typeAlias: "type",
+  enum: "enum",
+  typeParameter: "type parameter",
+};
+
+const CASING_CHECKS: Record<Casing, (name: string) => boolean> = {
+  camelCase: (name) => !name.includes("_") && name.charAt(0) === name.charAt(0).toLowerCase(),
+  PascalCase: (name) => !name.includes("_") && name.charAt(0) === name.charAt(0).toUpperCase(),
+  UPPER_CASE: (name) => name === name.toUpperCase(),
+  snake_case: (name) => name === name.toLowerCase(),
+};
 
 function getBoundIdentifiers(pattern: TSESTree.Node | null): TSESTree.Identifier[] {
   switch (pattern?.type) {
@@ -31,62 +100,102 @@ function getBoundIdentifiers(pattern: TSESTree.Node | null): TSESTree.Identifier
   }
 }
 
+function unwrapTypeExpressions(node: TSESTree.Expression | null): TSESTree.Expression | null {
+  if (node?.type === AST_NODE_TYPES.TSAsExpression || node?.type === AST_NODE_TYPES.TSSatisfiesExpression) {
+    return unwrapTypeExpressions(node.expression);
+  }
+  return node;
+}
+
+function isModuleLevel(declaration: TSESTree.VariableDeclaration): boolean {
+  const { parent } = declaration;
+  if (parent.type === AST_NODE_TYPES.ExportNamedDeclaration) return parent.parent.type === AST_NODE_TYPES.Program;
+  return parent.type === AST_NODE_TYPES.Program;
+}
+
+function valueKind(declarator: TSESTree.VariableDeclarator): Kind {
+  const init = declarator.id.type === AST_NODE_TYPES.Identifier ? unwrapTypeExpressions(declarator.init) : null;
+  if (init?.type === AST_NODE_TYPES.ArrowFunctionExpression || init?.type === AST_NODE_TYPES.FunctionExpression) {
+    return "function";
+  }
+  if (init?.type === AST_NODE_TYPES.ObjectExpression) return "object";
+  const declaration = declarator.parent;
+  if (declaration.kind === "let" || declaration.kind === "var") return "variable";
+  return isModuleLevel(declaration) ? "globalConstant" : "localConstant";
+}
+
+const casingsSchema = {
+  type: "array",
+  items: { type: "string", enum: Object.keys(CASING_CHECKS) },
+  minItems: 1,
+  uniqueItems: true,
+} as const;
+
 export const identifierCasing = createRule<Options, MessageIds>({
   name: "identifier-casing",
   meta: {
     type: "suggestion",
     docs: {
       category: "naming",
-      description: "Require camelCase or PascalCase for values and functions, and PascalCase for types.",
+      description: "Require a chosen casing for each kind of declared name.",
     },
     messages: {
-      valueCasing: "Name `{{name}}` in camelCase or PascalCase, without underscores.",
-      typeCasing: "Name the type `{{name}}` in PascalCase.",
+      casing: "Name the {{kind}} `{{name}}` in {{casings}}.",
     },
-    schema: [],
+    schema: [
+      {
+        type: "object",
+        properties: Object.fromEntries(Object.keys(DEFAULT_CASINGS).map((kind) => [kind, casingsSchema])),
+        additionalProperties: false,
+      },
+    ],
   },
-  defaultOptions: [],
-  create(context) {
-    function checkValue(identifier: TSESTree.Identifier | null): void {
-      if (identifier === null || !hasUnderscore(identifier.name)) return;
-      context.report({ node: identifier, messageId: "valueCasing", data: { name: identifier.name } });
-    }
+  defaultOptions: [{}],
+  create(context, [options]) {
+    const casingsByKind = { ...DEFAULT_CASINGS, ...options };
 
-    function checkType(identifier: TSESTree.Identifier | null): void {
-      if (identifier === null || isPascalCase(identifier.name)) return;
-      context.report({ node: identifier, messageId: "typeCasing", data: { name: identifier.name } });
+    function check(kind: Kind, identifier: TSESTree.Identifier | null): void {
+      if (identifier === null) return;
+      const casings = casingsByKind[kind];
+      if (casings.some((casing) => CASING_CHECKS[casing](identifier.name))) return;
+      context.report({
+        node: identifier,
+        messageId: "casing",
+        data: { kind: KIND_LABELS[kind], name: identifier.name, casings: casings.join(" or ") },
+      });
     }
 
     return {
       VariableDeclarator(node) {
-        getBoundIdentifiers(node.id).forEach(checkValue);
+        const kind = valueKind(node);
+        getBoundIdentifiers(node.id).forEach((identifier) => check(kind, identifier));
       },
       FunctionDeclaration(node) {
-        checkValue(node.id);
+        check("function", node.id);
       },
       FunctionExpression(node) {
-        checkValue(node.id);
+        check("function", node.id);
       },
       TSDeclareFunction(node) {
-        checkValue(node.id);
+        check("function", node.id);
       },
       ClassDeclaration(node) {
-        checkType(node.id);
+        check("class", node.id);
       },
       ClassExpression(node) {
-        checkType(node.id);
+        check("class", node.id);
       },
       TSInterfaceDeclaration(node) {
-        checkType(node.id);
+        check("interface", node.id);
       },
       TSTypeAliasDeclaration(node) {
-        checkType(node.id);
+        check("typeAlias", node.id);
       },
       TSEnumDeclaration(node) {
-        checkType(node.id);
+        check("enum", node.id);
       },
       TSTypeParameter(node) {
-        checkType(node.name);
+        check("typeParameter", node.name);
       },
     };
   },

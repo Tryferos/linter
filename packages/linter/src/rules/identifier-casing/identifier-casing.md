@@ -1,6 +1,6 @@
 # `tstr/identifier-casing`
 
-Require camelCase or PascalCase for variables and functions, and PascalCase for types, interfaces, classes, enums and type parameters.
+Require a chosen casing for each kind of declared name. By default, values and functions use camelCase or PascalCase, and types, interfaces, classes, enums and type parameters use PascalCase.
 
 | Linter | Supported |
 | ------ | --------- |
@@ -36,4 +36,23 @@ Only declared names are checked. Property keys, parameters and imported names of
 
 ## Options
 
-None.
+Each kind takes the casings it allows. Kinds you leave out keep their default.
+
+| Kind | Names | Default |
+| ---- | ----- | ------- |
+| `globalConstant` | `const` at the top of a module | camelCase, PascalCase |
+| `localConstant` | `const` inside a function, block or namespace | camelCase, PascalCase |
+| `variable` | `let` and `var` | camelCase, PascalCase |
+| `function` | functions, and variables holding a function | camelCase, PascalCase |
+| `object` | variables holding an object literal | camelCase, PascalCase |
+| `class` | classes | PascalCase |
+| `interface` | interfaces | PascalCase |
+| `typeAlias` | `type` aliases | PascalCase |
+| `enum` | enums | PascalCase |
+| `typeParameter` | type parameters | PascalCase |
+
+Casings: `camelCase`, `PascalCase`, `UPPER_CASE`, `snake_case`. camelCase and PascalCase have no underscores. A destructured name takes the kind of its declaration, `const` or `let`, never `function` or `object`.
+
+```ts
+"tstr/identifier-casing": ["error", { globalConstant: ["camelCase", "UPPER_CASE"], function: ["camelCase"] }]
+```
