@@ -1,5 +1,11 @@
 # @tstr/linter
 
+## 0.16.1
+
+### Patch Changes
+
+- [`b133eb2`](https://github.com/Tryferos/linter/commit/b133eb249f5cfb19bb82137844561fab2a956231) Thanks [@Tryferos](https://github.com/Tryferos)! - `prefer-ui-primitives` allows an element passed to a prop, like `render={<button />}`, since it only picks what a primitive renders as.
+
 ## 0.16.0
 
 ### Minor Changes
