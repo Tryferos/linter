@@ -145,6 +145,28 @@ describe("ESLint tstr", () => {
     expect(names).not.toContain("tstr/modern-syntax");
   });
 
+  it("adds eslint-config-next before the presets when the project depends on it", async () => {
+    const names = (await eslintTstr({ cwd: project("next-shadcn") })).map(({ name }) => name);
+    expect(names.indexOf("next")).toBeLessThan(names.indexOf("tstr/types"));
+    expect(names).toContain("next/core-web-vitals");
+    const withoutNext = (await eslintTstr({ cwd: project("next-shadcn"), next: false })).map(({ name }) => name);
+    expect(withoutNext).not.toContain("next");
+  });
+
+  it("lints with eslint-config-next and presets that load the same plugins", async () => {
+    const config = await eslintTstr({ cwd: project("next-shadcn"), components: true, reactEffects: true });
+    const eslint = new ESLint({ cwd: project("next-shadcn"), overrideConfigFile: true, overrideConfig: config });
+    const [result] = await eslint.lintText(
+      `import { useEffect } from "react";
+      export function Photo() {
+        useEffect(() => {});
+        return <img src="/photo.png" alt="" />;
+      }`,
+      { filePath: "src/components/photo.tsx" },
+    );
+    expect(result?.messages.map(({ ruleId }) => ruleId)).toContain("@next/next/no-img-element");
+  });
+
   it("lints an example project", async () => {
     const config = await eslintTstr({
       cwd: project("next-shadcn"),

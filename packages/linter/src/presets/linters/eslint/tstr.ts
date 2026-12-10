@@ -1,4 +1,4 @@
-import type { Linter } from "eslint";
+import type { ESLint, Linter } from "eslint";
 import { TYPESCRIPT_FILES } from "../../strict-types.ts";
 import {
   type PresetContext,
@@ -14,6 +14,11 @@ import { vendored } from "./vendored.ts";
 export type { TstrOptions };
 
 export type EslintTstrOptions = TstrOptions & {
+  /**
+   * `eslint-config-next/core-web-vitals`, added before the presets so they win. On when the project depends on
+   * `eslint-config-next`.
+   */
+  next?: boolean;
   /** Your own configs, added after the presets so they win. */
   extends?: Linter.Config[];
 };
@@ -62,6 +67,24 @@ async function typescriptParser(): Promise<Linter.Config[]> {
   ];
 }
 
+async function nextConfigs(): Promise<Linter.Config[]> {
+  const { default: coreWebVitals } = await import("eslint-config-next/core-web-vitals");
+  return coreWebVitals;
+}
+
+/** ESLint refuses two plugins under one name, so every config uses the instance the presets loaded first. */
+function sharePlugins(configs: Linter.Config[], preferred: Linter.Config[]): Linter.Config[] {
+  const shared = new Map<string, ESLint.Plugin>();
+  for (const { plugins = {} } of [...preferred, ...configs]) {
+    for (const [name, plugin] of Object.entries(plugins)) if (!shared.has(name)) shared.set(name, plugin);
+  }
+  return configs.map((config) => {
+    if (config.plugins === undefined) return config;
+    const plugins = Object.fromEntries(Object.entries(config.plugins).map(([name, plugin]) => [name, shared.get(name) ?? plugin]));
+    return { ...config, plugins };
+  });
+}
+
 /**
  * Every preset in one config array, set up from what the project declares: each preset whose plugins are in
  * `package.json`, React presets when it depends on React, and the layout from `tsconfig.json` paths and
@@ -74,16 +97,21 @@ export async function tstr(options: EslintTstrOptions = {}): Promise<Linter.Conf
   const presets = await Promise.all(resolved.presets.map((name) => build(name, options, resolved.context)));
   const relaxed = resolved.presets.flatMap((name, index) =>
     (VENDORED_PRESETS.includes(name) ? [presets[index] ?? []] : []));
+  const next = (options.next ?? resolved.project.dependencies.has("eslint-config-next")) ? await nextConfigs() : [];
   const parser = TYPESCRIPT_PRESETS.some(resolved.isOn) ? await typescriptParser() : [];
   const ignores = resolved.ignorePatterns.length > 0 ? [{ name: "tstr/ignores", ignores: resolved.ignorePatterns }] : [];
-  return [
-    ...ignores,
-    { name: "tstr/linter-options", linterOptions: { reportUnusedDisableDirectives: "warn" } },
-    ...parser,
-    ...presets.flat(),
-    ...vendored(resolved.context.layout, relaxed),
-    ...(options.extends ?? []),
-  ];
+  return sharePlugins(
+    [
+      ...ignores,
+      { name: "tstr/linter-options", linterOptions: { reportUnusedDisableDirectives: "warn" } },
+      ...next,
+      ...parser,
+      ...presets.flat(),
+      ...vendored(resolved.context.layout, relaxed),
+      ...(options.extends ?? []),
+    ],
+    presets.flat(),
+  );
 }
 
 export default tstr;

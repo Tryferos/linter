@@ -30,7 +30,7 @@ export default await tstr();
 
 | Read from | Sets |
 | --------- | ---- |
-| `package.json` | Which presets are on (see below), the oxlint `react`, `jsx-a11y` and `nextjs` plugins, and ignores for generated files (`next-env.d.ts`, `convex/_generated/**`) |
+| `package.json` | Which presets are on (see below), the oxlint `react`, `jsx-a11y` and `nextjs` plugins, ESLint's `eslint-config-next/core-web-vitals` when the project depends on `eslint-config-next`, and ignores for generated files (`next-env.d.ts`, `convex/_generated/**`) |
 | `tsconfig.json` or `tsconfig.app.json` `paths` | `layout.aliases`, and `layout.sourceRoot` from the `@/` alias (otherwise `src` if it exists, else the project root) |
 | `components.json` `aliases.ui` | `layout.vendored` |
 
@@ -67,6 +67,7 @@ export default defineConfig(
 | `cwd` | `process.cwd()`, where the config files are read |
 | `layout` | the detected layout; the keys you pass win (see [Layout](#layout)) |
 | `ignorePatterns` | added to the generated files above |
+| `next` | ESLint only: adds `eslint-config-next/core-web-vitals` before the presets, so they win; on when the project depends on `eslint-config-next` |
 | `categories` | oxlint only: `correctness` as errors, `suspicious` as warnings; the keys you pass win |
 | `extends` | your own configs, added after the presets so they win |
 | one key per preset, in camelCase | detected as above |
