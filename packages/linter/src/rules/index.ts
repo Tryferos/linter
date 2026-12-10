@@ -10,9 +10,9 @@ import { mainComponentFirst } from "./main-component-first/main-component-first.
 import { moduleBoundaries } from "./module-boundaries/module-boundaries.ts";
 import { modelNamespaceImport } from "./model-namespace-import/model-namespace-import.ts";
 import { noAccumulatingSpread } from "./no-accumulating-spread/no-accumulating-spread.ts";
+import { noAnonymousDefaultExport } from "./no-anonymous-default-export/no-anonymous-default-export.ts";
 import { noBarrelFile } from "./no-barrel-file/no-barrel-file.ts";
 import { noConsole } from "./no-console/no-console.ts";
-import { noDefaultExport } from "./no-default-export/no-default-export.ts";
 import { noElseAfterGuard } from "./no-else-after-guard/no-else-after-guard.ts";
 import { noEnum } from "./no-enum/no-enum.ts";
 import { noImportCycle } from "./no-import-cycle/no-import-cycle.ts";
@@ -47,9 +47,9 @@ export const rules = {
   "model-namespace-import": modelNamespaceImport,
   "module-boundaries": moduleBoundaries,
   "no-accumulating-spread": noAccumulatingSpread,
+  "no-anonymous-default-export": noAnonymousDefaultExport,
   "no-barrel-file": noBarrelFile,
   "no-console": noConsole,
-  "no-default-export": noDefaultExport,
   "no-else-after-guard": noElseAfterGuard,
   "no-enum": noEnum,
   "no-import-cycle": noImportCycle,

@@ -149,6 +149,9 @@ describe("ESLint tstr", () => {
     const names = (await eslintTstr({ cwd: project("next-shadcn") })).map(({ name }) => name);
     expect(names.indexOf("next")).toBeLessThan(names.indexOf("tstr/types"));
     expect(names).toContain("next/core-web-vitals");
+    expect(names).toContain("tstr/next");
+    const withoutStructure = (await eslintTstr({ cwd: project("next-shadcn"), structure: false })).map(({ name }) => name);
+    expect(withoutStructure).not.toContain("tstr/next");
     const withoutNext = (await eslintTstr({ cwd: project("next-shadcn"), next: false })).map(({ name }) => name);
     expect(withoutNext).not.toContain("next");
   });

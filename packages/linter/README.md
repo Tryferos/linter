@@ -30,7 +30,7 @@ export default await tstr();
 
 | Read from | Sets |
 | --------- | ---- |
-| `package.json` | Which presets are on (see below), the oxlint `react`, `jsx-a11y` and `nextjs` plugins, ESLint's `eslint-config-next/core-web-vitals` when the project depends on `eslint-config-next`, and ignores for generated files (`next-env.d.ts`, `convex/_generated/**`) |
+| `package.json` | Which presets are on (see below), the oxlint `react`, `jsx-a11y` and `nextjs` plugins, ESLint's `eslint-config-next/core-web-vitals` when the project depends on `eslint-config-next` (its `import/no-anonymous-default-export` is left to `tstr/no-anonymous-default-export`), and ignores for generated files (`next-env.d.ts`, `convex/_generated/**`) |
 | `tsconfig.json` or `tsconfig.app.json` `paths` | `layout.aliases`, and `layout.sourceRoot` from the `@/` alias (otherwise `src` if it exists, else the project root) |
 | `components.json` `aliases.ui` | `layout.vendored` |
 
@@ -86,7 +86,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | `meta` | `root-config-without-rules` | none |
 | `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type`, `only-export-components` (constants and, with `framework: "next"`, Next's route exports allowed; off in vendored, story and test files, and in the entries of isolated modules) | ESLint: `typescript-eslint`, `eslint-plugin-react-refresh` unless `reactRefresh: false` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
-| `structure` | `file-kind-placement`, `kind-file-names`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `type-placement`, `module-boundaries`, `no-barrel-file`, `no-default-export`, `no-import-cycle` | none |
+| `structure` | `file-kind-placement`, `kind-file-names`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `type-placement`, `module-boundaries`, `no-barrel-file`, `no-anonymous-default-export`, `no-import-cycle` | none |
 | `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` | `@shadcn/lint`, unless `shadcn: false` |
 
 These presets mostly configure built-in and third-party rules:
@@ -168,7 +168,7 @@ maintaining({
 | `maintaining` | `no-console`, `no-literal-duration`, `no-literal-http-status`, `no-process-env`, `no-raw-fetch`, `preferred-apis` |
 | `meta` | `root-config-without-rules` |
 | `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component`, and `reactRefresh` (ESLint) |
-| `structure` | `concern-folder-size`, `file-kind-placement`, `kind-file-names`, `module-boundaries`, `no-barrel-file`, `no-default-export`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping`, `type-placement` |
+| `structure` | `concern-folder-size`, `file-kind-placement`, `kind-file-names`, `module-boundaries`, `no-anonymous-default-export`, `no-barrel-file`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping`, `type-placement` |
 | `explicit-behavior` | `no-side-effect-imports` |
 | `design-system` | `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
 | `modular-code` | `maxComplexity`, `maxDepth`, `maxNestedCallbacks`, `maxParams`, `maxLinesPerFile`, `maxLinesPerFunction` |
@@ -206,7 +206,7 @@ extends: [structure({ layout }), components({ layout }), designSystem({ layout }
 | `kindFiles` | none | `kind-file-names` |
 | `vendored` | `["components/ui"]` | every rule with `ignoredFolders` |
 | `layers` | shared → ui → components → features → app | `module-boundaries`, `no-barrel-file`, `only-export-components` |
-| `framework` | none; `tstr()` sets `"next"` when the project depends on `next` | `no-default-export`, `only-export-components` |
+| `framework` | none; `tstr()` sets `"next"` when the project depends on `next` | `only-export-components` |
 
 `vendored` lists folders and files of code that follows someone else's conventions, such as shadcn components. An entry matches whole path segments anywhere in the path, so `components/ui` matches `src/components/ui/button.tsx`.
 
@@ -275,9 +275,9 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`model-namespace-import`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/model-namespace-import/model-namespace-import.md) | Import and use models as a namespace named after the file | ✅ | ✅ |
 | [`module-boundaries`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/module-boundaries/module-boundaries.md) | Let each layer import only itself and lower layers, and features only through their entry | ✅ | ✅ |
 | [`no-accumulating-spread`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-accumulating-spread/no-accumulating-spread.md) | Disallow spreading an accumulator into a copy on every iteration | ✅ | ✅ |
+| [`no-anonymous-default-export`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-anonymous-default-export/no-anonymous-default-export.md) | Disallow anonymous values as default exports | ✅ | ✅ |
 | [`no-barrel-file`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-barrel-file/no-barrel-file.md) | Disallow files that only re-export other modules, except feature entries | ✅ | ✅ |
 | [`no-console`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-console/no-console.md) | Disallow `console` outside the logger module | ✅ | ✅ |
-| [`no-default-export`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-default-export/no-default-export.md) | Disallow default exports, except in files a framework or tool loads by them | ✅ | ✅ |
 | [`no-else-after-guard`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-else-after-guard/no-else-after-guard.md) | Disallow `else` after a block that ends in `return`, `throw`, `continue` or `break` | ✅ | ✅ |
 | [`no-enum`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-enum/no-enum.md) | Disallow TypeScript enums; use `as const` objects or unions | ✅ | ✅ |
 | [`no-import-cycle`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-import-cycle/no-import-cycle.md) | Disallow imports that lead back to the importing file | ✅ | ✅ |

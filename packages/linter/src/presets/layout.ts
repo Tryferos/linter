@@ -1,9 +1,10 @@
-import type { Framework } from "../rules/no-default-export/no-default-export.ts";
 import type { FileKindPlacementOptions } from "../rules/file-kind-placement/file-kind-placement.ts";
 import type { Aliases } from "../utils/importers.ts";
 import type { Layer } from "../utils/layers.ts";
 
 export type { Layer };
+
+export type Framework = "next";
 
 /** Where a project keeps its code. Pass it to the presets so every rule reads the same folders. */
 export type Layout = {
@@ -39,7 +40,7 @@ export type Layout = {
   vendored?: string[];
   /** Layers for `module-boundaries`, from the bottom up. */
   layers?: Layer[];
-  /** Framework whose files are loaded by their default export, for `no-default-export`. */
+  /** Framework whose route files export more than components, for `only-export-components`. */
   framework?: Framework;
 };
 

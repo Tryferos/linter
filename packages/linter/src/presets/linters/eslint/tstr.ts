@@ -67,9 +67,11 @@ async function typescriptParser(): Promise<Linter.Config[]> {
   ];
 }
 
-async function nextConfigs(): Promise<Linter.Config[]> {
+/** With `structure` on, `tstr/no-anonymous-default-export` reports what Next's import rule would. */
+async function nextConfigs(structure: boolean): Promise<Linter.Config[]> {
   const { default: coreWebVitals } = await import("eslint-config-next/core-web-vitals");
-  return coreWebVitals;
+  const duplicates: Linter.Config = { name: "tstr/next", rules: { "import/no-anonymous-default-export": "off" } };
+  return structure ? [...coreWebVitals, duplicates] : coreWebVitals;
 }
 
 /** ESLint refuses two plugins under one name, so every config uses the instance the presets loaded first. */
@@ -97,7 +99,7 @@ export async function tstr(options: EslintTstrOptions = {}): Promise<Linter.Conf
   const presets = await Promise.all(resolved.presets.map((name) => build(name, options, resolved.context)));
   const relaxed = resolved.presets.flatMap((name, index) =>
     (VENDORED_PRESETS.includes(name) ? [presets[index] ?? []] : []));
-  const next = (options.next ?? resolved.project.dependencies.has("eslint-config-next")) ? await nextConfigs() : [];
+  const next = (options.next ?? resolved.project.dependencies.has("eslint-config-next")) ? await nextConfigs(resolved.isOn("structure")) : [];
   const parser = TYPESCRIPT_PRESETS.some(resolved.isOn) ? await typescriptParser() : [];
   const ignores = resolved.ignorePatterns.length > 0 ? [{ name: "tstr/ignores", ignores: resolved.ignorePatterns }] : [];
   return sharePlugins(

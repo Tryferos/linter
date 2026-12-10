@@ -22,4 +22,3 @@ src/features/article/article.sidebar/lib/article-heart/heart-sound.ts:63:6 tstr/
 src/features/home/data/linter.links.ts:10:6 tstr/type-placement Move type `LinterLink` to a file in a `types/` folder. Outside it, a `.tsx` file declares only the props type of each of its components.
 src/features/site-layout/site-layout.footer/data/footer.links.ts:8:6 tstr/type-placement Move type `SocialLink` to a file in a `types/` folder. Outside it, a `.tsx` file declares only the props type of each of its components.
 src/lib/sounds.ts:9:6 tstr/type-placement Move type `SoundFile` to a file in a `types/` folder. Outside it, a `.tsx` file declares only the props type of each of its components.
-verification/configs/design-system.ts:42:1 tstr/no-default-export Use a named export. A default export lets every importer give it a different name.
