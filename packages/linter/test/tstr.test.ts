@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { ESLint, type Linter } from "eslint";
 import type { OxlintConfig } from "oxlint";
@@ -66,6 +67,27 @@ describe("oxlint tstr", () => {
     const rules = vendoredOverride(oxlintTstr({ cwd: project("missing") }))?.rules ?? {};
     expect(rules).toHaveProperty("no-shadow", "off");
     expect(rules).not.toHaveProperty("react/set-state-in-effect");
+  });
+
+  it("adds Effect's strict preset, type-aware, when the project depends on effect", () => {
+    const config = oxlintTstr({ cwd: project("effect") });
+    expect(config.options).toHaveProperty("typeAware", true);
+    expect(rulesOf(config)).toMatchObject({ "effecttsgo/floating-effect": "error", "effecttsgo/lazy-effect": "error" });
+    expect(rulesOf(oxlintTstr({ cwd: project("effect"), effect: false }))).not.toHaveProperty("effecttsgo/floating-effect");
+    expect(rulesOf(oxlintTstr({ cwd: project("vite-react") }))).not.toHaveProperty("effecttsgo/floating-effect");
+    expect(rulesOf(oxlintTstr({ cwd: project("vite-react"), effect: true }))).toHaveProperty("effecttsgo/floating-effect");
+  });
+
+  it("leaves out Effect's preset when @effect/tsgo is not installed", () => {
+    const cwd = mkdtempSync(join(tmpdir(), "tstr-effect-"));
+    try {
+      writeFileSync(join(cwd, "package.json"), JSON.stringify({ dependencies: { effect: "4.1.5" } }));
+      const config = oxlintTstr({ cwd });
+      expect(rulesOf(config)).not.toHaveProperty("effecttsgo/floating-effect");
+      expect(config.options).not.toHaveProperty("typeAware");
+    } finally {
+      rmSync(cwd, { recursive: true });
+    }
   });
 
   it("lets options turn presets on and off, and win over the layout it reads", () => {

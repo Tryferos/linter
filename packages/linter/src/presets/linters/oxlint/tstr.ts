@@ -1,3 +1,5 @@
+import { createRequire } from "node:module";
+import { join } from "node:path";
 import type { OxlintConfig } from "oxlint";
 import type { Layout } from "../../layout.ts";
 import {
@@ -31,6 +33,11 @@ export type { TstrOptions };
 export type OxlintTstrOptions = TstrOptions & {
   /** Added to the default categories: `correctness` and `suspicious` as errors. */
   categories?: OxlintConfig["categories"];
+  /**
+   * Effect's `strict` preset from `@effect/tsgo`, type-aware. On when the project depends on `effect` and
+   * `@effect/tsgo` is installed. Its rules run only after `effect-tsgo patch --oxlint`.
+   */
+  effect?: boolean;
   /** Your own configs, extended after the presets so they win. */
   extends?: OxlintConfig[];
 };
@@ -75,6 +82,16 @@ const VENDORED_CATEGORY_RULES = [
   "jsx-a11y/prefer-tag-over-role",
 ];
 
+const EFFECT_PRESET = "@effect/tsgo/oxlint-presets/strict.json";
+
+function effectPreset(cwd: string): OxlintConfig | undefined {
+  try {
+    return createRequire(join(cwd, "package.json"))(EFFECT_PRESET) as OxlintConfig;
+  } catch {
+    return undefined;
+  }
+}
+
 function build(name: PresetName, options: PresetOptions, context: PresetContext): OxlintConfig {
   return builders[name](options, context);
 }
@@ -115,6 +132,7 @@ export function tstr(options: OxlintTstrOptions = {}): OxlintConfig {
     ...(dependencies.has("next") ? NEXT_PLUGINS : []),
   ];
   const presets = resolved.presets.map((name) => build(name, options, resolved.context));
+  const effect = (options.effect ?? dependencies.has("effect")) ? effectPreset(options.cwd ?? process.cwd()) : undefined;
   const relaxed = resolved.presets
     .filter((name) => VENDORED_PRESETS.includes(name))
     .map((name) => build(name, options, resolved.context));
@@ -122,9 +140,9 @@ export function tstr(options: OxlintTstrOptions = {}): OxlintConfig {
     plugins,
     categories: { correctness: "error", suspicious: "error", ...options.categories },
     env: { browser: true, node: true },
-    options: { reportUnusedDisableDirectives: "error", ...(resolved.isOn("strictTypes") ? { typeAware: true } : {}) },
+    options: { reportUnusedDisableDirectives: "error", ...(resolved.isOn("strictTypes") || effect ? { typeAware: true } : {}) },
     ignorePatterns: resolved.ignorePatterns,
-    extends: [...presets, vendoredConfig(relaxed, resolved.context.layout, plugins), ...(options.extends ?? [])],
+    extends: [...presets, ...(effect ? [effect] : []), vendoredConfig(relaxed, resolved.context.layout, plugins), ...(options.extends ?? [])],
   };
 }
 

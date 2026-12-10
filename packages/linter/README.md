@@ -30,7 +30,7 @@ export default await tstr();
 
 | Read from | Sets |
 | --------- | ---- |
-| `package.json` | Which presets are on (see below), the oxlint `react`, `jsx-a11y` and `nextjs` plugins, ESLint's `eslint-config-next/core-web-vitals` when the project depends on `eslint-config-next` (its `import/no-anonymous-default-export` is left to `tstr/no-anonymous-default-export`), and ignores for generated files (`next-env.d.ts`, `convex/_generated/**`) |
+| `package.json` | Which presets are on (see below), the oxlint `react`, `jsx-a11y` and `nextjs` plugins, ESLint's `eslint-config-next/core-web-vitals` when the project depends on `eslint-config-next`, Effect's oxlint `strict` preset when it depends on `effect` (its `import/no-anonymous-default-export` is left to `tstr/no-anonymous-default-export`), and ignores for generated files (`next-env.d.ts`, `convex/_generated/**`) |
 | `tsconfig.json` or `tsconfig.app.json` `paths` | `layout.aliases`, and `layout.sourceRoot` from the `@/` alias (otherwise `src` if it exists, else the project root) |
 | `components.json` `aliases.ui` | `layout.vendored` |
 
@@ -68,6 +68,7 @@ export default defineConfig(
 | `layout` | the detected layout; the keys you pass win (see [Layout](#layout)) |
 | `ignorePatterns` | added to the generated files above |
 | `next` | ESLint only: adds `eslint-config-next/core-web-vitals` before the presets, so they win; on when the project depends on `eslint-config-next`. Its warnings become errors, and the rules that TypeScript, React 19 or the presets cover are off: `react-hooks/incompatible-library`, `react-hooks/unsupported-syntax`, `react/display-name`, `react/jsx-no-undef`, `react/jsx-uses-react`, `react/jsx-uses-vars`, `react/no-find-dom-node`, `react/no-is-mounted`, `react/no-render-return-value`, `react/no-string-refs`, `react/require-render-return`, and with `structure` on `import/no-anonymous-default-export`. Vendored files skip its `jsx-a11y` rules and its style rules (`no-img-element`, `no-css-tags`, `no-page-custom-font`, `google-font-display`, `google-font-preconnect`) |
+| `effect` | oxlint only: extends Effect's `strict` preset from `@effect/tsgo` (every rule an error) after the presets, and turns on `typeAware`; on when the project depends on `effect` and `@effect/tsgo` resolves from it. Its `effecttsgo` rules need oxlint patched with `effect-tsgo patch --oxlint` |
 | `categories` | oxlint only: `correctness` and `suspicious` as errors; the keys you pass win |
 | `extends` | your own configs, added after the presets so they win |
 | one key per preset, in camelCase | detected as above |
