@@ -54,6 +54,6 @@ export function Card({ size }: Props) {}
 }
 ```
 
-Every `type` and `interface` outside a `types/` folder is reported, including those inside functions. In a `.tsx` file, a type is allowed when a component (a PascalCase function) annotates its first parameter with it, so each component keeps its props type next to it. Files in a `types/` folder hold only imports, types and type re-exports. Any folder named `types` counts, so features can keep their own.
+Every `type` and `interface` outside a `types/` folder is reported, including those inside functions, except a type read from a value declared at the top of the same file, like `typeof Trip.Type`, `(typeof zones)[number]` or `z.infer<typeof Trip>`. Such a type keeps its schema next to it. In a `.tsx` file, a type is allowed when a component (a PascalCase function) annotates its first parameter with it, so each component keeps its props type next to it. Files in a `types/` folder hold only imports, types and type re-exports. Any folder named `types` counts, so features can keep their own.
 
 `.d.ts` files, declarations inside `declare module` blocks, `.test`, `.spec` and `.stories` files, and files outside `sourceRoot` are never checked.

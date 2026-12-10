@@ -49,6 +49,19 @@ function getPropsTypeName({ name, params }: { name: string; params: TSESTree.Par
   return reference.typeName.type === AST_NODE_TYPES.Identifier ? reference.typeName.name : null;
 }
 
+function queriedName(name: TSESTree.EntityName | TSESTree.TSImportType): string | undefined {
+  if (name.type === AST_NODE_TYPES.Identifier) return name.name;
+  return name.type === AST_NODE_TYPES.TSQualifiedName ? queriedName(name.left) : undefined;
+}
+
+/** The value a type is read from, as in `typeof X.Type`, `(typeof xs)[number]` or `z.infer<typeof X>`. */
+function sourceValue(type: TSESTree.TypeNode): string | undefined {
+  if (type.type === AST_NODE_TYPES.TSTypeQuery) return queriedName(type.exprName);
+  if (type.type === AST_NODE_TYPES.TSIndexedAccessType) return sourceValue(type.objectType);
+  if (type.type !== AST_NODE_TYPES.TSTypeReference || type.typeArguments?.params.length !== 1) return undefined;
+  return type.typeArguments.params.map(sourceValue)[0];
+}
+
 function isInModuleBlock({ parent }: TypeDeclaration): boolean {
   const container = parent.type === AST_NODE_TYPES.ExportNamedDeclaration ? parent.parent : parent;
   return container.type === AST_NODE_TYPES.TSModuleBlock;
@@ -65,7 +78,7 @@ export const typePlacement = createRule<Options, MessageIds>({
     },
     messages: {
       typeOutsideFolder:
-        "Move type `{{name}}` to a file in a `{{folder}}/` folder. Outside it, a `.tsx` file declares only the props type of each of its components.",
+        "Move type `{{name}}` to a file in a `{{folder}}/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.",
       codeInTypesFolder: "Files in `{{folder}}/` hold only types. Move this code out of `{{file}}`.",
     },
     schema: [
@@ -102,8 +115,18 @@ export const typePlacement = createRule<Options, MessageIds>({
     const isComponentFile = path.endsWith(".tsx");
     let propsTypes = new Set<string | null>();
 
+    function isDerived(node: TypeDeclaration): boolean {
+      if (node.type !== AST_NODE_TYPES.TSTypeAliasDeclaration) return false;
+      const source = sourceValue(node.typeAnnotation);
+      return context.sourceCode.ast.body.some((statement) => {
+        const declaration = unwrapExport(statement);
+        if (declaration === null || declaration.type === AST_NODE_TYPES.ImportDeclaration) return false;
+        return context.sourceCode.getDeclaredVariables(declaration).some(({ name }) => name === source);
+      });
+    }
+
     function check(node: TypeDeclaration): void {
-      if (isInModuleBlock(node) || propsTypes.has(node.id.name)) return;
+      if (isInModuleBlock(node) || propsTypes.has(node.id.name) || isDerived(node)) return;
       context.report({ node: node.id, messageId: "typeOutsideFolder", data: { name: node.id.name, folder } });
     }
 
