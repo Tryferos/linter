@@ -27,7 +27,7 @@ import { Button } from "@/components/ui/button";
 <Button onClick={save}>Save</Button>
 ```
 
-An element is reported only when its primitive is there: `<button>` needs `button.tsx` or `Button.tsx`, `<select>` needs `native-select.tsx` or `NativeSelect.tsx`. Files in the primitive folders build the primitives, so they may use the elements.
+An element is reported only when its primitive is there: `<button>` needs `button.tsx` or `Button.tsx`, `<select>` needs `native-select.tsx` or `NativeSelect.tsx`. Files in the primitive folders build the primitives, so they may use the elements. An element passed to a prop, like `render={<button />}` or `render={(props) => <button {...props} />}`, only picks what a primitive renders as, so it is allowed.
 
 | Element | Primitive | File |
 | ------- | --------- | ---- |

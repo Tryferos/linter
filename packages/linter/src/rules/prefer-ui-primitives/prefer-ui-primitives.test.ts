@@ -15,6 +15,9 @@ const cases: RuleCasesFor<typeof preferUiPrimitives> = {
     { filename: page, code: "<Button />", options: [{ sourceRoot }] },
     { filename: page, code: "<a />", options: [{ sourceRoot }] },
     { filename: page, code: "<ui.button />", options: [{ sourceRoot }] },
+    { filename: page, code: "<Item render={<button type='button' />} />", options: [{ sourceRoot }] },
+    { filename: page, code: "<Item render={(props) => <button {...props} />} />", options: [{ sourceRoot }] },
+    { filename: page, code: "<Item render=<button /> />", options: [{ sourceRoot }] },
     { filename: page, code: "<button />" },
     { filename: join(sourceRoot, "components/ui/native-select.tsx"), code: "<select />", options: [{ sourceRoot }] },
     { filename: page, code: "<button />", options: [{ sourceRoot, primitiveFolders: ["design/primitives"] }] },
@@ -54,6 +57,12 @@ const cases: RuleCasesFor<typeof preferUiPrimitives> = {
         primitiveError("table", "Table"),
         primitiveError("textarea", "Textarea"),
       ],
+    },
+    {
+      filename: page,
+      code: "<Item>{show && <button />}{items.map(() => <button />)}<Item render={() => <div><button /></div>} /></Item>",
+      options: [{ sourceRoot }],
+      errors: [primitiveError("button", "Button"), primitiveError("button", "Button"), primitiveError("button", "Button")],
     },
     {
       filename: page,

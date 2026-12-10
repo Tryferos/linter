@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { resolve } from "node:path";
-import { AST_NODE_TYPES } from "@typescript-eslint/utils";
+import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
 import { DEFAULT_IGNORED_FOLDERS, foldersSchema, isInFolder } from "../../utils/folders.ts";
 import { DEFAULT_SOURCE_ROOT, sourceRootSchema } from "../../utils/source-files.ts";
@@ -46,6 +46,14 @@ type Primitive = { component: string; folder: string };
 
 function isDirectory(path: string): boolean {
   return existsSync(path) && statSync(path).isDirectory();
+}
+
+/** An element passed to a prop, like `render={<button />}`, picks the element a primitive renders as. */
+function isRenderTarget(element: TSESTree.JSXOpeningElement): boolean {
+  let holder: TSESTree.Node = element.parent.parent;
+  if (holder.type === AST_NODE_TYPES.ArrowFunctionExpression) holder = holder.parent;
+  if (holder.type === AST_NODE_TYPES.JSXExpressionContainer) holder = holder.parent;
+  return holder.type === AST_NODE_TYPES.JSXAttribute;
 }
 
 function primitiveFiles(component: string): string[] {
@@ -96,7 +104,7 @@ export const preferUiPrimitives = createRule<Options, MessageIds>({
         if (node.name.type !== AST_NODE_TYPES.JSXIdentifier) return;
         const element = node.name.name;
         const primitive = available.get(element);
-        if (primitive === undefined) return;
+        if (primitive === undefined || isRenderTarget(node)) return;
         context.report({ node: node.name, messageId: "usePrimitive", data: { ...primitive, element } });
       },
     };
