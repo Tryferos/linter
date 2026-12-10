@@ -1,11 +1,11 @@
 import { createRule } from "../../utils/create-rule.ts";
 
-const DEFAULT_BANNED = ["Partial", "Required", "Pick", "Omit", "Readonly", "Record", "Exclude", "Extract"];
+const DEFAULT_BANNED = ["Omit", "Exclude", "Extract"];
 
 export type NoUtilityTypesOptions = {
   /**
    * Utility types to report.
-   * @default ["Partial", "Required", "Pick", "Omit", "Readonly", "Record", "Exclude", "Extract"]
+   * @default ["Omit", "Exclude", "Extract"]
    */
   banned?: string[];
 };
