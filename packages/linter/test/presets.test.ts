@@ -110,6 +110,7 @@ describe("design-system preset", () => {
     "tstr/classes-to-component",
     "tstr/icon-button-tooltip",
     "tstr/icon-size-classes",
+    "tstr/prefer-ui-primitives",
   ].toSorted();
 
   it("enables every @shadcn/lint rule and the design-system tstr rules in oxlint", () => {
@@ -130,6 +131,7 @@ describe("design-system without shadcn", () => {
       "tstr/classes-to-component",
       "tstr/icon-button-tooltip",
       "tstr/icon-size-classes",
+      "tstr/prefer-ui-primitives",
     ]);
     expect(oxlint.jsPlugins).toEqual(["@tstr/linter"]);
     expect(eslintDesignSystem({ shadcn: false })[0]?.plugins).not.toHaveProperty("shadcn");
@@ -179,6 +181,7 @@ describe("layout", () => {
     expect(oxlintDesignSystem({ layout }).rules).toMatchObject({
       "tstr/classes-to-component": ["error", { ignoredFolders: ["views/ui", "lib/highlighter.tsx"] }],
       "tstr/icon-size-classes": "error",
+      "tstr/prefer-ui-primitives": ["error", { sourceRoot: "app", primitiveFolders: ["views/ui", "lib/highlighter.tsx"] }],
     });
   });
 

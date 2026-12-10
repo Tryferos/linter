@@ -45,7 +45,7 @@ A preset with extra packages is on only when the project depends on them:
 | `reactEffects` | `react`, `eslint-plugin-react-you-might-not-need-an-effect` | `react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-you-might-not-need-an-effect` |
 | `explicitBehavior`, `modernSyntax`, `namedValues` | nothing | their plugin from the tables below |
 
-`designSystem` without `@shadcn/lint` keeps its own rules (`classes-to-component`, `icon-button-tooltip`, `icon-size-classes`); pass `designSystem: { shadcn: true }` or `false` to decide yourself. The other presets are always on. Vendored files keep only the rules that catch bugs, and in oxlint also skip the category rules that shadcn components break on purpose, like `jsx-a11y/click-events-have-key-events`.
+`designSystem` without `@shadcn/lint` keeps its own rules (`classes-to-component`, `icon-button-tooltip`, `icon-size-classes`, `prefer-ui-primitives`); pass `designSystem: { shadcn: true }` or `false` to decide yourself. The other presets are always on. Vendored files keep only the rules that catch bugs, and in oxlint also skip the category rules that shadcn components break on purpose, like `jsx-a11y/click-events-have-key-events`.
 
 Everything can be changed. `false` turns a preset off, `true` turns it on, and options turn it on with those options:
 
@@ -87,7 +87,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type`, `only-export-components` (constants and, with `framework: "next"`, Next's route exports allowed; off in vendored, story and test files, and in the entries of isolated modules) | ESLint: `typescript-eslint`, `eslint-plugin-react-refresh` unless `reactRefresh: false` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
 | `structure` | `file-kind-placement`, `kind-file-names`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `type-placement`, `module-boundaries`, `no-barrel-file`, `no-anonymous-default-export`, `no-import-cycle` | none |
-| `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` | `@shadcn/lint`, unless `shadcn: false` |
+| `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `classes-to-component`, `icon-button-tooltip`, `icon-size-classes`, `prefer-ui-primitives` | `@shadcn/lint`, unless `shadcn: false` |
 
 These presets mostly configure built-in and third-party rules:
 
@@ -170,7 +170,7 @@ maintaining({
 | `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component`, and `reactRefresh` (ESLint) |
 | `structure` | `concern-folder-size`, `file-kind-placement`, `kind-file-names`, `module-boundaries`, `no-anonymous-default-export`, `no-barrel-file`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping`, `type-placement` |
 | `explicit-behavior` | `no-side-effect-imports` |
-| `design-system` | `classes-to-component`, `icon-button-tooltip`, `icon-size-classes` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
+| `design-system` | `classes-to-component`, `icon-button-tooltip`, `icon-size-classes`, `prefer-ui-primitives` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
 | `modular-code` | `maxComplexity`, `maxDepth`, `maxNestedCallbacks`, `maxParams`, `maxLinesPerFile`, `maxLinesPerFunction` |
 | `named-values` | `ignore`, the numbers allowed without a name, and `no-literal-comparison` |
 | `react-effects` | `no-restricted-effect-calls` |
@@ -292,6 +292,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`no-side-effect-imports`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-side-effect-imports/no-side-effect-imports.md) | Require every import to bind a name, except stylesheets | ✅ | ✅ |
 | [`no-type-casts`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-type-casts/no-type-casts.md) | Disallow `as` / `<T>` type assertions | ✅ | ✅ |
 | [`no-utility-types`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-utility-types/no-utility-types.md) | Disallow TypeScript utility types; declare explicit types | ✅ | ✅ |
+| [`prefer-ui-primitives`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/prefer-ui-primitives/prefer-ui-primitives.md) | Disallow HTML elements that a UI primitive replaces, like `<button>` when `components/ui` has a `Button` | ✅ | ✅ |
 | [`preferred-apis`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/preferred-apis/preferred-apis.md) | Disallow APIs the project replaces with its own, such as a wrapper, a prop or a named value | ✅ | ✅ |
 | [`props-above-component`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/props-above-component/props-above-component.md) | Destructure component props, with their named type directly above | ✅ | ✅ |
 | [`root-config-without-rules`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/root-config-without-rules/root-config-without-rules.md) | Disallow inline rules in the root lint config; extend intent-named files | ✅ | ✅ |

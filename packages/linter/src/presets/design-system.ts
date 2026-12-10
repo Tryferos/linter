@@ -1,6 +1,7 @@
 import type { ClassesToComponentOptions } from "../rules/classes-to-component/classes-to-component.ts";
 import type { IconButtonTooltipOptions } from "../rules/icon-button-tooltip/icon-button-tooltip.ts";
 import type { IconSizeClassesOptions } from "../rules/icon-size-classes/icon-size-classes.ts";
+import type { PreferUiPrimitivesOptions } from "../rules/prefer-ui-primitives/prefer-ui-primitives.ts";
 import type {
   NoArbitraryValuesOptions,
   NoInlineStylesOptions,
@@ -29,12 +30,13 @@ export interface DesignSystemOptions {
   "icon-button-tooltip"?: IconButtonTooltipOptions;
   "icon-size-classes"?: IconSizeClassesOptions;
   "classes-to-component"?: ClassesToComponentOptions;
+  "prefer-ui-primitives"?: PreferUiPrimitivesOptions;
 }
 
 /**
  * WHAT: Keeps colors, sizes and spacing on the Tailwind theme, leaves the look of UI components to the components
  * themselves, sizes icons with classes, explains icon-only buttons with a tooltip, and uses design system
- * components, like the scroll area, instead of the classes they replace.
+ * components, like the scroll area or the button, instead of the classes and elements they replace.
  *
  * WHY: Pages that pick their own one-off values drift away from the design system, and a theme change no longer
  * reaches them.
@@ -54,5 +56,9 @@ export function designSystemRules({ layout = {}, shadcn = true, ...options }: De
     "tstr/icon-button-tooltip": withLayoutOptions(folders, options["icon-button-tooltip"]),
     "tstr/icon-size-classes": withOptions(options["icon-size-classes"]),
     "tstr/classes-to-component": withLayoutOptions(folders, options["classes-to-component"]),
+    "tstr/prefer-ui-primitives": withLayoutOptions(
+      { sourceRoot: layout.sourceRoot, primitiveFolders: layout.vendored },
+      options["prefer-ui-primitives"],
+    ),
   };
 }
