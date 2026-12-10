@@ -67,7 +67,7 @@ export default defineConfig(
 | `cwd` | `process.cwd()`, where the config files are read |
 | `layout` | the detected layout; the keys you pass win (see [Layout](#layout)) |
 | `ignorePatterns` | added to the generated files above |
-| `next` | ESLint only: adds `eslint-config-next/core-web-vitals` before the presets, so they win; on when the project depends on `eslint-config-next` |
+| `next` | ESLint only: adds `eslint-config-next/core-web-vitals` before the presets, so they win; on when the project depends on `eslint-config-next`. Its warnings become errors, and the rules that TypeScript, React 19 or the presets cover are off: `react-hooks/incompatible-library`, `react-hooks/unsupported-syntax`, `react/display-name`, `react/jsx-no-undef`, `react/jsx-uses-react`, `react/jsx-uses-vars`, `react/no-find-dom-node`, `react/no-is-mounted`, `react/no-render-return-value`, `react/no-string-refs`, `react/require-render-return`, and with `structure` on `import/no-anonymous-default-export` |
 | `categories` | oxlint only: `correctness` as errors, `suspicious` as warnings; the keys you pass win |
 | `extends` | your own configs, added after the presets so they win |
 | one key per preset, in camelCase | detected as above |

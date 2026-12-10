@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import { ESLint } from "eslint";
+import { ESLint, type Linter } from "eslint";
 import type { OxlintConfig } from "oxlint";
 import { afterEach, describe, expect, it } from "vitest";
 import { tstr as eslintTstr } from "../src/presets/linters/eslint/tstr.ts";
@@ -149,9 +149,6 @@ describe("ESLint tstr", () => {
     const names = (await eslintTstr({ cwd: project("next-shadcn") })).map(({ name }) => name);
     expect(names.indexOf("next")).toBeLessThan(names.indexOf("tstr/types"));
     expect(names).toContain("next/core-web-vitals");
-    expect(names).toContain("tstr/next");
-    const withoutStructure = (await eslintTstr({ cwd: project("next-shadcn"), structure: false })).map(({ name }) => name);
-    expect(withoutStructure).not.toContain("tstr/next");
     const withoutNext = (await eslintTstr({ cwd: project("next-shadcn"), next: false })).map(({ name }) => name);
     expect(withoutNext).not.toContain("next");
   });
@@ -167,7 +164,22 @@ describe("ESLint tstr", () => {
       }`,
       { filePath: "src/components/photo.tsx" },
     );
-    expect(result?.messages.map(({ ruleId }) => ruleId)).toContain("@next/next/no-img-element");
+    expect(result?.messages).toContainEqual(expect.objectContaining({ ruleId: "@next/next/no-img-element", severity: 2 }));
+  });
+
+  it("turns Next's warnings into errors and its redundant rules off", async () => {
+    const nextRules = (config: Linter.Config[]) => config.find(({ name }) => name === "tstr/next")?.rules;
+    const rules = nextRules(await eslintTstr({ cwd: project("next-shadcn") }));
+    expect(rules).toMatchObject({
+      "@next/next/no-img-element": "error",
+      "jsx-a11y/alt-text": ["error", { elements: ["img"], img: ["Image"] }],
+      "react-hooks/exhaustive-deps": "error",
+      "react-hooks/incompatible-library": "off",
+      "react/display-name": "off",
+      "import/no-anonymous-default-export": "off",
+    });
+    const withoutStructure = nextRules(await eslintTstr({ cwd: project("next-shadcn"), structure: false }));
+    expect(withoutStructure?.["import/no-anonymous-default-export"]).toBe("error");
   });
 
   it("lints an example project", async () => {
