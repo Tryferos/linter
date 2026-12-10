@@ -7,6 +7,7 @@ import type { MaintainingOptions } from "./maintaining.ts";
 import type { MetaOptions } from "./meta.ts";
 import type { ModularCodeOptions } from "./modular-code.ts";
 import type { NamedValuesOptions } from "./named-values.ts";
+import type { NamingOptions } from "./naming.ts";
 import type { ReactEffectsOptions } from "./react-effects.ts";
 import type { StructureOptions } from "./structure.ts";
 import type { TypesOptions } from "./types.ts";
@@ -21,7 +22,7 @@ export type PresetOptions = {
   /** Always on. */
   types?: boolean | TypesOptions;
   /** Always on. */
-  naming?: boolean;
+  naming?: boolean | NamingOptions;
   /** Always on. */
   maintaining?: boolean | MaintainingOptions;
   /** Always on. */

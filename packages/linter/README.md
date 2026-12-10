@@ -163,6 +163,7 @@ maintaining({
 | Preset | Options |
 | ------ | ------- |
 | `types` | `no-type-casts`, `no-utility-types` |
+| `naming` | `identifier-casing` |
 | `maintaining` | `no-console`, `no-literal-duration`, `no-literal-http-status`, `no-process-env`, `no-raw-fetch`, `preferred-apis` |
 | `meta` | `root-config-without-rules` |
 | `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component`, and `reactRefresh` (ESLint) |
