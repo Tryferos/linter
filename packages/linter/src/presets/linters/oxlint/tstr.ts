@@ -29,7 +29,7 @@ import { vendored } from "./vendored.ts";
 export type { TstrOptions };
 
 export type OxlintTstrOptions = TstrOptions & {
-  /** Added to the default categories: `correctness` as errors, `suspicious` as warnings. */
+  /** Added to the default categories: `correctness` and `suspicious` as errors. */
   categories?: OxlintConfig["categories"];
   /** Your own configs, extended after the presets so they win. */
   extends?: OxlintConfig[];
@@ -120,7 +120,7 @@ export function tstr(options: OxlintTstrOptions = {}): OxlintConfig {
     .map((name) => build(name, options, resolved.context));
   return {
     plugins,
-    categories: { correctness: "error", suspicious: "warn", ...options.categories },
+    categories: { correctness: "error", suspicious: "error", ...options.categories },
     env: { browser: true, node: true },
     options: { reportUnusedDisableDirectives: "error", ...(resolved.isOn("strictTypes") ? { typeAware: true } : {}) },
     ignorePatterns: resolved.ignorePatterns,

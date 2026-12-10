@@ -38,6 +38,7 @@ describe("oxlint tstr", () => {
     expect(config.plugins).toEqual(["typescript", "import", "unicorn", "react", "jsx-a11y", "nextjs"]);
     expect(config.ignorePatterns).toEqual(["next-env.d.ts", "convex/_generated/**"]);
     expect(config.options).toEqual({ reportUnusedDisableDirectives: "error", typeAware: true });
+    expect(config.categories).toEqual({ correctness: "error", suspicious: "error" });
     expect(jsPluginsOf(config)).toContain("@shadcn/lint");
     expect(vendoredOverride(config)?.files).toEqual(["**/components/ui", "**/components/ui/**"]);
     expect(vendoredOverride(config)?.rules).toMatchObject({ "jsx-a11y/anchor-has-content": "off" });
@@ -74,14 +75,14 @@ describe("oxlint tstr", () => {
       structure: false,
       layout: { vendored: ["ui"] },
       ignorePatterns: ["dist/**"],
-      categories: { suspicious: "error" },
+      categories: { suspicious: "off" },
     });
     const rules = rulesOf(config);
     expect(rules).toMatchObject({ "shadcn/no-restyle": ["error", { allow: ["layout"] }] });
     expect(rules).not.toHaveProperty("tstr/module-boundaries");
     expect(vendoredOverride(config)?.files).toEqual(["**/ui", "**/ui/**"]);
     expect(config.ignorePatterns).toEqual(["dist/**"]);
-    expect(config.categories).toEqual({ correctness: "error", suspicious: "error" });
+    expect(config.categories).toEqual({ correctness: "error", suspicious: "off" });
   });
 });
 
