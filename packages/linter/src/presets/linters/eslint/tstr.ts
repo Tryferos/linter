@@ -101,7 +101,7 @@ export async function tstr(options: EslintTstrOptions = {}): Promise<Linter.Conf
   return sharePlugins(
     [
       ...ignores,
-      { name: "tstr/linter-options", linterOptions: { reportUnusedDisableDirectives: "warn" } },
+      { name: "tstr/linter-options", linterOptions: { reportUnusedDisableDirectives: "error" } },
       ...next,
       ...parser,
       ...presets.flat(),

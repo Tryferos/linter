@@ -122,7 +122,7 @@ export function tstr(options: OxlintTstrOptions = {}): OxlintConfig {
     plugins,
     categories: { correctness: "error", suspicious: "warn", ...options.categories },
     env: { browser: true, node: true },
-    options: { reportUnusedDisableDirectives: "warn", ...(resolved.isOn("strictTypes") ? { typeAware: true } : {}) },
+    options: { reportUnusedDisableDirectives: "error", ...(resolved.isOn("strictTypes") ? { typeAware: true } : {}) },
     ignorePatterns: resolved.ignorePatterns,
     extends: [...presets, vendoredConfig(relaxed, resolved.context.layout, plugins), ...(options.extends ?? [])],
   };

@@ -37,7 +37,7 @@ describe("oxlint tstr", () => {
     const config = oxlintTstr({ cwd: project("next-shadcn") });
     expect(config.plugins).toEqual(["typescript", "import", "unicorn", "react", "jsx-a11y", "nextjs"]);
     expect(config.ignorePatterns).toEqual(["next-env.d.ts", "convex/_generated/**"]);
-    expect(config.options).toEqual({ reportUnusedDisableDirectives: "warn", typeAware: true });
+    expect(config.options).toEqual({ reportUnusedDisableDirectives: "error", typeAware: true });
     expect(jsPluginsOf(config)).toContain("@shadcn/lint");
     expect(vendoredOverride(config)?.files).toEqual(["**/components/ui", "**/components/ui/**"]);
     expect(vendoredOverride(config)?.rules).toMatchObject({ "jsx-a11y/anchor-has-content": "off" });
@@ -143,6 +143,12 @@ describe("ESLint tstr", () => {
     );
     expect(names).not.toContain("tstr/components");
     expect(names).not.toContain("tstr/modern-syntax");
+  });
+
+  it("reports unused disable directives as errors", async () => {
+    const config = await eslintTstr({ cwd: project("next-shadcn") });
+    const linterOptions = config.find(({ name }) => name === "tstr/linter-options")?.linterOptions;
+    expect(linterOptions).toEqual({ reportUnusedDisableDirectives: "error" });
   });
 
   it("adds eslint-config-next before the presets when the project depends on it", async () => {
