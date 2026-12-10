@@ -1,5 +1,11 @@
 # @tstr/linter
 
+## 0.17.0
+
+### Minor Changes
+
+- [`bc3398c`](https://github.com/Tryferos/linter/commit/bc3398caae425dfc54cf9175d0a13862c2b6fab1) Thanks [@Tryferos](https://github.com/Tryferos)! - oxlint `tstr()` extends Effect's `strict` preset from `@effect/tsgo` when the project depends on `effect`. Turn it off with `effect: false`.
+
 ## 0.16.1
 
 ### Patch Changes
