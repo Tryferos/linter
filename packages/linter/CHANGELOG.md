@@ -1,5 +1,11 @@
 # @tstr/linter
 
+## 0.18.0
+
+### Minor Changes
+
+- [`584014f`](https://github.com/Tryferos/linter/commit/584014f19506996b1c3bd8bacc5dc04af0f4279c) Thanks [@Tryferos](https://github.com/Tryferos)! - `type-placement` allows a type read from a value declared in the same file, like `typeof Trip.Type`, `(typeof zones)[number]` or `z.infer<typeof Trip>`.
+
 ## 0.17.0
 
 ### Minor Changes
