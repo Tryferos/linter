@@ -167,6 +167,23 @@ describe("ESLint tstr", () => {
     expect(result?.messages).toContainEqual(expect.objectContaining({ ruleId: "@next/next/no-img-element", severity: 2 }));
   });
 
+  it("skips Next's style and accessibility rules in vendored files but keeps its bug rules", async () => {
+    const config = await eslintTstr({ cwd: project("next-shadcn") });
+    const eslint = new ESLint({ cwd: project("next-shadcn"), overrideConfigFile: true, overrideConfig: config });
+    const code = `export function Avatar({ items }: { items: string[] }) {
+      return <>{items.map((item) => <img src={item} />)}</>;
+    }`;
+    const lint = async (filePath: string) =>
+      (await eslint.lintText(code, { filePath }))[0]?.messages.map(({ ruleId }) => ruleId) ?? [];
+    expect(await lint("src/features/avatar.tsx")).toEqual(
+      expect.arrayContaining(["@next/next/no-img-element", "jsx-a11y/alt-text", "react/jsx-key"]),
+    );
+    const vendored = await lint("src/components/ui/avatar.tsx");
+    expect(vendored).toContain("react/jsx-key");
+    expect(vendored).not.toContain("@next/next/no-img-element");
+    expect(vendored).not.toContain("jsx-a11y/alt-text");
+  });
+
   it("turns Next's warnings into errors and its redundant rules off", async () => {
     const nextRules = (config: Linter.Config[]) => config.find(({ name }) => name === "tstr/next")?.rules;
     const rules = nextRules(await eslintTstr({ cwd: project("next-shadcn") }));
