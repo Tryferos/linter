@@ -87,7 +87,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | `meta` | `root-config-without-rules` | none |
 | `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type`, `only-export-components` (constants and, with `framework: "next"`, Next's route exports allowed; off in vendored, story and test files, and in the entries of isolated modules) | ESLint: `typescript-eslint`, `eslint-plugin-react-refresh` unless `reactRefresh: false` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
-| `structure` | `file-kind-placement`, `kind-file-names`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `type-placement`, `module-boundaries`, `no-barrel-file`, `no-anonymous-default-export`, `no-import-cycle` | none |
+| `structure` | `file-kind-placement`, `kind-file-names`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `type-placement`, `module-boundaries`, `no-hook-imports`, `no-barrel-file`, `no-anonymous-default-export`, `no-import-cycle` | none |
 | `design-system` | every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule (Tailwind v4 design-system checks), `classes-to-component`, `icon-button-tooltip`, `icon-size-classes`, `prefer-ui-primitives` | `@shadcn/lint`, unless `shadcn: false` |
 
 These presets mostly configure built-in and third-party rules:
@@ -95,9 +95,9 @@ These presets mostly configure built-in and third-party rules:
 | Preset | Enables | Extra install (oxlint) | Extra install (ESLint) |
 | ------ | ------- | ---------------------- | ---------------------- |
 | `strict-types` | typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked` rules, no unsafe type assertions, no `void` expressions, `import type` for type-only imports, exhaustive `switch` over unions, a compare function in sorts, booleans in conditions | `oxlint-tsgolint` | `typescript-eslint` |
-| `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports`, no array index as `key` | none | `@eslint-react/eslint-plugin` |
+| `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports`, `no-silent-catch`, no array index as `key` | none | `@eslint-react/eslint-plugin` |
 | `modern-syntax` | property shorthand, `replaceAll`, `Set` for membership checks, `no-accumulating-spread` | none | `eslint-plugin-unicorn` |
-| `modular-code` | limits on cognitive complexity (10, `cognitive-complexity`: a `switch` counts as 1 and its cases add no nesting), nesting (3), parameters (4), file length (300) and function length (100), no nested ternaries, `no-else-after-guard`, no parameter reassignment | none | none |
+| `modular-code` | limits on cognitive complexity (10, `cognitive-complexity`: a `switch` counts as 1 and its cases add no nesting), nesting (3), parameters (4), file length (300) and function length (100), no nested ternaries, `no-else-after-guard`, no parameter reassignment, `no-param-mutation` | none | none |
 | `named-values` | no magic numbers except `0`, `1` and `-1`, `no-literal-comparison` | none | `typescript-eslint` |
 | `react-compiler` | no `useMemo`, `useCallback` or `memo` imports from React | none | none |
 | `react-effects` | every rule of [`eslint-plugin-react-you-might-not-need-an-effect`](https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect), `set-state-in-effect`, `exhaustive-deps`, `no-restricted-effect-calls` | `eslint-plugin-react-you-might-not-need-an-effect` | `eslint-plugin-react-you-might-not-need-an-effect`, `eslint-plugin-react-hooks` |
@@ -169,7 +169,7 @@ maintaining({
 | `maintaining` | `no-console`, `no-literal-duration`, `no-literal-http-status`, `no-process-env`, `no-raw-fetch`, `preferred-apis` |
 | `meta` | `root-config-without-rules` |
 | `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component`, and `reactRefresh` (ESLint) |
-| `structure` | `concern-folder-size`, `file-kind-placement`, `kind-file-names`, `module-boundaries`, `no-anonymous-default-export`, `no-barrel-file`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping`, `type-placement` |
+| `structure` | `concern-folder-size`, `file-kind-placement`, `kind-file-names`, `module-boundaries`, `no-anonymous-default-export`, `no-barrel-file`, `no-hook-imports`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping`, `type-placement` |
 | `explicit-behavior` | `no-side-effect-imports` |
 | `design-system` | `classes-to-component`, `icon-button-tooltip`, `icon-size-classes`, `prefer-ui-primitives` and every [`@shadcn/lint`](https://github.com/shadcn-ui/lint) rule, such as `no-restyle` |
 | `modular-code` | `maxComplexity`, `maxDepth`, `maxNestedCallbacks`, `maxParams`, `maxLinesPerFile`, `maxLinesPerFunction` |
@@ -199,10 +199,10 @@ extends: [structure({ layout }), components({ layout }), designSystem({ layout }
 
 | Key | Default | Read by |
 | --- | ------- | ------- |
-| `sourceRoot` | `"src"` | `concern-folder-size`, `file-kind-placement`, `kind-file-names`, `module-boundaries`, `no-barrel-file`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping`, `type-placement` |
-| `aliases` | `@/` points to `sourceRoot` | `module-boundaries`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping` |
+| `sourceRoot` | `"src"` | `concern-folder-size`, `file-kind-placement`, `kind-file-names`, `module-boundaries`, `no-barrel-file`, `no-hook-imports`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping`, `type-placement` |
+| `aliases` | `@/` points to `sourceRoot` | `module-boundaries`, `no-hook-imports`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping` |
 | `componentFolders` | `["components"]` | `main-component-first`, `no-inline-type-operators`, `props-above-component`, `shared-component-names` |
-| `kinds` | `{ components, hooks, lib, data }` | `file-kind-placement` (as `folders`) |
+| `kinds` | `{ components, hooks, lib, data }` | `file-kind-placement`, `no-hook-imports` (as `folders`) |
 | `kindFolders` | every kind folder | `concern-folder-size`, `single-use-file-grouping` |
 | `kindFiles` | none | `kind-file-names` |
 | `vendored` | `["components/ui"]` | every rule with `ignoredFolders` |
@@ -281,16 +281,19 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`no-console`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-console/no-console.md) | Disallow `console` outside the logger module | ✅ | ✅ |
 | [`no-else-after-guard`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-else-after-guard/no-else-after-guard.md) | Disallow `else` after a block that ends in `return`, `throw`, `continue` or `break` | ✅ | ✅ |
 | [`no-enum`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-enum/no-enum.md) | Disallow TypeScript enums; use `as const` objects or unions | ✅ | ✅ |
+| [`no-hook-imports`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-hook-imports/no-hook-imports.md) | Disallow importing hooks into `lib` and `data` files, so plain code stays free of React and stores | ✅ | ✅ |
 | [`no-import-cycle`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-import-cycle/no-import-cycle.md) | Disallow imports that lead back to the importing file | ✅ | ✅ |
 | [`no-inline-type-operators`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-inline-type-operators/no-inline-type-operators.md) | Disallow conditional and mapped types in component files | ✅ | ✅ |
 | [`no-literal-comparison`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-comparison/no-literal-comparison.md) | Disallow comparing against string literals; compare against a named value | ✅ | ✅ |
 | [`no-literal-duration`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-duration/no-literal-duration.md) | Disallow numeric duration literals; use shared named durations | ✅ | ✅ |
 | [`no-literal-http-status`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-http-status/no-literal-http-status.md) | Disallow numeric HTTP status literals; use shared named constants | ✅ | ✅ |
 | [`no-model-classes`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-model-classes/no-model-classes.md) | Disallow classes in model files; write plain functions | ✅ | ✅ |
+| [`no-param-mutation`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-param-mutation/no-param-mutation.md) | Disallow `Object.assign` and similar calls that change a parameter, which `no-param-reassign` misses | ✅ | ✅ |
 | [`no-process-env`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-process-env/no-process-env.md) | Disallow `process.env` / `import.meta.env` outside the environment module, and defaults inside it | ✅ | ✅ |
 | [`no-raw-fetch`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-raw-fetch/no-raw-fetch.md) | Disallow global `fetch` outside the API client module | ✅ | ✅ |
 | [`no-restricted-effect-calls`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-restricted-effect-calls/no-restricted-effect-calls.md) | Disallow calls in effects that have a better place, such as data fetching | ✅ | ✅ |
 | [`no-side-effect-imports`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-side-effect-imports/no-side-effect-imports.md) | Require every import to bind a name, except stylesheets | ✅ | ✅ |
+| [`no-silent-catch`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-silent-catch/no-silent-catch.md) | Disallow `.catch` handlers that drop the error, like `.catch(() => undefined)` | ✅ | ✅ |
 | [`no-type-casts`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-type-casts/no-type-casts.md) | Disallow `as` / `<T>` type assertions | ✅ | ✅ |
 | [`no-utility-types`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-utility-types/no-utility-types.md) | Disallow TypeScript utility types; declare explicit types | ✅ | ✅ |
 | [`prefer-ui-primitives`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/prefer-ui-primitives/prefer-ui-primitives.md) | Disallow HTML elements that a UI primitive replaces, like `<button>` when `components/ui` has a `Button` | ✅ | ✅ |

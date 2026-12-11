@@ -27,7 +27,7 @@ The [package README](packages/linter/README.md) covers the presets, options, lay
 
 ## Rules
 
-24 rules, each grouped under the preset that turns it on. Every rule runs in both oxlint and ESLint.
+27 rules, each grouped under the preset that turns it on. Every rule runs in both oxlint and ESLint.
 
 | Preset | Rule | Description |
 | ------ | ---- | ----------- |
@@ -41,6 +41,8 @@ The [package README](packages/linter/README.md) covers the presets, options, lay
 | `maintaining` | [`no-raw-fetch`](packages/linter/src/rules/no-raw-fetch/no-raw-fetch.md) | Disallow global `fetch` outside the API client module |
 | `named-values` | [`no-literal-comparison`](packages/linter/src/rules/no-literal-comparison/no-literal-comparison.md) | Disallow comparing against string literals; compare against a named value |
 | `explicit-behavior` | [`no-side-effect-imports`](packages/linter/src/rules/no-side-effect-imports/no-side-effect-imports.md) | Require every import to bind a name, except stylesheets |
+| `explicit-behavior` | [`no-silent-catch`](packages/linter/src/rules/no-silent-catch/no-silent-catch.md) | Disallow `.catch` handlers that drop the error, like `.catch(() => undefined)` |
+| `modular-code` | [`no-param-mutation`](packages/linter/src/rules/no-param-mutation/no-param-mutation.md) | Disallow `Object.assign` and similar calls that change a parameter |
 | `components` | [`main-component-first`](packages/linter/src/rules/main-component-first/main-component-first.md) | Start component files with the component they are named after, export no other component, keep helpers small |
 | `components` | [`no-inline-type-operators`](packages/linter/src/rules/no-inline-type-operators/no-inline-type-operators.md) | Disallow conditional and mapped types in component files |
 | `components` | [`props-above-component`](packages/linter/src/rules/props-above-component/props-above-component.md) | Destructure component props, with their named type directly above |
@@ -48,6 +50,7 @@ The [package README](packages/linter/README.md) covers the presets, options, lay
 | `models` | [`no-model-classes`](packages/linter/src/rules/no-model-classes/no-model-classes.md) | Disallow classes in model files; write plain functions |
 | `structure` | [`concern-folder-size`](packages/linter/src/rules/concern-folder-size/concern-folder-size.md) | Require at least two files and a sibling for a concern folder |
 | `structure` | [`file-kind-placement`](packages/linter/src/rules/file-kind-placement/file-kind-placement.md) | Keep components, hooks, functions and values in the folder of their kind |
+| `structure` | [`no-hook-imports`](packages/linter/src/rules/no-hook-imports/no-hook-imports.md) | Disallow importing hooks into `lib` and `data` files |
 | `structure` | [`module-boundaries`](packages/linter/src/rules/module-boundaries/module-boundaries.md) | Let each layer import only itself and lower layers, and features only through their entry |
 | `structure` | [`shared-component-names`](packages/linter/src/rules/shared-component-names/shared-component-names.md) | Require `.shared.tsx` on components used by two or more files |
 | `structure` | [`single-use-file-grouping`](packages/linter/src/rules/single-use-file-grouping/single-use-file-grouping.md) | Group a file used only by one sibling into a folder with it |
