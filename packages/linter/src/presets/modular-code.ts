@@ -35,7 +35,7 @@ export interface ModularCodeOptions {
 
 /**
  * WHAT: Limits complexity, nesting, parameters and length, and bans nested ternaries, `else` after a block that ends
- * in `return`, `throw`, `continue` or `break`, and parameter reassignment.
+ * in `return`, `throw`, `continue` or `break`, and parameter reassignment, also through calls like `Object.assign`.
  *
  * WHY: Small, flat functions can be understood, tested and changed one at a time.
  */
@@ -58,5 +58,6 @@ export function modularCodeRules({
     "no-lonely-if": "error",
     "no-nested-ternary": "error",
     "no-param-reassign": ["error", { props: true }],
+    "tstr/no-param-mutation": "error",
   };
 }

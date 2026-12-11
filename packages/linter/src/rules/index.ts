@@ -22,6 +22,7 @@ import { noLiteralComparison } from "./no-literal-comparison/no-literal-comparis
 import { noLiteralDuration } from "./no-literal-duration/no-literal-duration.ts";
 import { noLiteralHttpStatus } from "./no-literal-http-status/no-literal-http-status.ts";
 import { noModelClasses } from "./no-model-classes/no-model-classes.ts";
+import { noParamMutation } from "./no-param-mutation/no-param-mutation.ts";
 import { noProcessEnv } from "./no-process-env/no-process-env.ts";
 import { noRestrictedEffectCalls } from "./no-restricted-effect-calls/no-restricted-effect-calls.ts";
 import { noSideEffectImports } from "./no-side-effect-imports/no-side-effect-imports.ts";
@@ -61,6 +62,7 @@ export const rules = {
   "no-literal-duration": noLiteralDuration,
   "no-literal-http-status": noLiteralHttpStatus,
   "no-model-classes": noModelClasses,
+  "no-param-mutation": noParamMutation,
   "no-process-env": noProcessEnv,
   "no-raw-fetch": noRawFetch,
   "no-restricted-effect-calls": noRestrictedEffectCalls,
