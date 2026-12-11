@@ -25,6 +25,7 @@ import { noModelClasses } from "./no-model-classes/no-model-classes.ts";
 import { noParamMutation } from "./no-param-mutation/no-param-mutation.ts";
 import { noProcessEnv } from "./no-process-env/no-process-env.ts";
 import { noRestrictedEffectCalls } from "./no-restricted-effect-calls/no-restricted-effect-calls.ts";
+import { noSilentCatch } from "./no-silent-catch/no-silent-catch.ts";
 import { noSideEffectImports } from "./no-side-effect-imports/no-side-effect-imports.ts";
 import { noRawFetch } from "./no-raw-fetch/no-raw-fetch.ts";
 import { noTypeCasts } from "./no-type-casts/no-type-casts.ts";
@@ -67,6 +68,7 @@ export const rules = {
   "no-raw-fetch": noRawFetch,
   "no-restricted-effect-calls": noRestrictedEffectCalls,
   "no-side-effect-imports": noSideEffectImports,
+  "no-silent-catch": noSilentCatch,
   "no-type-casts": noTypeCasts,
   "no-utility-types": noUtilityTypes,
   "prefer-ui-primitives": preferUiPrimitives,
