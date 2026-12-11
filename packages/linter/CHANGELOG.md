@@ -1,5 +1,15 @@
 # @tstr/linter
 
+## 0.19.0
+
+### Minor Changes
+
+- [`c41c468`](https://github.com/Tryferos/linter/commit/c41c4688d0fd3278d241f405db133f8258312cce) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `no-hook-imports` to the `structure` preset: `lib` and `data` files can no longer import from a `hooks` folder.
+
+- [`d0b30f9`](https://github.com/Tryferos/linter/commit/d0b30f9cbbc36eca3ad48190f7f6e6a325f7866e) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `no-param-mutation` to the `modular-code` preset: `Object.assign` and similar calls can no longer change a parameter.
+
+- [`970860e`](https://github.com/Tryferos/linter/commit/970860e76e15d74223aba4955cdda34aa0644e77) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `no-silent-catch` to the `explicit-behavior` preset: a discarded `.catch` can no longer drop the error, like `.catch(() => undefined)`.
+
 ## 0.18.0
 
 ### Minor Changes
