@@ -22,6 +22,7 @@ import { noInlineTypeOperators } from "./no-inline-type-operators/no-inline-type
 import { noLiteralComparison } from "./no-literal-comparison/no-literal-comparison.ts";
 import { noLiteralDuration } from "./no-literal-duration/no-literal-duration.ts";
 import { noLiteralHttpStatus } from "./no-literal-http-status/no-literal-http-status.ts";
+import { noLiteralOffset } from "./no-literal-offset/no-literal-offset.ts";
 import { noModelClasses } from "./no-model-classes/no-model-classes.ts";
 import { noParamMutation } from "./no-param-mutation/no-param-mutation.ts";
 import { noProcessEnv } from "./no-process-env/no-process-env.ts";
@@ -64,6 +65,7 @@ export const rules = {
   "no-literal-comparison": noLiteralComparison,
   "no-literal-duration": noLiteralDuration,
   "no-literal-http-status": noLiteralHttpStatus,
+  "no-literal-offset": noLiteralOffset,
   "no-model-classes": noModelClasses,
   "no-param-mutation": noParamMutation,
   "no-process-env": noProcessEnv,
