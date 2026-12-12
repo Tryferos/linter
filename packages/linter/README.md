@@ -83,7 +83,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | ------ | ------- | ------------- |
 | `types` | `no-type-casts`, `no-utility-types`, `no-enum` | none |
 | `naming` | `identifier-casing` | none |
-| `maintaining` | `no-literal-http-status`, `no-literal-duration`, `no-process-env`, `no-raw-fetch`, `no-console`, `preferred-apis` | none |
+| `maintaining` | `no-literal-http-status`, `no-literal-duration`, `no-literal-offset`, `no-process-env`, `no-raw-fetch`, `no-console`, `preferred-apis` | none |
 | `meta` | `root-config-without-rules` | none |
 | `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type`, `only-export-components` (constants and, with `framework: "next"`, Next's route exports allowed; off in vendored, story and test files, and in the entries of isolated modules) | ESLint: `typescript-eslint`, `eslint-plugin-react-refresh` unless `reactRefresh: false` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
@@ -98,7 +98,7 @@ These presets mostly configure built-in and third-party rules:
 | `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports`, `no-silent-catch`, no array index as `key` | none | `@eslint-react/eslint-plugin` |
 | `modern-syntax` | property shorthand, `replaceAll`, `Set` for membership checks, `no-accumulating-spread` | none | `eslint-plugin-unicorn` |
 | `modular-code` | limits on cognitive complexity (10, `cognitive-complexity`: a `switch` counts as 1 and its cases add no nesting), nesting (3), parameters (4), file length (300) and function length (100), no nested ternaries, `no-else-after-guard`, no parameter reassignment, `no-param-mutation` | none | none |
-| `named-values` | no magic numbers except `0`, `1` and `-1`, `no-literal-comparison` | none | `typescript-eslint` |
+| `named-values` | no magic numbers except `0`, `1` and `-1`, `no-literal-comparison`, `named-conditions` | none | `typescript-eslint` |
 | `react-compiler` | no `useMemo`, `useCallback` or `memo` imports from React | none | none |
 | `react-effects` | every rule of [`eslint-plugin-react-you-might-not-need-an-effect`](https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect), `set-state-in-effect`, `exhaustive-deps`, `no-restricted-effect-calls` | `eslint-plugin-react-you-might-not-need-an-effect` | `eslint-plugin-react-you-might-not-need-an-effect`, `eslint-plugin-react-hooks` |
 
@@ -158,6 +158,7 @@ Pass a rule's options to its preset, under the rule's name. Everything you leave
 ```ts
 maintaining({
   "no-literal-duration": { allowedFiles: ["src/data/motion.tokens.ts"] },
+  "no-literal-offset": { allowedFiles: ["src/data/motion.tokens.ts"] },
   "no-process-env": { allowedFiles: ["src/config/env.ts"] },
 });
 ```
@@ -166,7 +167,7 @@ maintaining({
 | ------ | ------- |
 | `types` | `no-type-casts`, `no-utility-types` |
 | `naming` | `identifier-casing` |
-| `maintaining` | `no-console`, `no-literal-duration`, `no-literal-http-status`, `no-process-env`, `no-raw-fetch`, `preferred-apis` |
+| `maintaining` | `no-console`, `no-literal-duration`, `no-literal-http-status`, `no-literal-offset`, `no-process-env`, `no-raw-fetch`, `preferred-apis` |
 | `meta` | `root-config-without-rules` |
 | `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component`, and `reactRefresh` (ESLint) |
 | `structure` | `concern-folder-size`, `file-kind-placement`, `kind-file-names`, `module-boundaries`, `no-anonymous-default-export`, `no-barrel-file`, `no-hook-imports`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping`, `type-placement` |
@@ -275,6 +276,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`main-component-first`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/main-component-first/main-component-first.md) | Start component files with the component they are named after, export no other component, keep helpers small | ✅ | ✅ |
 | [`model-namespace-import`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/model-namespace-import/model-namespace-import.md) | Import and use models as a namespace named after the file | ✅ | ✅ |
 | [`module-boundaries`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/module-boundaries/module-boundaries.md) | Let each layer import only itself and lower layers, and features only through their entry | ✅ | ✅ |
+| [`named-conditions`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/named-conditions/named-conditions.md) | Require comparisons in an `if` to be named first, except `null`, `undefined` and empty-length guards | ✅ | ✅ |
 | [`no-accumulating-spread`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-accumulating-spread/no-accumulating-spread.md) | Disallow spreading an accumulator into a copy on every iteration | ✅ | ✅ |
 | [`no-anonymous-default-export`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-anonymous-default-export/no-anonymous-default-export.md) | Disallow anonymous values as default exports | ✅ | ✅ |
 | [`no-barrel-file`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-barrel-file/no-barrel-file.md) | Disallow files that only re-export other modules, except feature entries | ✅ | ✅ |
@@ -287,6 +289,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`no-literal-comparison`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-comparison/no-literal-comparison.md) | Disallow comparing against string literals; compare against a named value | ✅ | ✅ |
 | [`no-literal-duration`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-duration/no-literal-duration.md) | Disallow numeric duration literals; use shared named durations | ✅ | ✅ |
 | [`no-literal-http-status`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-http-status/no-literal-http-status.md) | Disallow numeric HTTP status literals; use shared named constants | ✅ | ✅ |
+| [`no-literal-offset`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-literal-offset/no-literal-offset.md) | Disallow numeric animation offsets like `{ y: 12 }` in files that import an animation library | ✅ | ✅ |
 | [`no-model-classes`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-model-classes/no-model-classes.md) | Disallow classes in model files; write plain functions | ✅ | ✅ |
 | [`no-param-mutation`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-param-mutation/no-param-mutation.md) | Disallow `Object.assign` and similar calls that change a parameter, which `no-param-reassign` misses | ✅ | ✅ |
 | [`no-process-env`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-process-env/no-process-env.md) | Disallow `process.env` / `import.meta.env` outside the environment module, and defaults inside it | ✅ | ✅ |

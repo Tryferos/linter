@@ -27,7 +27,7 @@ The [package README](packages/linter/README.md) covers the presets, options, lay
 
 ## Rules
 
-27 rules, each grouped under the preset that turns it on. Every rule runs in both oxlint and ESLint.
+29 rules, each grouped under the preset that turns it on. Every rule runs in both oxlint and ESLint.
 
 | Preset | Rule | Description |
 | ------ | ---- | ----------- |
@@ -36,10 +36,12 @@ The [package README](packages/linter/README.md) covers the presets, options, lay
 | `types` | [`no-utility-types`](packages/linter/src/rules/no-utility-types/no-utility-types.md) | Disallow TypeScript utility types; declare explicit types |
 | `naming` | [`identifier-casing`](packages/linter/src/rules/identifier-casing/identifier-casing.md) | Require camelCase or PascalCase for values, PascalCase for types |
 | `maintaining` | [`no-literal-duration`](packages/linter/src/rules/no-literal-duration/no-literal-duration.md) | Disallow numeric duration literals; use shared named durations |
+| `maintaining` | [`no-literal-offset`](packages/linter/src/rules/no-literal-offset/no-literal-offset.md) | Disallow numeric animation offsets like `{ y: 12 }`; use shared named offsets |
 | `maintaining` | [`no-literal-http-status`](packages/linter/src/rules/no-literal-http-status/no-literal-http-status.md) | Disallow numeric HTTP status literals; use shared named constants |
 | `maintaining` | [`no-process-env`](packages/linter/src/rules/no-process-env/no-process-env.md) | Disallow `process.env` / `import.meta.env` outside the environment module, and defaults inside it |
 | `maintaining` | [`no-raw-fetch`](packages/linter/src/rules/no-raw-fetch/no-raw-fetch.md) | Disallow global `fetch` outside the API client module |
 | `named-values` | [`no-literal-comparison`](packages/linter/src/rules/no-literal-comparison/no-literal-comparison.md) | Disallow comparing against string literals; compare against a named value |
+| `named-values` | [`named-conditions`](packages/linter/src/rules/named-conditions/named-conditions.md) | Require comparisons in an `if` to be named first, except `null`, `undefined` and empty-length guards |
 | `explicit-behavior` | [`no-side-effect-imports`](packages/linter/src/rules/no-side-effect-imports/no-side-effect-imports.md) | Require every import to bind a name, except stylesheets |
 | `explicit-behavior` | [`no-silent-catch`](packages/linter/src/rules/no-silent-catch/no-silent-catch.md) | Disallow `.catch` handlers that drop the error, like `.catch(() => undefined)` |
 | `modular-code` | [`no-param-mutation`](packages/linter/src/rules/no-param-mutation/no-param-mutation.md) | Disallow `Object.assign` and similar calls that change a parameter |
