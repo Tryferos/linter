@@ -210,6 +210,7 @@ describe("vendored", () => {
       "tstr/no-enum": "off",
       "no-magic-numbers": "off",
       "tstr/no-literal-comparison": "off",
+      "tstr/named-conditions": "off",
     });
   });
 
@@ -218,6 +219,7 @@ describe("vendored", () => {
     expect(config?.files).toEqual(files);
     expect(Object.keys(config?.rules ?? {}).toSorted()).toEqual([
       "@typescript-eslint/no-magic-numbers",
+      "tstr/named-conditions",
       "tstr/no-enum",
       "tstr/no-literal-comparison",
       "tstr/no-type-casts",

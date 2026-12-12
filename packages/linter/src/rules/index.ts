@@ -9,6 +9,7 @@ import { kindFileNames } from "./kind-file-names/kind-file-names.ts";
 import { mainComponentFirst } from "./main-component-first/main-component-first.ts";
 import { moduleBoundaries } from "./module-boundaries/module-boundaries.ts";
 import { modelNamespaceImport } from "./model-namespace-import/model-namespace-import.ts";
+import { namedConditions } from "./named-conditions/named-conditions.ts";
 import { noAccumulatingSpread } from "./no-accumulating-spread/no-accumulating-spread.ts";
 import { noAnonymousDefaultExport } from "./no-anonymous-default-export/no-anonymous-default-export.ts";
 import { noBarrelFile } from "./no-barrel-file/no-barrel-file.ts";
@@ -50,6 +51,7 @@ export const rules = {
   "main-component-first": mainComponentFirst,
   "model-namespace-import": modelNamespaceImport,
   "module-boundaries": moduleBoundaries,
+  "named-conditions": namedConditions,
   "no-accumulating-spread": noAccumulatingSpread,
   "no-anonymous-default-export": noAnonymousDefaultExport,
   "no-barrel-file": noBarrelFile,
