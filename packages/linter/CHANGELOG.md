@@ -1,5 +1,13 @@
 # @tstr/linter
 
+## 0.20.0
+
+### Minor Changes
+
+- [`237dc95`](https://github.com/Tryferos/linter/commit/237dc95a115963c88035b797eeb3a7cfe794579b) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `named-conditions` to the `named-values` preset: a comparison in an `if` must be named first, like `const isDraft = trip.status === statuses.draft`. `null`, `undefined` and empty-length guards stay allowed.
+
+- [`4a3148a`](https://github.com/Tryferos/linter/commit/4a3148a31fbb0055f4ee904ff031ac4dc2ed8461) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `no-literal-offset` to the `maintaining` preset: in files that import an animation library, an offset like `{ y: 12 }` must come from a named token.
+
 ## 0.19.0
 
 ### Minor Changes
