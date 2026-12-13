@@ -45,7 +45,7 @@ The [package README](packages/linter/README.md) covers the presets, options, lay
 | `explicit-behavior` | [`no-side-effect-imports`](packages/linter/src/rules/no-side-effect-imports/no-side-effect-imports.md) | Require every import to bind a name, except stylesheets |
 | `explicit-behavior` | [`no-silent-catch`](packages/linter/src/rules/no-silent-catch/no-silent-catch.md) | Disallow `.catch` handlers that drop the error, like `.catch(() => undefined)` |
 | `modular-code` | [`no-param-mutation`](packages/linter/src/rules/no-param-mutation/no-param-mutation.md) | Disallow `Object.assign` and similar calls that change a parameter |
-| `components` | [`main-component-first`](packages/linter/src/rules/main-component-first/main-component-first.md) | Start component files with the component they are named after, export no other component, keep helpers small |
+| `components` | [`main-component-first`](packages/linter/src/rules/main-component-first/main-component-first.md) | Start component files with the component they are named after, export no other component, keep helpers small, keep JSX out of variables |
 | `components` | [`no-inline-type-operators`](packages/linter/src/rules/no-inline-type-operators/no-inline-type-operators.md) | Disallow conditional and mapped types in component files |
 | `components` | [`props-above-component`](packages/linter/src/rules/props-above-component/props-above-component.md) | Destructure component props, with their named type directly above |
 | `models` | [`model-namespace-import`](packages/linter/src/rules/model-namespace-import/model-namespace-import.md) | Import and use models as a namespace named after the file |
