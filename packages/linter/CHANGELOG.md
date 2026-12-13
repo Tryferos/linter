@@ -1,5 +1,11 @@
 # @tstr/linter
 
+## 0.21.0
+
+### Minor Changes
+
+- [`7b9e8e9`](https://github.com/Tryferos/linter/commit/7b9e8e97b87193f68cf0a8213e774a94e5e8b310) Thanks [@Tryferos](https://github.com/Tryferos)! - `main-component-first` reports JSX stored in a variable inside a component.
+
 ## 0.20.0
 
 ### Minor Changes
