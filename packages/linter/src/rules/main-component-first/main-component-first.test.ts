@@ -14,6 +14,10 @@ function functionOfLines(declaration: string, lines: number): string {
   return `${declaration} {${"\n".repeat(lines - 1)}}`;
 }
 
+function jsxVariable(name: string, component = "Card") {
+  return { messageId: "jsxVariable", data: { name, component } } as const;
+}
+
 function smallHelpers(name: string, lines: number, max: number) {
   return { messageId: "smallHelpers", data: { name, lines: String(lines), max: String(max) } } as const;
 }
@@ -38,8 +42,32 @@ const cases: RuleCasesFor<typeof mainComponentFirst> = {
     { filename: "src/components/ui/button.tsx", code: "function Title() {}" },
     { filename: "src/components/ui/button.tsx", code: "function Title() {}", options: [{ componentFolders: ["components"] }] },
     { filename: "src/components/legacy/button.tsx", code: "function Title() {}", options: [{ ignoredFolders: ["components/legacy"] }] },
+    { filename, code: `const icon = <svg />;\n${main}` },
+    { filename, code: "export function Card() { const title = 'Hi'; return <h2>{title}</h2>; }" },
+    { filename, code: "export function Card() { const isOpen = a && b; const label = isOpen ? 'a' : 'b'; let empty; return null; }" },
+    { filename, code: `${main}\nfunction format() { const node = <b />; return node; }` },
+    { filename: "src/pages/Card.tsx", code: "export function Card() { const title = <h2 />; return title; }" },
   ],
   invalid: [
+    {
+      filename,
+      code: "export function Card() { const title = <h2 />; return title; }",
+      errors: [{ ...jsxVariable("title"), ...at(1, 32, 1, 46) }],
+    },
+    { filename, code: "export const Card = () => { const body = <></>; return body; };", errors: [jsxVariable("body")] },
+    { filename, code: "export function Card() { const icon = isOpen ? null : <svg />; return icon; }", errors: [jsxVariable("icon")] },
+    { filename, code: "export function Card() { const icon = isOpen ? <svg /> : null; return icon; }", errors: [jsxVariable("icon")] },
+    { filename, code: "export function Card() { const badge = isNew && <span />; return badge; }", errors: [jsxVariable("badge")] },
+    {
+      filename,
+      code: "export function Card() { return items.map((item) => { const row = <li />; return row; }); }",
+      errors: [jsxVariable("row")],
+    },
+    {
+      filename,
+      code: `${main}\nfunction Title() { const text = <span />; return text; }`,
+      errors: [jsxVariable("text", "Title")],
+    },
     {
       filename: "src/components/ui/button.tsx",
       code: "function Title() {}",

@@ -1,6 +1,6 @@
 # `tstr/main-component-first`
 
-Require a component file to start with the exported component it is named after, export no other component, and keep the helpers below it small.
+Require a component file to start with the exported component it is named after, export no other component, keep the helpers below it small, and keep JSX out of variables.
 
 | Linter | Supported |
 | ------ | --------- |
@@ -10,7 +10,7 @@ Require a component file to start with the exported component it is named after,
 
 ## Why
 
-The component you opened the file for should be the first thing you read. Helpers above it push it down the page, and a large helper is a second component hiding in the wrong file. A second exported component can't be found from the JSX that uses it, because its file has another name.
+The component you opened the file for should be the first thing you read. Helpers above it push it down the page, and a large helper is a second component hiding in the wrong file. A second exported component can't be found from the JSX that uses it, because its file has another name. JSX stored in a variable inside a component is a nameless component: it has no props to read and no name to find; make it a component or write it where it is rendered.
 
 ## ❌ Incorrect
 
@@ -29,6 +29,14 @@ export function UserBadge() {
 }
 ```
 
+```tsx
+// src/components/UserCard.tsx
+export function UserCard({ user }: Props) {
+  const avatar = <img src={user.avatar} />;
+  return user.isAdmin ? <Admin>{avatar}</Admin> : avatar;
+}
+```
+
 ## ✅ Correct
 
 ```tsx
@@ -42,7 +50,21 @@ function Avatar() {
 }
 ```
 
-The component name is the file name up to the first dot, so `UserCard.shared.tsx` must start with `UserCard`. A lowercase file name is turned into PascalCase whole, so `workouts.tab.tsx` must start with `WorkoutsTab` and `user-card.tsx` with `UserCard`. Only top-level functions and arrow functions count; types, imports and constants may come first. Exported functions whose name starts with the component's name, such as `UserCardSkeleton`, may be any length. Any other exported PascalCase function is a second component and is reported.
+```tsx
+// src/components/UserCard.tsx
+export function UserCard({ user }: Props) {
+  if (user.isAdmin) {
+    return (
+      <Admin>
+        <UserCardAvatar user={user} />
+      </Admin>
+    );
+  }
+  return <UserCardAvatar user={user} />;
+}
+```
+
+The component name is the file name up to the first dot, so `UserCard.shared.tsx` must start with `UserCard`. A lowercase file name is turned into PascalCase whole, so `workouts.tab.tsx` must start with `WorkoutsTab` and `user-card.tsx` with `UserCard`. Only top-level functions and arrow functions count; types, imports and constants may come first. Exported functions whose name starts with the component's name, such as `UserCardSkeleton`, may be any length. Any other exported PascalCase function is a second component and is reported. A variable inside a PascalCase top-level function is reported when its value is JSX, or a `?:` or `&&` that yields JSX.
 
 ## Options
 

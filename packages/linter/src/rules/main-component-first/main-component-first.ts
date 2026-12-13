@@ -1,4 +1,4 @@
-import type { TSESTree } from "@typescript-eslint/utils";
+import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
 import { DEFAULT_COMPONENT_FOLDERS, getComponentName, isComponentFile } from "../../utils/component-files.ts";
 import { createRule } from "../../utils/create-rule.ts";
 import { DEFAULT_IGNORED_FOLDERS, foldersSchema } from "../../utils/folders.ts";
@@ -25,12 +25,31 @@ export type MainComponentFirstOptions = {
 };
 
 type Options = [MainComponentFirstOptions];
-type MessageIds = "mainFirst" | "smallHelpers" | "otherComponent";
+type MessageIds = "mainFirst" | "smallHelpers" | "otherComponent" | "jsxVariable";
 
 const COMPONENT_NAME = /^[A-Z]/;
 
 function countLines(node: TSESTree.Node): number {
   return node.loc.end.line - node.loc.start.line + 1;
+}
+
+function isJsx(node: TSESTree.Node | null): boolean {
+  return (
+    node?.type === AST_NODE_TYPES.JSXElement ||
+    node?.type === AST_NODE_TYPES.JSXFragment ||
+    (node?.type === AST_NODE_TYPES.ConditionalExpression && (isJsx(node.consequent) || isJsx(node.alternate))) ||
+    (node?.type === AST_NODE_TYPES.LogicalExpression && isJsx(node.right))
+  );
+}
+
+function isInside(node: TSESTree.Node, container: TSESTree.Node): boolean {
+  return node === container || (node.type !== AST_NODE_TYPES.Program && isInside(node.parent, container));
+}
+
+function enclosingComponent(program: TSESTree.Program, node: TSESTree.Node): string | undefined {
+  return program.body
+    .flatMap(getTopLevelFunctions)
+    .find(({ name, node: component }) => COMPONENT_NAME.test(name) && isInside(node, component))?.name;
 }
 
 export const mainComponentFirst = createRule<Options, MessageIds>({
@@ -40,12 +59,14 @@ export const mainComponentFirst = createRule<Options, MessageIds>({
     docs: {
       category: "components",
       description:
-        "Require a component file to start with the exported component it is named after, export no other component, and keep helpers small.",
+        "Require a component file to start with the exported component it is named after, export no other component, keep helpers small, and keep JSX out of variables.",
     },
     messages: {
       mainFirst: "Start the file with its exported component `{{component}}`. Helpers go after it.",
       smallHelpers:
         "`{{name}}` is {{lines}} lines. Helpers next to a component have at most {{max}} lines; move it to its own file.",
+      jsxVariable:
+        "`{{name}}` stores JSX inside `{{component}}`. Make it a component, or write the JSX where it is rendered.",
       otherComponent:
         "`{{name}}` is a second exported component in `{{component}}`'s file. Move it to its own file, or name it `{{component}}…` if it is part of `{{component}}`.",
     },
@@ -95,6 +116,16 @@ export const mainComponentFirst = createRule<Options, MessageIds>({
             data: { name, lines: String(lines), max: String(maxHelperLines) },
           });
         }
+      },
+      VariableDeclarator(declarator) {
+        if (!isJsx(declarator.init)) return;
+        const owner = enclosingComponent(context.sourceCode.ast, declarator);
+        if (owner === undefined) return;
+        context.report({
+          node: declarator,
+          messageId: "jsxVariable",
+          data: { name: context.sourceCode.getText(declarator.id), component: owner },
+        });
       },
     };
   },
