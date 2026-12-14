@@ -1,5 +1,11 @@
 # @tstr/linter
 
+## 0.22.0
+
+### Minor Changes
+
+- [`140bbf2`](https://github.com/Tryferos/linter/commit/140bbf29ae1f812fc4d1558d91de80fed86ca3b3) Thanks [@Tryferos](https://github.com/Tryferos)! - `classes-to-component` also replaces `border-t` and `border-b` with `Separator`, `gap-*` and `space-*` with `Row`/`Column`, and `mt-*`, `mb-*`, `pt-*` and `pb-*` with `Spacer` by default. The new `presetComponents` option picks which of these built-in replacements are enforced. `replacements` now adds to them instead of replacing them. The `ScrollArea` import path is now `@/components/ui/ScrollArea`.
+
 ## 0.21.0
 
 ### Minor Changes
