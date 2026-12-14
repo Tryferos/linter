@@ -43,7 +43,8 @@ Every string and template literal is checked, not only `className`, so classes k
 ```ts
 {
   ignoredFolders?: string[]; // default: ["components/ui"]
-  presetComponents?: ("ScrollArea" | "Separator" | "Row/Column" | "Spacer")[]; // default: all four
+  presetComponents?: (PresetName | { name: PresetName; importPath?: string })[]; // default: all four
+  // PresetName: "ScrollArea" | "Separator" | "Row/Column" | "Spacer"
   replacements?: {
     classes: string[];   // globs of class names
     component: string;   // component that replaces them
@@ -58,6 +59,14 @@ Files in `ignoredFolders` may use the classes, since the primitives there are bu
 
 ```ts
 "tstr/classes-to-component": ["error", { presetComponents: ["ScrollArea", "Separator"] }]
+```
+
+Write `{ name, importPath }` instead of the name to change the import path the message shows, when your component lives elsewhere than the default (`@/components/ui/<Component>`):
+
+```ts
+"tstr/classes-to-component": ["error", {
+  presetComponents: ["ScrollArea", "Separator", "Row/Column", { name: "Spacer", importPath: "@/components/shared/Spacer" }],
+}]
 ```
 
 `replacements` adds your own, checked after the preset components. In `classes`, `*` matches any part of a class name and `{a,b}` either one:

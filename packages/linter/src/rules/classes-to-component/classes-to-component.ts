@@ -1,10 +1,6 @@
 import type { TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
-import {
-  DEFAULT_IGNORED_FOLDERS,
-  foldersSchema,
-  isInFolder,
-} from "../../utils/folders.ts";
+import { DEFAULT_IGNORED_FOLDERS, foldersSchema, isInFolder } from "../../utils/folders.ts";
 import { globToRegExp } from "../../utils/globs.ts";
 
 export type ClassReplacement = {
@@ -40,7 +36,24 @@ const PRESET_REPLACEMENTS = {
 
 export type PresetComponent = keyof typeof PRESET_REPLACEMENTS;
 
+export type PresetComponentOption =
+  | PresetComponent
+  | {
+      /** Built-in replacement to enforce. */
+      name: PresetComponent;
+      /** Where the component is imported from, named in the message, instead of the built-in path. */
+      importPath?: string;
+    };
+
 const PRESET_COMPONENTS = Object.keys(PRESET_REPLACEMENTS) as PresetComponent[];
+
+const presetNameSchema = { type: "string" as const, enum: [...PRESET_COMPONENTS] };
+
+function resolvePreset(option: PresetComponentOption): ClassReplacement {
+  if (typeof option === "string") return PRESET_REPLACEMENTS[option];
+  const preset: ClassReplacement = PRESET_REPLACEMENTS[option.name];
+  return option.importPath === undefined ? preset : { ...preset, importPath: option.importPath };
+}
 
 export type ClassesToComponentOptions = {
   /**
@@ -51,9 +64,10 @@ export type ClassesToComponentOptions = {
   /**
    * Built-in replacements to enforce: `ScrollArea` for `overflow-auto` and `overflow-scroll`, `Separator` for
    * `border-t` and `border-b`, `Row/Column` for `gap-*` and `space-*`, `Spacer` for `mt-*`, `mb-*`, `pt-*` and `pb-*`.
+   * Write `{ name: "Spacer", importPath: "@/components/shared/Spacer" }` to name another import path in the message.
    * @default ["ScrollArea", "Separator", "Row/Column", "Spacer"]
    */
-  presetComponents?: PresetComponent[];
+  presetComponents?: PresetComponentOption[];
   /**
    * Your own classes and the component that replaces them, checked after the preset components.
    * @default []
@@ -97,8 +111,17 @@ export const classesToComponent = createRule<Options, MessageIds>({
           ignoredFolders: foldersSchema,
           presetComponents: {
             type: "array",
-            items: { type: "string", enum: [...PRESET_COMPONENTS] },
-            uniqueItems: true,
+            items: {
+              anyOf: [
+                presetNameSchema,
+                {
+                  type: "object",
+                  properties: { name: presetNameSchema, importPath: nameSchema },
+                  required: ["name"],
+                  additionalProperties: false,
+                },
+              ],
+            },
           },
           replacements: {
             type: "array",
@@ -121,33 +144,23 @@ export const classesToComponent = createRule<Options, MessageIds>({
   defaultOptions: [{}],
   create(
     context,
-    [
-      {
-        ignoredFolders = DEFAULT_IGNORED_FOLDERS,
-        presetComponents = PRESET_COMPONENTS,
-        replacements = [],
-      },
-    ],
+    [{ ignoredFolders = DEFAULT_IGNORED_FOLDERS, presetComponents = PRESET_COMPONENTS, replacements = [] }],
   ) {
     if (isInFolder(context.filename, ignoredFolders)) return {};
-    const compiled: CompiledReplacement[] = [
-      ...presetComponents.map((name) => PRESET_REPLACEMENTS[name]),
-      ...replacements,
-    ].map((replacement) => ({
-      ...replacement,
-      patterns: replacement.classes.map(globToRegExp),
-    }));
+    const compiled: CompiledReplacement[] = [...presetComponents.map(resolvePreset), ...replacements].map(
+      (replacement) => ({
+        ...replacement,
+        patterns: replacement.classes.map(globToRegExp),
+      }),
+    );
 
     function reportReplacedClass(node: TSESTree.Node, text: string): void {
       for (const className of text.split(/\s/)) {
         const bareClass = stripVariants(className);
-        const match = compiled.find(({ patterns }) =>
-          patterns.some((pattern) => pattern.test(bareClass)),
-        );
+        const match = compiled.find(({ patterns }) => patterns.some((pattern) => pattern.test(bareClass)));
         if (match === undefined) continue;
         const { component, importPath } = match;
-        const messageId =
-          importPath === undefined ? "useComponent" : "useComponentFrom";
+        const messageId = importPath === undefined ? "useComponent" : "useComponentFrom";
         context.report({
           node,
           messageId,
@@ -159,8 +172,7 @@ export const classesToComponent = createRule<Options, MessageIds>({
 
     return {
       Literal(node) {
-        if (typeof node.value === "string")
-          reportReplacedClass(node, node.value);
+        if (typeof node.value === "string") reportReplacedClass(node, node.value);
       },
       TemplateElement(node) {
         reportReplacedClass(node, node.value.raw);

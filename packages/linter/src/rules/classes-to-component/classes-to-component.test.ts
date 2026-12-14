@@ -6,11 +6,7 @@ const filename = "src/app/page.tsx";
 const scrollingDiv = 'const list = <div className="overflow-auto" />;';
 const card = { classes: ["rounded-*", "shadow"], component: "Card" };
 
-function defaultError(
-  component: string,
-  className: string,
-  importPath?: string,
-) {
+function defaultError(component: string, className: string, importPath?: string) {
   return importPath === undefined
     ? ({ messageId: "useComponent", data: { component, className } } as const)
     : ({
@@ -105,6 +101,11 @@ const cases: RuleCasesFor<typeof classesToComponent> = {
       filename: "src/components/ui/row.tsx",
       code: 'const row = <div className="gap-2 space-y-2 mt-2 pb-4 border-t" />;',
     },
+    {
+      filename,
+      code: scrollingDiv,
+      options: [{ presetComponents: [{ name: "Separator", importPath: "@/components/shared/Separator" }] }],
+    },
   ],
   invalid: [
     {
@@ -166,16 +167,12 @@ const cases: RuleCasesFor<typeof classesToComponent> = {
     {
       filename,
       code: 'const row = <div className="flex border-b" />;',
-      errors: [
-        defaultError("Separator", "border-b", "@/components/ui/Separator"),
-      ],
+      errors: [defaultError("Separator", "border-b", "@/components/ui/Separator")],
     },
     {
       filename,
       code: 'const row = <div className="border-t-2" />;',
-      errors: [
-        defaultError("Separator", "border-t-2", "@/components/ui/Separator"),
-      ],
+      errors: [defaultError("Separator", "border-t-2", "@/components/ui/Separator")],
     },
     {
       filename,
@@ -278,15 +275,31 @@ const cases: RuleCasesFor<typeof classesToComponent> = {
       filename,
       code: 'const row = <div className="gap-2 border-t" />;',
       options: [{ presetComponents: ["Separator"] }],
-      errors: [
-        defaultError("Separator", "border-t", "@/components/ui/Separator"),
-      ],
+      errors: [defaultError("Separator", "border-t", "@/components/ui/Separator")],
     },
     {
       filename,
       code: scrollingDiv,
       options: [{ presetComponents: ["ScrollArea"] }],
       errors: [scrollError()],
+    },
+    {
+      filename,
+      code: 'const row = <div className="mt-4" />;',
+      options: [{ presetComponents: [{ name: "Spacer", importPath: "@/components/shared/Spacer" }] }],
+      errors: [defaultError("Spacer", "mt-4", "@/components/shared/Spacer")],
+    },
+    {
+      filename,
+      code: 'const row = <div className="mt-4" />;',
+      options: [{ presetComponents: [{ name: "Spacer" }] }],
+      errors: [defaultError("Spacer", "mt-4", "@/components/ui/Spacer")],
+    },
+    {
+      filename,
+      code: 'const row = <div className="gap-2" />;',
+      options: [{ presetComponents: [{ name: "Row/Column", importPath: "@/components/shared/Row" }] }],
+      errors: [defaultError("Row/Column", "gap-2", "@/components/shared/Row")],
     },
   ],
 };
