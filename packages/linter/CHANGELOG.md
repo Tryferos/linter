@@ -1,5 +1,11 @@
 # @tstr/linter
 
+## 0.23.0
+
+### Minor Changes
+
+- [`6257e06`](https://github.com/Tryferos/linter/commit/6257e066459b161320e4ef791a25a689093c25ad) Thanks [@Tryferos](https://github.com/Tryferos)! - `classes-to-component` `presetComponents` entries can be `{ name, importPath }` to name another import path in the message.
+
 ## 0.22.0
 
 ### Minor Changes
