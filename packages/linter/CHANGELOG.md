@@ -1,5 +1,11 @@
 # @tstr/linter
 
+## 0.24.0
+
+### Minor Changes
+
+- [`87246c3`](https://github.com/Tryferos/linter/commit/87246c352595ae77134279d07046fd2589082085) Thanks [@Tryferos](https://github.com/Tryferos)! - `classes-to-component` no longer names `@/components/ui/Spacer` in the `Spacer` message, since `Spacer` is not a shadcn component. Set it with `presetComponents: [{ name: "Spacer", importPath }]`.
+
 ## 0.23.0
 
 ### Minor Changes
