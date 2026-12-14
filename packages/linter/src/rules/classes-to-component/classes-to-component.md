@@ -61,11 +61,16 @@ Files in `ignoredFolders` may use the classes, since the primitives there are bu
 "tstr/classes-to-component": ["error", { presetComponents: ["ScrollArea", "Separator"] }]
 ```
 
-Write `{ name, importPath }` instead of the name to change the import path the message shows, when your component lives elsewhere than the default (`@/components/ui/<Component>`):
+Write `{ name, importPath }` instead of the name to change the import path the message shows, when your component lives elsewhere than the default. `ScrollArea` and `Separator` default to `@/components/ui/<Component>`; `Row/Column` and `Spacer` name no path, so add one if you want it in the message:
 
 ```ts
 "tstr/classes-to-component": ["error", {
-  presetComponents: ["ScrollArea", "Separator", "Row/Column", { name: "Spacer", importPath: "@/components/shared/Spacer" }],
+  presetComponents: [
+    { name: "ScrollArea", importPath: "@/components/shared/ScrollArea" },
+    "Separator",
+    "Row/Column",
+    { name: "Spacer", importPath: "@/components/shared/Spacer" },
+  ],
 }]
 ```
 

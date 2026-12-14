@@ -27,11 +27,7 @@ const PRESET_REPLACEMENTS = {
     classes: ["gap-*", "space-{x,y}-*"],
     component: "Row/Column",
   },
-  Spacer: {
-    classes: ["{-,}{m,p}{t,b}-*"],
-    component: "Spacer",
-    importPath: "@/components/ui/Spacer",
-  },
+  Spacer: { classes: ["{-,}{m,p}{t,b}-*"], component: "Spacer" },
 } satisfies Record<string, ClassReplacement>;
 
 export type PresetComponent = keyof typeof PRESET_REPLACEMENTS;
@@ -64,7 +60,7 @@ export type ClassesToComponentOptions = {
   /**
    * Built-in replacements to enforce: `ScrollArea` for `overflow-auto` and `overflow-scroll`, `Separator` for
    * `border-t` and `border-b`, `Row/Column` for `gap-*` and `space-*`, `Spacer` for `mt-*`, `mb-*`, `pt-*` and `pb-*`.
-   * Write `{ name: "Spacer", importPath: "@/components/shared/Spacer" }` to name another import path in the message.
+   * Write `{ name: "Separator", importPath: "@/components/shared/Separator" }` to name another import path in the message.
    * @default ["ScrollArea", "Separator", "Row/Column", "Spacer"]
    */
   presetComponents?: PresetComponentOption[];

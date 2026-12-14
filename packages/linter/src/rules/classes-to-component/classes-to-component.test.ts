@@ -197,27 +197,27 @@ const cases: RuleCasesFor<typeof classesToComponent> = {
     {
       filename,
       code: 'const row = <div className="mt-4" />;',
-      errors: [defaultError("Spacer", "mt-4", "@/components/ui/Spacer")],
+      errors: [defaultError("Spacer", "mt-4")],
     },
     {
       filename,
       code: 'const row = <div className="mb-[10px]" />;',
-      errors: [defaultError("Spacer", "mb-[10px]", "@/components/ui/Spacer")],
+      errors: [defaultError("Spacer", "mb-[10px]")],
     },
     {
       filename,
       code: 'const row = <div className="pt-2" />;',
-      errors: [defaultError("Spacer", "pt-2", "@/components/ui/Spacer")],
+      errors: [defaultError("Spacer", "pt-2")],
     },
     {
       filename,
       code: 'const row = <div className="lg:pb-8" />;',
-      errors: [defaultError("Spacer", "pb-8", "@/components/ui/Spacer")],
+      errors: [defaultError("Spacer", "pb-8")],
     },
     {
       filename,
       code: 'const row = <div className="-mt-2" />;',
-      errors: [defaultError("Spacer", "-mt-2", "@/components/ui/Spacer")],
+      errors: [defaultError("Spacer", "-mt-2")],
     },
     {
       filename,
@@ -263,7 +263,7 @@ const cases: RuleCasesFor<typeof classesToComponent> = {
       filename,
       code: 'const row = <div className="gap-2 mt-2" />;',
       options: [{ presetComponents: ["Spacer"] }],
-      errors: [defaultError("Spacer", "mt-2", "@/components/ui/Spacer")],
+      errors: [defaultError("Spacer", "mt-2")],
     },
     {
       filename,
@@ -291,9 +291,9 @@ const cases: RuleCasesFor<typeof classesToComponent> = {
     },
     {
       filename,
-      code: 'const row = <div className="mt-4" />;',
-      options: [{ presetComponents: [{ name: "Spacer" }] }],
-      errors: [defaultError("Spacer", "mt-4", "@/components/ui/Spacer")],
+      code: 'const row = <div className="border-t" />;',
+      options: [{ presetComponents: [{ name: "Separator" }] }],
+      errors: [defaultError("Separator", "border-t", "@/components/ui/Separator")],
     },
     {
       filename,
