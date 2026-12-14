@@ -1,6 +1,10 @@
 import type { TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "../../utils/create-rule.ts";
-import { DEFAULT_IGNORED_FOLDERS, foldersSchema, isInFolder } from "../../utils/folders.ts";
+import {
+  DEFAULT_IGNORED_FOLDERS,
+  foldersSchema,
+  isInFolder,
+} from "../../utils/folders.ts";
 import { globToRegExp } from "../../utils/globs.ts";
 
 export type ClassReplacement = {
@@ -12,9 +16,31 @@ export type ClassReplacement = {
   importPath?: string;
 };
 
-const DEFAULT_REPLACEMENTS: ClassReplacement[] = [
-  { classes: ["overflow-{x-,y-,}{auto,scroll}"], component: "ScrollArea", importPath: "@/components/ui/scroll-area" },
-];
+const PRESET_REPLACEMENTS = {
+  ScrollArea: {
+    classes: ["overflow-{x-,y-,}{auto,scroll}"],
+    component: "ScrollArea",
+    importPath: "@/components/ui/ScrollArea",
+  },
+  Separator: {
+    classes: ["border-{t,b}", "border-{t,b}-*"],
+    component: "Separator",
+    importPath: "@/components/ui/Separator",
+  },
+  "Row/Column": {
+    classes: ["gap-*", "space-{x,y}-*"],
+    component: "Row/Column",
+  },
+  Spacer: {
+    classes: ["{-,}{m,p}{t,b}-*"],
+    component: "Spacer",
+    importPath: "@/components/ui/Spacer",
+  },
+} satisfies Record<string, ClassReplacement>;
+
+export type PresetComponent = keyof typeof PRESET_REPLACEMENTS;
+
+const PRESET_COMPONENTS = Object.keys(PRESET_REPLACEMENTS) as PresetComponent[];
 
 export type ClassesToComponentOptions = {
   /**
@@ -23,8 +49,14 @@ export type ClassesToComponentOptions = {
    */
   ignoredFolders?: string[];
   /**
-   * Classes and the component that replaces them.
-   * @default [{ classes: ["overflow-{x-,y-,}{auto,scroll}"], component: "ScrollArea", importPath: "@/components/ui/scroll-area" }]
+   * Built-in replacements to enforce: `ScrollArea` for `overflow-auto` and `overflow-scroll`, `Separator` for
+   * `border-t` and `border-b`, `Row/Column` for `gap-*` and `space-*`, `Spacer` for `mt-*`, `mb-*`, `pt-*` and `pb-*`.
+   * @default ["ScrollArea", "Separator", "Row/Column", "Spacer"]
+   */
+  presetComponents?: PresetComponent[];
+  /**
+   * Your own classes and the component that replaces them, checked after the preset components.
+   * @default []
    */
   replacements?: ClassReplacement[];
 };
@@ -49,10 +81,12 @@ export const classesToComponent = createRule<Options, MessageIds>({
     type: "suggestion",
     docs: {
       category: "design-system",
-      description: "Disallow classes that a design system component replaces, like `overflow-auto` for the scroll area.",
+      description:
+        "Disallow classes that a design system component replaces, like `overflow-auto` for the scroll area or `gap-2` for Row and Column.",
     },
     messages: {
-      useComponent: "Use `<{{component}}>` instead of the `{{className}}` class, so the design system styles it in one place.",
+      useComponent:
+        "Use `<{{component}}>` instead of the `{{className}}` class, so the design system styles it in one place.",
       useComponentFrom:
         "Use `<{{component}}>` from `{{importPath}}` instead of the `{{className}}` class, so the design system styles it in one place.",
     },
@@ -61,6 +95,11 @@ export const classesToComponent = createRule<Options, MessageIds>({
         type: "object",
         properties: {
           ignoredFolders: foldersSchema,
+          presetComponents: {
+            type: "array",
+            items: { type: "string", enum: [...PRESET_COMPONENTS] },
+            uniqueItems: true,
+          },
           replacements: {
             type: "array",
             items: {
@@ -80,9 +119,21 @@ export const classesToComponent = createRule<Options, MessageIds>({
     ],
   },
   defaultOptions: [{}],
-  create(context, [{ ignoredFolders = DEFAULT_IGNORED_FOLDERS, replacements = DEFAULT_REPLACEMENTS }]) {
+  create(
+    context,
+    [
+      {
+        ignoredFolders = DEFAULT_IGNORED_FOLDERS,
+        presetComponents = PRESET_COMPONENTS,
+        replacements = [],
+      },
+    ],
+  ) {
     if (isInFolder(context.filename, ignoredFolders)) return {};
-    const compiled: CompiledReplacement[] = replacements.map((replacement) => ({
+    const compiled: CompiledReplacement[] = [
+      ...presetComponents.map((name) => PRESET_REPLACEMENTS[name]),
+      ...replacements,
+    ].map((replacement) => ({
       ...replacement,
       patterns: replacement.classes.map(globToRegExp),
     }));
@@ -90,18 +141,26 @@ export const classesToComponent = createRule<Options, MessageIds>({
     function reportReplacedClass(node: TSESTree.Node, text: string): void {
       for (const className of text.split(/\s/)) {
         const bareClass = stripVariants(className);
-        const match = compiled.find(({ patterns }) => patterns.some((pattern) => pattern.test(bareClass)));
+        const match = compiled.find(({ patterns }) =>
+          patterns.some((pattern) => pattern.test(bareClass)),
+        );
         if (match === undefined) continue;
         const { component, importPath } = match;
-        const messageId = importPath === undefined ? "useComponent" : "useComponentFrom";
-        context.report({ node, messageId, data: { component, importPath, className: bareClass } });
+        const messageId =
+          importPath === undefined ? "useComponent" : "useComponentFrom";
+        context.report({
+          node,
+          messageId,
+          data: { component, importPath, className: bareClass },
+        });
         return;
       }
     }
 
     return {
       Literal(node) {
-        if (typeof node.value === "string") reportReplacedClass(node, node.value);
+        if (typeof node.value === "string")
+          reportReplacedClass(node, node.value);
       },
       TemplateElement(node) {
         reportReplacedClass(node, node.value.raw);
