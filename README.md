@@ -7,7 +7,7 @@ Opinionated lint rules and presets for TypeScript, React and Tailwind codebases.
 | [`@tstr/linter`](packages/linter) | Rules, presets and the `tstr()` config, for Bun, oxlint and ESLint |
 | [`@tstr/cli`](packages/cli) | Interactive setup (unreleased) |
 
-For Bun 1.5 or later, use [the Bun preset](packages/linter/README.md#bun-15) with the built-in linter.
+For Bun 1.5 or later, use [the Bun preset](packages/linter/docs/configuration.md#bun-15) with the built-in linter.
 
 ## Quick start
 
@@ -25,7 +25,7 @@ export default defineConfig(tstr());
 
 `tstr()` reads `package.json`, `tsconfig.json` and `components.json`, then turns on every preset the project can run, such as React rules with `react` and design-system rules with `tailwindcss`. Pass `false` to turn a preset off, or options to configure it. For ESLint, use `export default await tstr()` from `@tstr/linter/eslint`.
 
-The [package README](packages/linter/README.md) covers the presets, options, layout, vendored code and every rule.
+The [configuration reference](packages/linter/docs/configuration.md) covers the presets, options, layout and vendored code, and [Rules](packages/linter/docs/rules.md) lists every rule.
 
 ## Rules
 
@@ -66,7 +66,7 @@ The [package README](packages/linter/README.md) covers the presets, options, lay
 | `design-system` | [`icon-size-classes`](packages/linter/src/rules/icon-size-classes/icon-size-classes.md) | Disallow the `size` prop on icons; use a `size-*` class |
 | `meta` | [`root-config-without-rules`](packages/linter/src/rules/root-config-without-rules/root-config-without-rules.md) | Disallow inline rules in the root lint config; extend intent-named files |
 
-The presets also configure built-in and third-party rules, such as typescript-eslint's strict rules and complexity limits. See the [package README](packages/linter/README.md#presets).
+The presets also configure built-in and third-party rules, such as typescript-eslint's strict rules and complexity limits. See [Presets](packages/linter/docs/configuration.md#presets).
 
 ## Development
 
