@@ -1,5 +1,11 @@
 # @tstr/linter
 
+## 0.26.2
+
+### Patch Changes
+
+- [`150a6cc`](https://github.com/Tryferos/linter/commit/150a6cc8eddac4cbab8c1dc9cb79bdf3f0300f37) Thanks [@Tryferos](https://github.com/Tryferos)! - Show the code each rule blocks in the README, with what to write instead.
+
 ## 0.26.1
 
 ### Patch Changes
