@@ -1,5 +1,11 @@
 # @tstr/linter
 
+## 0.26.1
+
+### Patch Changes
+
+- [`f32c17d`](https://github.com/Tryferos/linter/commit/f32c17da0514cfc5ff383883f868273c395be5aa) Thanks [@Tryferos](https://github.com/Tryferos)! - Shorten the README, and move the full configuration reference and rule list to `docs/`.
+
 ## 0.26.0
 
 ### Minor Changes
