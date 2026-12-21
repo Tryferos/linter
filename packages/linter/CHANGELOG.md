@@ -1,5 +1,15 @@
 # @tstr/linter
 
+## 0.26.0
+
+### Minor Changes
+
+- [`bb25db9`](https://github.com/Tryferos/linter/commit/bb25db9f82e9185e2df7edaf3c01acb5f90f172e) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `list-item-children` to the `explicit-behavior` preset: `<ul>` and `<ol>` may only hold `<li>`, and a component that returns `<li>` in one branch must do so in all of them.
+
+- [`bfcbf5f`](https://github.com/Tryferos/linter/commit/bfcbf5f51cc8db0652a2ad9b902c86d2ec0e98bb) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `listener-teardown` to the `explicit-behavior` preset: a function that adds a global listener must return a teardown or pass a `signal`, and `setInterval` can no longer drop its id.
+
+- [`a0e962e`](https://github.com/Tryferos/linter/commit/a0e962e0d49a75a21e2068ab6ce5d3d8e0e6c4fa) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `no-duplicate-sibling-keys` to the `explicit-behavior` preset: two elements written next to each other can no longer share a `key`.
+
 ## 0.25.0
 
 ### Minor Changes
