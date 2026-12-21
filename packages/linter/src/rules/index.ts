@@ -14,6 +14,7 @@ import { noAccumulatingSpread } from "./no-accumulating-spread/no-accumulating-s
 import { noAnonymousDefaultExport } from "./no-anonymous-default-export/no-anonymous-default-export.ts";
 import { noBarrelFile } from "./no-barrel-file/no-barrel-file.ts";
 import { noConsole } from "./no-console/no-console.ts";
+import { noDuplicateSiblingKeys } from "./no-duplicate-sibling-keys/no-duplicate-sibling-keys.ts";
 import { noElseAfterGuard } from "./no-else-after-guard/no-else-after-guard.ts";
 import { noEnum } from "./no-enum/no-enum.ts";
 import { noHookImports } from "./no-hook-imports/no-hook-imports.ts";
@@ -57,6 +58,7 @@ export const rules = {
   "no-anonymous-default-export": noAnonymousDefaultExport,
   "no-barrel-file": noBarrelFile,
   "no-console": noConsole,
+  "no-duplicate-sibling-keys": noDuplicateSiblingKeys,
   "no-else-after-guard": noElseAfterGuard,
   "no-enum": noEnum,
   "no-hook-imports": noHookImports,

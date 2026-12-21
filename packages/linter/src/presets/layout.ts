@@ -63,4 +63,5 @@ export const VENDORED_KEPT_RULES = [
   "react/button-has-type",
   "@eslint-react/dom-no-missing-button-type",
   "tstr/no-side-effect-imports",
+  "tstr/no-duplicate-sibling-keys",
 ];

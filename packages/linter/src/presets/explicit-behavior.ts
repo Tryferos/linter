@@ -7,11 +7,12 @@ export interface ExplicitBehaviorOptions {
 
 /**
  * WHAT: Requires `===`, an explicit `type` on every `<button>`, a name on every import except stylesheets, keys that
- * aren't array indexes, and `.catch` handlers that do something with the error.
+ * aren't array indexes or a sibling's key, and `.catch` handlers that do something with the error.
  *
  * WHY: Each has a hidden default: `==` converts its operands, a button without a type submits its form, an import
  * without a name runs code the import line doesn't show, an index key gives an item's state to whichever item
- * moves into its place, and `.catch(() => undefined)` turns a failure into nothing.
+ * moves into its place, a key shared by siblings lets React drop one, and `.catch(() => undefined)` turns a failure into
+ * nothing.
  *
  * In oxlint it turns off `import/no-unassigned-import`, which `no-side-effect-imports` replaces with a stylesheet
  * exception.
@@ -23,6 +24,7 @@ export function explicitBehaviorRules(options: ExplicitBehaviorOptions = {}): Ru
       eqeqeq: "error",
       "react/button-has-type": "error",
       "react/no-array-index-key": "error",
+      "tstr/no-duplicate-sibling-keys": "error",
       "tstr/no-side-effect-imports": sideEffectImports,
       "tstr/no-silent-catch": "error",
       "import/no-unassigned-import": "off",
@@ -31,6 +33,7 @@ export function explicitBehaviorRules(options: ExplicitBehaviorOptions = {}): Ru
       eqeqeq: "error",
       "@eslint-react/dom-no-missing-button-type": "error",
       "@eslint-react/no-array-index-key": "error",
+      "tstr/no-duplicate-sibling-keys": "error",
       "tstr/no-side-effect-imports": sideEffectImports,
       "tstr/no-silent-catch": "error",
     },

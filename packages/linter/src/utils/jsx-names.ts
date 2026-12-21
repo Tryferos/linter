@@ -17,3 +17,11 @@ export function getJsxName(name: TSESTree.JSXTagNameExpression): string {
 export function isIconName(name: string): boolean {
   return ICON_NAME.test(name);
 }
+
+export function getJsxAttributeValue(element: TSESTree.JSXElement, name: string): TSESTree.JSXAttribute["value"] {
+  const attribute = element.openingElement.attributes.find(
+    (candidate): candidate is TSESTree.JSXAttribute =>
+      candidate.type === AST_NODE_TYPES.JSXAttribute && candidate.name.name === name,
+  );
+  return attribute?.value ?? null;
+}
