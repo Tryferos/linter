@@ -1,6 +1,6 @@
 # Configuration
 
-The full reference for `@tstr/linter`. New here? Start with the [README](../README.md). Every rule is listed in [Rules](rules.md).
+The full reference for `@tstr/linter`. New here? Start with the [README](../README.md). It also lists [every rule](../README.md#what-it-blocks).
 
 ## Bun 1.5
 
@@ -185,7 +185,7 @@ maintaining({
 | `named-values` | `ignore`, the numbers allowed without a name, and `no-literal-comparison` |
 | `react-effects` | `no-restricted-effect-calls` |
 
-The other presets take no options. Each rule's page, linked from [Rules](rules.md), describes its own.
+The other presets take no options. Each rule's page, linked from the [README](../README.md#what-it-blocks), describes its own.
 
 ### Layout
 

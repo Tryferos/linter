@@ -25,7 +25,7 @@ export default defineConfig(tstr());
 
 `tstr()` reads `package.json`, `tsconfig.json` and `components.json`, then turns on every preset the project can run, such as React rules with `react` and design-system rules with `tailwindcss`. Pass `false` to turn a preset off, or options to configure it. For ESLint, use `export default await tstr()` from `@tstr/linter/eslint`.
 
-The [configuration reference](packages/linter/docs/configuration.md) covers the presets, options, layout and vendored code, and [Rules](packages/linter/docs/rules.md) lists every rule.
+The [configuration reference](packages/linter/docs/configuration.md) covers the presets, options, layout and vendored code, and the [package README](packages/linter/README.md#what-it-blocks) lists every rule.
 
 ## Rules
 
