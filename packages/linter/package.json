@@ -1,7 +1,7 @@
 {
   "name": "@tstr/linter",
   "version": "0.24.0",
-  "description": "Opinionated TypeScript lint rules and presets for oxlint and ESLint",
+  "description": "Opinionated TypeScript lint rules and presets for Bun, oxlint and ESLint",
   "type": "module",
   "license": "MIT",
   "author": "Tryferos",
@@ -34,6 +34,10 @@
     "./layout": {
       "types": "./dist/layout.d.mts",
       "default": "./dist/layout.mjs"
+    },
+    "./bun": {
+      "types": "./dist/bun/tstr.d.mts",
+      "default": "./dist/bun/tstr.mjs"
     },
     "./oxlint": {
       "types": "./dist/oxlint/tstr.d.mts",

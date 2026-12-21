@@ -1,11 +1,13 @@
 # tstr linter
 
-Opinionated lint rules and presets for TypeScript, React and Tailwind codebases. One plugin runs in both **oxlint** (as a JS plugin) and **ESLint**.
+Opinionated lint rules and presets for TypeScript, React and Tailwind codebases. One plugin runs in **Bun**, **oxlint** and **ESLint**.
 
 | Package | Description |
 | ------- | ----------- |
-| [`@tstr/linter`](packages/linter) | Rules, presets and the `tstr()` config, for oxlint and ESLint |
+| [`@tstr/linter`](packages/linter) | Rules, presets and the `tstr()` config, for Bun, oxlint and ESLint |
 | [`@tstr/cli`](packages/cli) | Interactive setup (unreleased) |
+
+For Bun 1.5 or later, use [the Bun preset](packages/linter/README.md#bun-15) with the built-in linter.
 
 ## Quick start
 

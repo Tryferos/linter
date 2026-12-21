@@ -1,6 +1,6 @@
 # @tstr/linter
 
-Opinionated lint rules for TypeScript codebases. One plugin runs in both **oxlint** (as a JS plugin) and **ESLint**.
+Opinionated lint rules for TypeScript codebases. One plugin runs in **Bun**, **oxlint** and **ESLint**.
 
 ## Install
 
@@ -8,6 +8,21 @@ Opinionated lint rules for TypeScript codebases. One plugin runs in both **oxlin
 bun add -d @tstr/linter oxlint
 # design-system preset: also add @shadcn/lint
 ```
+
+## Bun 1.5
+
+Install `@tstr/linter` with `bun add -d @tstr/linter`. Bun reads the Oxlint config format directly, so the filename stays the same.
+
+```ts
+// oxlint.config.ts
+import { tstr } from "@tstr/linter/bun";
+
+export default tstr();
+```
+
+Run `bun lint --no-script` to bypass any existing lint script. Use `bun lint --no-script --doctor` to inspect native and plugin rules.
+
+The Bun preset uses the same project detection, layout, vendored files and preset options as oxlint. It enables type-aware rules by default without installing `oxlint` or `oxlint-tsgolint`. Pass `strictTypes: false` to opt out. Bun 1.5 lacks `typescript/no-unsafe-class-instance-assignment` and the patched Effect integration. Keep oxlint if you rely on either check.
 
 ## One config
 
