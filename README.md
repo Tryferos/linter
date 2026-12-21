@@ -29,7 +29,7 @@ The [package README](packages/linter/README.md) covers the presets, options, lay
 
 ## Rules
 
-29 rules, each grouped under the preset that turns it on. Every rule runs in both oxlint and ESLint.
+32 rules, each grouped under the preset that turns it on. Every rule runs in both oxlint and ESLint.
 
 | Preset | Rule | Description |
 | ------ | ---- | ----------- |
@@ -44,6 +44,9 @@ The [package README](packages/linter/README.md) covers the presets, options, lay
 | `maintaining` | [`no-raw-fetch`](packages/linter/src/rules/no-raw-fetch/no-raw-fetch.md) | Disallow global `fetch` outside the API client module |
 | `named-values` | [`no-literal-comparison`](packages/linter/src/rules/no-literal-comparison/no-literal-comparison.md) | Disallow comparing against string literals; compare against a named value |
 | `named-values` | [`named-conditions`](packages/linter/src/rules/named-conditions/named-conditions.md) | Require comparisons in an `if` to be named first, except `null`, `undefined` and empty-length guards |
+| `explicit-behavior` | [`list-item-children`](packages/linter/src/rules/list-item-children/list-item-children.md) | Require the children of `<ul>` and `<ol>` to be `<li>`, in every branch of an item component |
+| `explicit-behavior` | [`listener-teardown`](packages/linter/src/rules/listener-teardown/listener-teardown.md) | Require functions that add a global listener or start an interval to offer a way to stop it |
+| `explicit-behavior` | [`no-duplicate-sibling-keys`](packages/linter/src/rules/no-duplicate-sibling-keys/no-duplicate-sibling-keys.md) | Disallow the same `key` on two elements written next to each other |
 | `explicit-behavior` | [`no-side-effect-imports`](packages/linter/src/rules/no-side-effect-imports/no-side-effect-imports.md) | Require every import to bind a name, except stylesheets |
 | `explicit-behavior` | [`no-silent-catch`](packages/linter/src/rules/no-silent-catch/no-silent-catch.md) | Disallow `.catch` handlers that drop the error, like `.catch(() => undefined)` |
 | `modular-code` | [`no-param-mutation`](packages/linter/src/rules/no-param-mutation/no-param-mutation.md) | Disallow `Object.assign` and similar calls that change a parameter |

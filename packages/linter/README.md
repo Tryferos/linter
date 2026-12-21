@@ -110,7 +110,7 @@ These presets mostly configure built-in and third-party rules:
 | Preset | Enables | Extra install (oxlint) | Extra install (ESLint) |
 | ------ | ------- | ---------------------- | ---------------------- |
 | `strict-types` | typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked` rules, no unsafe type assertions, no `void` expressions, `import type` for type-only imports, exhaustive `switch` over unions, a compare function in sorts, booleans in conditions | `oxlint-tsgolint` | `typescript-eslint` |
-| `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports`, `no-silent-catch`, no array index as `key` | none | `@eslint-react/eslint-plugin` |
+| `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports`, `no-silent-catch`, `list-item-children`, `listener-teardown`, `no-duplicate-sibling-keys`, no array index as `key` | none | `@eslint-react/eslint-plugin` |
 | `modern-syntax` | property shorthand, `replaceAll`, `Set` for membership checks, `no-accumulating-spread` | none | `eslint-plugin-unicorn` |
 | `modular-code` | limits on cognitive complexity (10, `cognitive-complexity`: a `switch` counts as 1 and its cases add no nesting), nesting (3), parameters (4), file length (300) and function length (100), no nested ternaries, `no-else-after-guard`, no parameter reassignment, `no-param-mutation` | none | none |
 | `named-values` | no magic numbers except `0`, `1` and `-1`, `no-literal-comparison`, `named-conditions` | none | `typescript-eslint` |
@@ -229,7 +229,7 @@ extends: [structure({ layout }), components({ layout }), designSystem({ layout }
 
 ### Vendored code
 
-`vendored(layout, presets)` turns off the rules of `presets` in the layout's `vendored` files, so generated code keeps its own style while the presets you leave out still check it. Rules that catch bugs stay on: `no-unused-vars`, `shadcn/no-unknown-classes`, `module-boundaries`, `eqeqeq`, the button type rule and `no-side-effect-imports`. `tstr()` relaxes `explicit-behavior` this way too, so vendored lists can key by index:
+`vendored(layout, presets)` turns off the rules of `presets` in the layout's `vendored` files, so generated code keeps its own style while the presets you leave out still check it. Rules that catch bugs stay on: `no-unused-vars`, `shadcn/no-unknown-classes`, `module-boundaries`, `eqeqeq`, the button type rule, `no-side-effect-imports`, `list-item-children`, `listener-teardown` and `no-duplicate-sibling-keys`. `tstr()` relaxes `explicit-behavior` this way too, so vendored lists can key by index:
 
 ```ts
 // oxlint.config.ts
@@ -288,6 +288,8 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`icon-size-classes`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/icon-size-classes/icon-size-classes.md) | Disallow the `size` prop on icons; use a `size-*` class | ✅ | ✅ |
 | [`identifier-casing`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/identifier-casing/identifier-casing.md) | Require a chosen casing for each kind of name | ✅ | ✅ |
 | [`kind-file-names`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/kind-file-names/kind-file-names.md) | Require the files in each kind folder to follow its name pattern | ✅ | ✅ |
+| [`list-item-children`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/list-item-children/list-item-children.md) | Require the children of `<ul>` and `<ol>` to be `<li>`, in every branch of an item component | ✅ | ✅ |
+| [`listener-teardown`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/listener-teardown/listener-teardown.md) | Require functions that add a global listener or start an interval to offer a way to stop it | ✅ | ✅ |
 | [`main-component-first`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/main-component-first/main-component-first.md) | Start component files with the component they are named after, export no other component, keep helpers small, keep JSX out of variables | ✅ | ✅ |
 | [`model-namespace-import`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/model-namespace-import/model-namespace-import.md) | Import and use models as a namespace named after the file | ✅ | ✅ |
 | [`module-boundaries`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/module-boundaries/module-boundaries.md) | Let each layer import only itself and lower layers, and features only through their entry | ✅ | ✅ |
@@ -296,6 +298,7 @@ The plugin can also be wired manually: `jsPlugins: ["@tstr/linter"]` in oxlint, 
 | [`no-anonymous-default-export`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-anonymous-default-export/no-anonymous-default-export.md) | Disallow anonymous values as default exports | ✅ | ✅ |
 | [`no-barrel-file`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-barrel-file/no-barrel-file.md) | Disallow files that only re-export other modules, except feature entries | ✅ | ✅ |
 | [`no-console`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-console/no-console.md) | Disallow `console` outside the logger module | ✅ | ✅ |
+| [`no-duplicate-sibling-keys`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-duplicate-sibling-keys/no-duplicate-sibling-keys.md) | Disallow the same `key` on two elements written next to each other | ✅ | ✅ |
 | [`no-else-after-guard`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-else-after-guard/no-else-after-guard.md) | Disallow `else` after a block that ends in `return`, `throw`, `continue` or `break` | ✅ | ✅ |
 | [`no-enum`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-enum/no-enum.md) | Disallow TypeScript enums; use `as const` objects or unions | ✅ | ✅ |
 | [`no-hook-imports`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-hook-imports/no-hook-imports.md) | Disallow importing hooks into `lib` and `data` files, so plain code stays free of React and stores | ✅ | ✅ |
