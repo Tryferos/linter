@@ -1,5 +1,11 @@
 # @tstr/linter
 
+## 0.25.0
+
+### Minor Changes
+
+- [`2b341eb`](https://github.com/Tryferos/linter/commit/2b341eb12158c13290f523372586618fb4f1c186) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `@tstr/linter/bun` for Bun 1.5's built-in linter. Use `export default tstr()` in `oxlint.config.ts` without installing Oxlint. Type-aware rules are on by default, except for the Oxlint-only class instance assignment check. The patched Effect preset remains exclusive to Oxlint.
+
 ## 0.24.0
 
 ### Minor Changes
