@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import type { OxlintConfig } from "oxlint";
@@ -7,6 +8,7 @@ import {
   type PresetName,
   type PresetOptions,
   presetOptions,
+  reportSkipped,
   resolveTstr,
   type TstrOptions,
   VENDORED_PRESETS,
@@ -78,14 +80,22 @@ const VENDORED_CATEGORY_RULES = [
   "jsx-a11y/prefer-tag-over-role",
 ];
 
-const EFFECT_PRESET = "@effect/tsgo/oxlint-presets/strict.json";
+const EFFECT_PACKAGE = "@effect/tsgo";
+const EFFECT_PRESET = `${EFFECT_PACKAGE}/oxlint-presets/strict.json`;
 
-function effectPreset(cwd: string): OxlintConfig | undefined {
-  try {
-    return createRequire(join(cwd, "package.json"))(EFFECT_PRESET) as OxlintConfig;
-  } catch {
-    return undefined;
+function isOxlintConfig(value: unknown): value is OxlintConfig {
+  return typeof value === "object" && value !== null;
+}
+
+function effectPreset(cwd: string): OxlintConfig[] {
+  const projectRequire = createRequire(join(cwd, "package.json"));
+  const folders = projectRequire.resolve.paths(EFFECT_PRESET) ?? [];
+  if (!folders.some((folder) => existsSync(join(folder, EFFECT_PRESET)))) {
+    reportSkipped([{ name: "effect", missing: [EFFECT_PACKAGE] }]);
+    return [];
   }
+  const preset: unknown = projectRequire(EFFECT_PRESET);
+  return isOxlintConfig(preset) ? [preset] : [];
 }
 
 function pluginOf(rule: string): string | undefined {
@@ -107,6 +117,7 @@ function vendoredConfig(presets: OxlintConfig[], layout: Layout, plugins: Plugin
 
 export function buildConfig(options: OxlintTstrOptions, strict: () => OxlintConfig): OxlintConfig {
   const resolved = resolveTstr("oxlint", options);
+  reportSkipped(resolved.skipped);
   const presetsByName: Builders = { ...builders, strictTypes: strict };
   const build = (name: PresetName) => presetsByName[name](options, resolved.context);
   const { dependencies } = resolved.project;
@@ -119,7 +130,7 @@ export function buildConfig(options: OxlintTstrOptions, strict: () => OxlintConf
     ...(dependencies.has("next") ? NEXT_PLUGINS : []),
   ];
   const presets = resolved.presets.map(build);
-  const effect = (options.effect ?? dependencies.has("effect")) ? effectPreset(options.cwd ?? process.cwd()) : undefined;
+  const effect = (options.effect ?? dependencies.has("effect")) ? effectPreset(options.cwd ?? process.cwd()) : [];
   const relaxed = resolved.presets
     .filter((name) => VENDORED_PRESETS.includes(name))
     .map(build);
@@ -127,8 +138,8 @@ export function buildConfig(options: OxlintTstrOptions, strict: () => OxlintConf
     plugins,
     categories: { correctness: "error", suspicious: "error", ...options.categories },
     env: { browser: true, node: true },
-    options: { reportUnusedDisableDirectives: "error", ...(resolved.isOn("strictTypes") || effect ? { typeAware: true } : {}) },
+    options: { reportUnusedDisableDirectives: "error", ...(resolved.isOn("strictTypes") || effect.length > 0 ? { typeAware: true } : {}) },
     ignorePatterns: resolved.ignorePatterns,
-    extends: [...presets, ...(effect ? [effect] : []), vendoredConfig(relaxed, resolved.context.layout, plugins), ...(options.extends ?? [])],
+    extends: [...presets, ...effect, vendoredConfig(relaxed, resolved.context.layout, plugins), ...(options.extends ?? [])],
   };
 }

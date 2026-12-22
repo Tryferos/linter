@@ -1,3 +1,4 @@
+import { notify } from "../utils/notices.ts";
 import { detectProject, type Project } from "../utils/project.ts";
 import type { ComponentsOptions } from "./components.ts";
 import type { DesignSystemOptions } from "./design-system.ts";
@@ -122,6 +123,9 @@ const PRESET_DEPENDENCIES: Record<Linter, Partial<Record<PresetName, string[]>>>
   },
 };
 
+/** Packages that only add rules. A project without the others, like `react`, has no use for the preset. */
+const RULE_PACKAGE = /eslint|oxlint/;
+
 /** Generated files of a dependency, never linted. */
 const GENERATED_FILES: Record<string, string[]> = {
   next: ["next-env.d.ts"],
@@ -137,14 +141,37 @@ export type PresetContext = {
   reactRefresh: boolean;
 };
 
+/** A preset the project could use, but that is off because its rules aren't installed. */
+export type SkippedPreset = {
+  name: PresetName | "effect";
+  /** Packages to install. */
+  missing: string[];
+};
+
 export type ResolvedTstr = {
   project: Project;
   context: PresetContext;
   ignorePatterns: string[];
   /** Presets that are on, in extend order. */
   presets: PresetName[];
+  skipped: SkippedPreset[];
   isOn: (name: PresetName) => boolean;
 };
+
+function findSkipped(linter: Linter, options: PresetOptions, dependencies: Set<string>): SkippedPreset[] {
+  return PRESET_ORDER.flatMap((name) => {
+    const missing = (PRESET_DEPENDENCIES[linter][name] ?? []).filter((dependency) => !dependencies.has(dependency));
+    const isUseful = missing.length > 0 && missing.every((dependency) => RULE_PACKAGE.test(dependency));
+    return options[name] === undefined && isUseful ? [{ name, missing }] : [];
+  });
+}
+
+/** Says which presets are off for lack of a package. */
+export function reportSkipped(skipped: SkippedPreset[]): void {
+  for (const { name, missing } of skipped) {
+    notify(`\`${name}\` is off. Install ${missing.join(", ")}, or pass \`${name}: false\`.`);
+  }
+}
 
 export function resolveTstr(linter: Linter, options: TstrOptions): ResolvedTstr {
   const project = detectProject(options.cwd ?? process.cwd());
@@ -164,6 +191,7 @@ export function resolveTstr(linter: Linter, options: TstrOptions): ResolvedTstr 
     },
     ignorePatterns: [...generated, ...(options.ignorePatterns ?? [])],
     presets: PRESET_ORDER.filter(isOn),
+    skipped: findSkipped(linter, options, project.dependencies),
     isOn,
   };
 }

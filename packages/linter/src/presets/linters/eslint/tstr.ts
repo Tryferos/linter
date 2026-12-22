@@ -5,6 +5,7 @@ import {
   type PresetName,
   type PresetOptions,
   presetOptions,
+  reportSkipped,
   resolveTstr,
   type TstrOptions,
   VENDORED_PRESETS,
@@ -89,6 +90,7 @@ function sharePlugins(configs: Linter.Config[], preferred: Linter.Config[]): Lin
  */
 export async function tstr(options: EslintTstrOptions = {}): Promise<Linter.Config[]> {
   const resolved = resolveTstr("eslint", options);
+  reportSkipped(resolved.skipped);
   const presets = await Promise.all(resolved.presets.map((name) => build(name, options, resolved.context)));
   const relaxed = resolved.presets.flatMap((name, index) =>
     (VENDORED_PRESETS.includes(name) ? [presets[index] ?? []] : []));
