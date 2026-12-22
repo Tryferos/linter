@@ -19,6 +19,27 @@ A rule is tested when every case-coverage check passes and no mutant survives. L
 3. Kill each survivor with a case that pins the behaviour. When no input can tell the mutant apart, the code has a redundant branch: simplify it.
 4. A `// Stryker disable next-line <Mutator>: <reason>` is the last resort, only for a quirk no test can reach (like Windows-only paths). Keep it super rare.
 
+Then make sure the rule helps rather than annoys:
+
+5. Add the fix to `test/fixes/examples.ts`: code the rule reports, and the code its message asks for. The fixed code must pass `tsc` and every other rule in `tstr()`.
+6. Add the ways around it to `test/cheats/cheats.ts`, like a disable comment, an alias or a call through `globalThis`. Add code that looks similar but is fine to `honestCode`.
+
 Utils get their own `<util>.test.ts` next to them. CI mutates the rule and util files each change touches.
 
-Run `bun run corpus` after changing a rule. It lints real projects pinned in `packages/linter/corpus/` with oxlint and ESLint, and fails when the engines disagree or the reports differ from the snapshot. A new report there is a false positive until proven otherwise; update the snapshot with `--update` only when it is right.
+## Defaults
+
+A rule is on by default when it catches bugs, its fix always works, and one file is enough to follow it. Anything else, such as taste, folder layout or names that depend on other files, is an option or a preset that a project turns on.
+
+Nothing turns off silently. When a preset, a config file or a rule can't run, `notify` says so.
+
+Read code with the parser and the scope manager, not with regular expressions.
+
+## Checks
+
+`bun run lint` lints this package with its own `tstr()`. Fix the code or the rule. `lint/this-package.ts` holds the exceptions, each with a reason.
+
+`bun run check:package` installs the packed package next to only oxlint and runs it. `@typescript-eslint/utils` needs ESLint, so import only its types.
+
+`bun run check:rules` compares the README and `docs/configuration.md` with the rules.
+
+Run `bun run corpus` after changing a rule. `bun run corpus ky` runs one project. It lints real projects pinned in `packages/linter/corpus/` with oxlint and ESLint, and fails when the engines disagree or the reports differ from the snapshot. A new report there is a false positive until proven otherwise; update the snapshot with `--update` only when it is right.
