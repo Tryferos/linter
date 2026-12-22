@@ -14,6 +14,7 @@ import { meta as eslintMeta } from "../src/presets/linters/eslint/meta.ts";
 import { models as eslintModels } from "../src/presets/linters/eslint/models.ts";
 import { naming as eslintNaming } from "../src/presets/linters/eslint/naming.ts";
 import { structure as eslintStructure } from "../src/presets/linters/eslint/structure.ts";
+import { tests as eslintTests } from "../src/presets/linters/eslint/tests.ts";
 import { types as eslintTypes } from "../src/presets/linters/eslint/types.ts";
 import { components as oxlintComponents } from "../src/presets/linters/oxlint/components.ts";
 import { explicitBehavior as oxlintExplicitBehavior } from "../src/presets/linters/oxlint/explicit-behavior.ts";
@@ -27,6 +28,7 @@ import { meta as oxlintMeta } from "../src/presets/linters/oxlint/meta.ts";
 import { models as oxlintModels } from "../src/presets/linters/oxlint/models.ts";
 import { naming as oxlintNaming } from "../src/presets/linters/oxlint/naming.ts";
 import { structure as oxlintStructure } from "../src/presets/linters/oxlint/structure.ts";
+import { tests as oxlintTests } from "../src/presets/linters/oxlint/tests.ts";
 import { types as oxlintTypes } from "../src/presets/linters/oxlint/types.ts";
 import { strictTypes as eslintStrictTypes } from "../src/presets/linters/eslint/strict-types.ts";
 import { strictTypes as oxlintStrictTypes } from "../src/presets/linters/oxlint/strict-types.ts";
@@ -51,6 +53,7 @@ const oxlintPresets = {
   "modern-syntax": oxlintModernSyntax(),
   "modular-code": oxlintModularCode(),
   "react-effects": oxlintReactEffects(),
+  tests: oxlintTests(),
 };
 
 const eslintPresets = {
@@ -67,6 +70,7 @@ const eslintPresets = {
   "modern-syntax": eslintModernSyntax(),
   "modular-code": eslintModularCode(),
   "react-effects": eslintReactEffects(),
+  tests: eslintTests(),
 };
 
 function isTstrRule(name: string): boolean {

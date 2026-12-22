@@ -48,6 +48,7 @@ const builders: Builders = {
   reactCompiler: async () => (await import("./react-compiler.ts")).reactCompiler(),
   reactEffects: async (options) =>
     (await import("./react-effects.ts")).reactEffects(presetOptions(options.reactEffects)),
+  tests: async (options) => (await import("./tests.ts")).tests(presetOptions(options.tests)),
 };
 
 function build(name: PresetName, options: PresetOptions, context: PresetContext): Promise<Linter.Config[]> {

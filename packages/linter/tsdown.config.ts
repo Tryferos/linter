@@ -24,6 +24,7 @@ export const config = defineConfig({
     "oxlint/named-values": "src/presets/linters/oxlint/named-values.ts",
     "oxlint/react-compiler": "src/presets/linters/oxlint/react-compiler.ts",
     "oxlint/react-effects": "src/presets/linters/oxlint/react-effects.ts",
+    "oxlint/tests": "src/presets/linters/oxlint/tests.ts",
     "eslint/types": "src/presets/linters/eslint/types.ts",
     "eslint/naming": "src/presets/linters/eslint/naming.ts",
     "eslint/maintaining": "src/presets/linters/eslint/maintaining.ts",
@@ -39,6 +40,7 @@ export const config = defineConfig({
     "eslint/named-values": "src/presets/linters/eslint/named-values.ts",
     "eslint/react-compiler": "src/presets/linters/eslint/react-compiler.ts",
     "eslint/react-effects": "src/presets/linters/eslint/react-effects.ts",
+    "eslint/tests": "src/presets/linters/eslint/tests.ts",
   },
   /** Projects may not have it, so only its types are used, and none of them are part of the public ones. */
   deps: { neverBundle: [/^@typescript-eslint\/utils/] },

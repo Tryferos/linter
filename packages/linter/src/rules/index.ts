@@ -19,6 +19,7 @@ import { noConsole } from "./no-console/no-console.ts";
 import { noDuplicateSiblingKeys } from "./no-duplicate-sibling-keys/no-duplicate-sibling-keys.ts";
 import { noElseAfterGuard } from "./no-else-after-guard/no-else-after-guard.ts";
 import { noEnum } from "./no-enum/no-enum.ts";
+import { noHollowTests } from "./no-hollow-tests/no-hollow-tests.ts";
 import { noHookImports } from "./no-hook-imports/no-hook-imports.ts";
 import { noImportCycle } from "./no-import-cycle/no-import-cycle.ts";
 import { noInlineTypeOperators } from "./no-inline-type-operators/no-inline-type-operators.ts";
@@ -69,6 +70,7 @@ export const rules = {
   "no-duplicate-sibling-keys": noDuplicateSiblingKeys,
   "no-else-after-guard": noElseAfterGuard,
   "no-enum": noEnum,
+  "no-hollow-tests": noHollowTests,
   "no-hook-imports": noHookImports,
   "no-import-cycle": noImportCycle,
   "no-inline-type-operators": noInlineTypeOperators,

@@ -15,7 +15,8 @@ export type RuleCategory =
   | "named-values"
   | "modern-syntax"
   | "modular-code"
-  | "react-effects";
+  | "react-effects"
+  | "tests";
 
 export interface TstrRuleDocs {
   /** Intent preset that enables the rule. */

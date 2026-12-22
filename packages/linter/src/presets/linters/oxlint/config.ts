@@ -26,6 +26,7 @@ import { naming } from "./naming.ts";
 import { reactCompiler } from "./react-compiler.ts";
 import { reactEffects } from "./react-effects.ts";
 import { structure } from "./structure.ts";
+import { tests } from "./tests.ts";
 import { types } from "./types.ts";
 import { vendored } from "./vendored.ts";
 
@@ -64,6 +65,7 @@ const builders: Omit<Builders, "strictTypes"> = {
   namedValues: (options) => namedValues(presetOptions(options.namedValues)),
   reactCompiler: () => reactCompiler(),
   reactEffects: (options) => reactEffects(presetOptions(options.reactEffects)),
+  tests: (options) => tests(presetOptions(options.tests)),
 };
 
 /** Rules from oxlint's categories that flag patterns shadcn-style components use on purpose. */

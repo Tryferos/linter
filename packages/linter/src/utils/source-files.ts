@@ -31,6 +31,13 @@ export function isTestFile(filename: string): boolean {
   return TEST_FILE.test(filename);
 }
 
+const TEST_FOLDER = /(?:^|\/)(?:__tests__|tests?|e2e)\//;
+
+/** Whether a file is in a folder like `test/`, where not every project names its tests `.test`. */
+export function isInTestFolder(cwd: string, filename: string): boolean {
+  return TEST_FOLDER.test(normalizePath(relative(cwd, filename)));
+}
+
 interface LintedFile {
   cwd: string;
   filename: string;

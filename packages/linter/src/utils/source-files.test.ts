@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { DEFAULT_KIND_FOLDERS, getPathInside, getSourcePath, isTestFile, stripExtensions } from "./source-files.ts";
+import { DEFAULT_KIND_FOLDERS, getPathInside, getSourcePath, isInTestFolder, isTestFile, stripExtensions } from "./source-files.ts";
 
 it("documents the default kind folders", () => {
   const docs = readFileSync(new URL("../rules/concern-folder-size/concern-folder-size.md", import.meta.url), "utf8");
@@ -11,6 +11,12 @@ it("documents the default kind folders", () => {
 it("recognises test files by their full extension", () => {
   expect(isTestFile("a.test.mts")).toBe(true);
   expect(isTestFile("a.test.tsx.snap")).toBe(false);
+});
+
+it("recognises test folders inside the project", () => {
+  expect(["test/a.ts", "src/tests/a.ts", "__tests__/a.ts", "e2e/a.ts"].filter((file) => !isInTestFolder("/repo", file))).toEqual([]);
+  expect(isInTestFolder("/repo/test/app", "/repo/test/app/src/a.ts")).toBe(false);
+  expect(["src/latest/a.ts", "test.ts", "src/testing/a.ts"].filter((file) => isInTestFolder("/repo", file))).toEqual([]);
 });
 
 it("finds no path inside a root for its parent", () => {

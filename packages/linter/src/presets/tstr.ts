@@ -11,6 +11,7 @@ import type { NamedValuesOptions } from "./named-values.ts";
 import type { NamingOptions } from "./naming.ts";
 import type { ReactEffectsOptions } from "./react-effects.ts";
 import type { StructureOptions } from "./structure.ts";
+import type { TestsOptions } from "./tests.ts";
 import type { TypesOptions } from "./types.ts";
 
 /**
@@ -51,6 +52,8 @@ export type PresetOptions = {
    * `eslint-plugin-react-hooks`.
    */
   reactEffects?: boolean | ReactEffectsOptions;
+  /** Always on. */
+  tests?: boolean | TestsOptions;
 };
 
 export type PresetName = keyof PresetOptions;
@@ -86,6 +89,7 @@ export const PRESET_ORDER: PresetName[] = [
   "namedValues",
   "reactCompiler",
   "reactEffects",
+  "tests",
 ];
 
 /** Presets whose rules are about style, so they are turned off in vendored files. */
