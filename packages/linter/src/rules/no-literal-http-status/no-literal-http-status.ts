@@ -1,4 +1,4 @@
-import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
+import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import { createRule } from "../../utils/create-rule.ts";
 import { getNumberLiteral, isInteger } from "../../utils/number-literal.ts";
 import { getMemberName, getPropertyKeyName } from "../../utils/static-name.ts";

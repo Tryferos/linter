@@ -1,4 +1,4 @@
-import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
+import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import { createRule } from "../../utils/create-rule.ts";
 
 export type Casing = "camelCase" | "PascalCase" | "UPPER_CASE" | "snake_case";

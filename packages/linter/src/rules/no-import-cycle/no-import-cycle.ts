@@ -1,4 +1,4 @@
-import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
+import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import { createRule } from "../../utils/create-rule.ts";
 import { findImportCycle } from "../../utils/import-cycles.ts";
 import { aliasesSchema, type Aliases } from "../../utils/importers.ts";

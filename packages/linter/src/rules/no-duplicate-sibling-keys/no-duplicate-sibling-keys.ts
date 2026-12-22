@@ -1,4 +1,4 @@
-import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
+import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import { createRule } from "../../utils/create-rule.ts";
 import { getJsxAttributeValue, getJsxName } from "../../utils/jsx-names.ts";
 import { getRenderedValues } from "../../utils/rendered-values.ts";

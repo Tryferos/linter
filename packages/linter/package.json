@@ -185,7 +185,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@typescript-eslint/utils": "^8.74.0"
+    "@typescript-eslint/types": "^8.74.0",
+    "get-tsconfig": "^4.14.8",
+    "oxc-parser": "^0.164.0"
   },
   "peerDependencies": {
     "@effect/tsgo": ">=0.76.0",
@@ -247,8 +249,10 @@
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/vitest-runner": "10.1.1",
     "@types/babel__core": "^7.20.5",
+    "@types/react": "^19",
     "@typescript-eslint/parser": "^8.74.0",
     "@typescript-eslint/rule-tester": "^8.74.0",
+    "@typescript-eslint/utils": "^8.74.0",
     "eslint": "^10.16.0",
     "eslint-config-next": "^16.5.1",
     "eslint-plugin-react-hooks": "7.1.1",
@@ -258,6 +262,7 @@
     "next": "^16.5.1",
     "oxlint": "^1.96.0",
     "oxlint-tsgolint": "^7.0.2009",
+    "react": "^19",
     "tsdown": "^0.23.7",
     "typescript-eslint": "^8.74.0"
   }

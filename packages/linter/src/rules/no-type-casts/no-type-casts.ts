@@ -1,4 +1,4 @@
-import type { TSESTree } from "@typescript-eslint/utils";
+import type { TSESTree } from "@typescript-eslint/types";
 import { createRule } from "../../utils/create-rule.ts";
 
 export type NoTypeCastsOptions = {

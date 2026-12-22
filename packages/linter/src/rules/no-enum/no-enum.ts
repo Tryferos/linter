@@ -1,3 +1,5 @@
+import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
+import type { RuleFixer, SourceCode } from "@typescript-eslint/utils/ts-eslint";
 import { createRule } from "../../utils/create-rule.ts";
 
 type Options = [];

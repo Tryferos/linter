@@ -1,4 +1,4 @@
-import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
+import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
 /** What a JSX child or a returned expression may render: the values behind its braces, conditions, `&&` and `??`. */
 export function getRenderedValues(node: TSESTree.Node): TSESTree.Node[] {

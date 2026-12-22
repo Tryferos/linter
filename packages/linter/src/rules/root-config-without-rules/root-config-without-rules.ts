@@ -1,5 +1,5 @@
 import { basename } from "node:path";
-import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
+import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import { createRule } from "../../utils/create-rule.ts";
 import { getPropertyKeyName } from "../../utils/static-name.ts";
 import { getStaticPath } from "../../utils/static-path.ts";

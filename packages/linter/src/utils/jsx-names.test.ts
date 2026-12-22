@@ -1,4 +1,4 @@
-import { AST_NODE_TYPES } from "@typescript-eslint/utils";
+import { AST_NODE_TYPES } from "@typescript-eslint/types";
 import { expect, it } from "vitest";
 import { parseExpression } from "../../test/parse.ts";
 import { getJsxName, isIconName } from "./jsx-names.ts";

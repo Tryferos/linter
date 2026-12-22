@@ -1,5 +1,5 @@
 import { relative } from "node:path";
-import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/utils";
+import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import type { JSONSchema4 } from "@typescript-eslint/utils/json-schema";
 import { createRule } from "../../utils/create-rule.ts";
 import { normalizePath } from "../../utils/folders.ts";

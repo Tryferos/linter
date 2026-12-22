@@ -40,6 +40,9 @@ export const config = defineConfig({
     "eslint/react-compiler": "src/presets/linters/eslint/react-compiler.ts",
     "eslint/react-effects": "src/presets/linters/eslint/react-effects.ts",
   },
+  /** Projects may not have it, so only its types are used, and none of them are part of the public ones. */
+  deps: { neverBundle: [/^@typescript-eslint\/utils/] },
+  treeshake: { moduleSideEffects: [{ external: true, sideEffects: false }] },
   format: "esm",
   dts: true,
   clean: true,

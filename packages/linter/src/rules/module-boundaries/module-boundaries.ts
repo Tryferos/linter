@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from "node:fs";
 import { basename, dirname, resolve } from "node:path";
-import { AST_NODE_TYPES, ASTUtils, type TSESTree } from "@typescript-eslint/utils";
+import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import { createRule } from "../../utils/create-rule.ts";
 import { type Aliases, aliasesSchema } from "../../utils/importers.ts";
 import {
@@ -15,6 +15,7 @@ import {
   SCRIPT_EXTENSION,
   toPascalCase,
 } from "../../utils/layers.ts";
+import { isIdentifier } from "../../utils/static-name.ts";
 import { DEFAULT_SOURCE_ROOT, getPathInside, getSourcePath, sourceRootSchema } from "../../utils/source-files.ts";
 
 export type { Layer };
@@ -89,7 +90,8 @@ function getExportedNames(node: TSESTree.ExportNamedDeclaration): { node: TSESTr
       id.type === AST_NODE_TYPES.Identifier ? [{ node: id, name: id.name }] : [],
     );
   }
-  return ASTUtils.isIdentifier(declaration.id) ? [{ node: declaration.id, name: declaration.id.name }] : [];
+  const { id } = declaration;
+  return isIdentifier(id) ? [{ node: id, name: id.name }] : [];
 }
 
 function hasScript(folder: string, name: string): boolean {
