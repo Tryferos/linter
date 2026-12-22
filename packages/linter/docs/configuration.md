@@ -38,9 +38,11 @@ export default await tstr();
 
 | Read from | Sets |
 | --------- | ---- |
-| `package.json` | Which presets are on (see below), the oxlint `react`, `jsx-a11y` and `nextjs` plugins, ESLint's `eslint-config-next/core-web-vitals` when the project depends on `eslint-config-next`, Effect's oxlint `strict` preset when it depends on `effect` (its `import/no-anonymous-default-export` is left to `tstr/no-anonymous-default-export`), and ignores for generated files (`next-env.d.ts`, `convex/_generated/**`) |
-| `tsconfig.json` or `tsconfig.app.json` `paths` | `layout.aliases`, and `layout.sourceRoot` from the `@/` alias (otherwise `src` if it exists, else the project root) |
+| `package.json`, and lint packages in the one at the workspace root | Which presets are on (see below), the oxlint `react`, `jsx-a11y` and `nextjs` plugins, ESLint's `eslint-config-next/core-web-vitals` when the project depends on `eslint-config-next`, Effect's oxlint `strict` preset when it depends on `effect` (its `import/no-anonymous-default-export` is left to `tstr/no-anonymous-default-export`), and ignores for generated files (`next-env.d.ts`, `convex/_generated/**`, `mockServiceWorker.js`) |
+| `paths` in `tsconfig.json` or `tsconfig.app.json`, or in one they extend | `layout.aliases`, and `layout.sourceRoot` from the `@/` alias (otherwise `src` if it exists, else the project root) |
 | `components.json` `aliases.ui` | `layout.vendored` |
+
+A config file that can't be read is named on stderr, and so is a preset that is off only because a package with its rules is missing. `tstr doctor` prints the whole picture, and exits with 1 when a preset or a compiler option the rules rely on is off.
 
 A preset with extra packages is on only when the project depends on them:
 
@@ -89,10 +91,11 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 
 | Preset | Enables | Extra install |
 | ------ | ------- | ------------- |
-| `types` | `no-type-casts`, `no-utility-types`, `no-enum` | none |
+| `types` | `no-type-casts`, `no-unvalidated-json`, `no-utility-types`, `no-enum` | none |
 | `naming` | `identifier-casing` | none |
-| `maintaining` | `no-literal-http-status`, `no-literal-duration`, `no-literal-offset`, `no-process-env`, `no-raw-fetch`, `no-console`, `preferred-apis` | none |
-| `meta` | `root-config-without-rules` | none |
+| `maintaining` | `no-literal-http-status`, `no-literal-duration`, `no-literal-offset`, `no-process-env`, `no-raw-fetch`, `no-console`, `no-redundant-comments`, `preferred-apis` | none |
+| `meta` | `root-config-without-rules`, `no-unjustified-disable` | none |
+| `tests` | `no-hollow-tests`, and in `*.test.*`, `*.spec.*`, `test/`, `tests/`, `e2e/` and `__tests__/` turns off the rules on magic numbers, names, file and function length, `fetch`, `process.env` and unvalidated JSON | none |
 | `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type`, `only-export-components` (constants and, with `framework: "next"`, Next's route exports allowed; off in vendored, story and test files, and in the entries of isolated modules) | ESLint: `typescript-eslint`, `eslint-plugin-react-refresh` unless `reactRefresh: false` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
 | `structure` | `file-kind-placement`, `kind-file-names`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `type-placement`, `module-boundaries`, `no-hook-imports`, `no-barrel-file`, `no-anonymous-default-export`, `no-import-cycle` | none |
@@ -103,14 +106,14 @@ These presets mostly configure built-in and third-party rules:
 | Preset | Enables | Extra install (oxlint) | Extra install (ESLint) |
 | ------ | ------- | ---------------------- | ---------------------- |
 | `strict-types` | typescript-eslint's `strictTypeChecked` and `stylisticTypeChecked` rules, no unsafe type assertions, no `void` expressions, `import type` for type-only imports, exhaustive `switch` over unions, a compare function in sorts, booleans in conditions | `oxlint-tsgolint` | `typescript-eslint` |
-| `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports`, `no-silent-catch`, `list-item-children`, `listener-teardown`, `no-duplicate-sibling-keys`, no array index as `key` | none | `@eslint-react/eslint-plugin` |
+| `explicit-behavior` | `===` only, explicit `type` on every `<button>`, `no-side-effect-imports`, `no-silent-catch`, `no-swallowed-error`, a `cause` on rethrown errors, no `catch` that only rethrows, `list-item-children`, `listener-teardown`, `no-duplicate-sibling-keys`, no array index as `key` | none | `@eslint-react/eslint-plugin` |
 | `modern-syntax` | property shorthand, `replaceAll`, `Set` for membership checks, `no-accumulating-spread` | none | `eslint-plugin-unicorn` |
 | `modular-code` | limits on cognitive complexity (10, `cognitive-complexity`: a `switch` counts as 1 and its cases add no nesting), nesting (3), parameters (4), file length (300) and function length (100), no nested ternaries, `no-else-after-guard`, no parameter reassignment, `no-param-mutation` | none | none |
 | `named-values` | no magic numbers except `0`, `1` and `-1`, `no-literal-comparison`, `named-conditions` | none | `typescript-eslint` |
 | `react-compiler` | no `useMemo`, `useCallback` or `memo` imports from React | none | none |
 | `react-effects` | every rule of [`eslint-plugin-react-you-might-not-need-an-effect`](https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect), `set-state-in-effect`, `exhaustive-deps`, `no-restricted-effect-calls` | `eslint-plugin-react-you-might-not-need-an-effect` | `eslint-plugin-react-you-might-not-need-an-effect`, `eslint-plugin-react-hooks` |
 
-- `strict-types` is type-aware, so it needs a `tsconfig.json` that covers the linted files. It leaves `consistent-type-definitions` (`type` or `interface`) and `consistent-indexed-object-style` (`Record` or index signature) to you; the `components` preset picks `type`, which `props-above-component` needs, and the `types` preset bans `Record`.
+- `strict-types` is type-aware, so it needs a `tsconfig.json` that covers the linted files. It leaves `consistent-type-definitions` (`type` or `interface`) and `consistent-indexed-object-style` (`Record` or index signature) to you; the `components` preset picks `type`, which `props-above-component` needs. It also leaves missing returns to the compiler: turn on `noImplicitReturns`, which knows when a `switch` covers every case.
 - `react-compiler` uses `no-restricted-imports`. Setting that rule again in your own config replaces the preset's list instead of adding to it.
 
 ### oxlint
@@ -176,7 +179,8 @@ maintaining({
 | `types` | `no-type-casts`, `no-utility-types` |
 | `naming` | `identifier-casing` |
 | `maintaining` | `no-console`, `no-literal-duration`, `no-literal-http-status`, `no-literal-offset`, `no-process-env`, `no-raw-fetch`, `preferred-apis` |
-| `meta` | `root-config-without-rules` |
+| `meta` | `root-config-without-rules`, `no-unjustified-disable` |
+| `tests` | `no-hollow-tests` |
 | `components` | `main-component-first`, `no-inline-type-operators`, `props-above-component`, and `reactRefresh` (ESLint) |
 | `structure` | `concern-folder-size`, `file-kind-placement`, `kind-file-names`, `module-boundaries`, `no-anonymous-default-export`, `no-barrel-file`, `no-hook-imports`, `no-import-cycle`, `shared-component-names`, `single-use-file-grouping`, `type-placement` |
 | `explicit-behavior` | `no-side-effect-imports` |

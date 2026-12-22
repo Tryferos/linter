@@ -41,7 +41,9 @@ import { tstr } from "@tstr/linter/oxlint";
 export default defineConfig(tstr());
 ```
 
-`tstr()` reads `package.json`, `tsconfig.json` and `components.json` to pick presets, path aliases and the folder of generated UI code.
+`tstr()` reads `package.json`, `tsconfig.json` and `components.json` to pick presets, path aliases and the folder of generated UI code. In a monorepo it also finds lint packages installed in the root, and paths from the tsconfigs it `extends`.
+
+A preset that is off because a package is missing is named on stderr. `bunx tstr doctor` lists what is on, what is off and why, and which compiler options the rules rely on.
 
 <details>
 <summary>ESLint</summary>
@@ -87,12 +89,13 @@ Needs, in ESLint: `@eslint-react/eslint-plugin`
 | Rule | Blocked | Instead |
 | ---- | ------- | ------- |
 | [`no-silent-catch`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-silent-catch/no-silent-catch.md) | `void save().catch(() => undefined)` | `void save().catch(reportError)` |
+| [`no-swallowed-error`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-swallowed-error/no-swallowed-error.md) | `try { … } catch { return null; }` | Log it, return it, or `throw new Error(message, { cause: error })` |
 | [`listener-teardown`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/listener-teardown/listener-teardown.md) | `useEffect(() => { window.addEventListener("resize", update); }, [])` | Return a function that removes the listener. Same for `setInterval` |
 | [`list-item-children`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/list-item-children/list-item-children.md) | `<ul><div>…</div></ul>` | `<ul><li>…</li></ul>` |
 | [`no-duplicate-sibling-keys`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-duplicate-sibling-keys/no-duplicate-sibling-keys.md) | `<Body key={id} /><Face key={id} />` | A different `key` for each sibling |
 | [`no-side-effect-imports`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-side-effect-imports/no-side-effect-imports.md) | `import "./analytics"` | `import { startAnalytics } from "./analytics"` |
 
-Also `a == b`, `<button>` without `type`, and `key={index}`.
+Also a rethrown error without its `cause`, `a == b`, `<button>` without `type`, and `key={index}`.
 
 ### `strictTypes` and `types`
 
@@ -101,6 +104,7 @@ Also `a == b`, `<button>` without `type`, and `key={index}`.
 | Rule | Blocked | Instead |
 | ---- | ------- | ------- |
 | [`no-type-casts`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-type-casts/no-type-casts.md) | `response as User` | `userSchema.parse(response)`, `satisfies` or `as const` |
+| [`no-unvalidated-json`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-unvalidated-json/no-unvalidated-json.md) | `const user: User = await response.json()` | `userSchema.parse(await response.json())` |
 | [`no-utility-types`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-utility-types/no-utility-types.md) | `Omit<User, "id">` | A named type with its own fields |
 | [`no-enum`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-enum/no-enum.md) | `enum Role { Admin = "admin" }` | `const Role = { Admin: "admin" } as const` |
 
@@ -175,6 +179,7 @@ With `@shadcn/lint` installed, also `text-red-500`, `w-[13px]`, inline styles an
 | [`no-raw-fetch`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-raw-fetch/no-raw-fetch.md) | `fetch("/api/users")` | One API client module |
 | [`no-console`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-console/no-console.md) | `console.error(error)` | `logger.error(error)` |
 | [`preferred-apis`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/preferred-apis/preferred-apis.md) | Imports, calls and props you list | The replacement you name |
+| [`no-redundant-comments`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-redundant-comments/no-redundant-comments.md) | `// const total = 1;`, `// get the user` above `getUser()` | No comment, or one that says why |
 
 Also every number except `0`, `1` and `-1` without a name.
 
@@ -196,6 +201,15 @@ Limits: nesting 3, parameters 4, function 100 lines, file 300 lines. Also nested
 | Rule | Blocked | Instead |
 | ---- | ------- | ------- |
 | [`root-config-without-rules`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/root-config-without-rules/root-config-without-rules.md) | `rules: { … }` in `oxlint.config.ts` or `eslint.config.ts` | Rules in named files, added with `extends` |
+| [`no-unjustified-disable`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-unjustified-disable/no-unjustified-disable.md) | `/* eslint-disable */`, `// eslint-disable-next-line no-console` | `// eslint-disable-next-line no-console -- the CLI prints its result` |
+
+### `tests`
+
+| Rule | Blocked | Instead |
+| ---- | ------- | ------- |
+| [`no-hollow-tests`](https://github.com/Tryferos/linter/blob/main/packages/linter/src/rules/no-hollow-tests/no-hollow-tests.md) | `it.only(…)`, `it.skip(…)`, a test without an assertion | A test that runs and can fail |
+
+Works for Vitest, Jest, `bun:test`, `node:test` and Playwright. In test files it also turns off the rules on names, sizes and access points, so `expect(total).toBe(42)` is fine.
 
 ## Configure
 
@@ -210,5 +224,7 @@ tstr({
 ```
 
 [Configuration](https://github.com/Tryferos/linter/blob/main/packages/linter/docs/configuration.md) lists every option, the folder layout, generated code, overrides and how to use single presets.
+
+Unused files, exports and dependencies need the whole project rather than one file at a time. Run [Knip](https://knip.dev) next to the linter for those.
 
 Requires Node ≥ 22 and oxlint ≥ 1.96 or ESLint 9/10. ESM only.
