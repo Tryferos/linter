@@ -1,9 +1,11 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import type { Scope } from "@typescript-eslint/utils/ts-eslint";
 import { createRule } from "../../utils/create-rule.ts";
+import { findVariable } from "../../utils/scopes.ts";
 import { getMemberName } from "../../utils/static-name.ts";
 
-const COMPARISON_OPERATORS = new Set(["===", "!==", "==", "!=", "<", ">", "<=", ">=", "in", "instanceof"]);
+/** `in` and `instanceof` are left out: they narrow the type, which a named condition loses for most operands. */
+const COMPARISON_OPERATORS = new Set(["===", "!==", "==", "!=", "<", ">", "<=", ">="]);
 const EQUALITY_OPERATORS = new Set(["===", "!==", "==", "!="]);
 
 type MessageIds = "nameCondition";
@@ -27,13 +29,39 @@ function isGuard({ operator, left, right }: TSESTree.BinaryExpression): boolean 
   return (isLength(left) && isZero(right)) || (isZero(left) && isLength(right));
 }
 
-function findInlineComparison(node: TSESTree.Expression): TSESTree.BinaryExpression | null {
+function isReassigned({ references }: Scope.Variable): boolean {
+  return references.some((reference) => reference.isWrite() && reference.init !== true);
+}
+
+function isTypeof(node: TSESTree.Node): boolean {
+  return node.type === AST_NODE_TYPES.UnaryExpression && node.operator === "typeof";
+}
+
+/**
+ * Whether comparing `node` can narrow something TypeScript only narrows inside the `if` itself: `shape.parent` through
+ * `shape.parent.kind`, or a variable that is assigned again. `trip.status` narrows `trip`, which a named condition
+ * still does.
+ */
+function narrowsOnlyInline(node: TSESTree.Node, scope: Scope.Scope): boolean {
+  if (node.type !== AST_NODE_TYPES.MemberExpression) return false;
+  if (node.object.type === AST_NODE_TYPES.MemberExpression) return true;
+  if (node.object.type !== AST_NODE_TYPES.Identifier) return false;
+  const variable = findVariable(scope, node.object.name);
+  return variable !== undefined && isReassigned(variable);
+}
+
+function isNarrowing({ operator, left, right }: TSESTree.BinaryExpression, scope: Scope.Scope): boolean {
+  if (!EQUALITY_OPERATORS.has(operator)) return false;
+  return [left, right].some((side) => isTypeof(side) || narrowsOnlyInline(side, scope));
+}
+
+function findInlineComparison(node: TSESTree.Expression, scope: Scope.Scope): TSESTree.BinaryExpression | null {
   if (node.type === AST_NODE_TYPES.LogicalExpression) {
-    return findInlineComparison(node.left) ?? findInlineComparison(node.right);
+    return findInlineComparison(node.left, scope) ?? findInlineComparison(node.right, scope);
   }
-  if (node.type === AST_NODE_TYPES.UnaryExpression) return findInlineComparison(node.argument);
+  if (node.type === AST_NODE_TYPES.UnaryExpression) return findInlineComparison(node.argument, scope);
   if (node.type !== AST_NODE_TYPES.BinaryExpression || !COMPARISON_OPERATORS.has(node.operator)) return null;
-  return isGuard(node) ? null : node;
+  return isGuard(node) || isNarrowing(node, scope) ? null : node;
 }
 
 export const namedConditions = createRule<[], MessageIds>({
@@ -42,7 +70,7 @@ export const namedConditions = createRule<[], MessageIds>({
     type: "suggestion",
     docs: {
       category: "named-values",
-      description: "Require comparisons in an `if` to be named first, except `null`, `undefined` and empty-length guards.",
+      description: "Require comparisons in an `if` to be named first, except type checks and `null`, `undefined` and empty-length guards.",
     },
     messages: {
       nameCondition: "Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.",
@@ -53,7 +81,7 @@ export const namedConditions = createRule<[], MessageIds>({
   create(context) {
     return {
       IfStatement(node) {
-        const comparison = findInlineComparison(node.test);
+        const comparison = findInlineComparison(node.test, context.sourceCode.getScope(node));
         if (comparison !== null) context.report({ node: comparison, messageId: "nameCondition" });
       },
     };

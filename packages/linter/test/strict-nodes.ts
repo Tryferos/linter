@@ -18,9 +18,12 @@ function createStrictView(visitorKeys: VisitorKeys) {
     if (cached !== undefined) return cached;
     const proxy = new Proxy(value, {
       get(target, key, receiver) {
-        const isMissing = typeof key === "string" && isNode(target) && !(key in target) && !visitorKeys[target.type]?.includes(key);
+        const isMissing = typeof key === "string" && isNode(target) && !(key in target) && visitorKeys[target.type]?.includes(key) !== true;
         if (isMissing) throw new Error(`Rule read \`${key}\`, which a ${target.type} node doesn't have.`);
-        return strict(Reflect.get(target, key, receiver));
+        const property: unknown = Reflect.get(target, key, receiver);
+        const isMethod = typeof property === "function" && !isNode(target) && !Array.isArray(target);
+        if (isMethod) return (...args: unknown[]) => strict(Reflect.apply(property, target, args.map(unwrap)));
+        return strict(property);
       },
     });
     proxies.set(value, proxy);
@@ -53,7 +56,7 @@ export function withStrictNodes(rule: AnyRule): AnyRule {
       const listener: RuleListener = rule.create(strictContext);
       return Object.fromEntries(
         Object.entries(listener).flatMap(([selector, handle]) =>
-          handle === undefined ? [] : [[selector, (node: unknown) => Reflect.apply(handle, undefined, [strict(node)])]],
+          handle === undefined ? [] : [[selector, (node: unknown): unknown => Reflect.apply(handle, undefined, [strict(node)])]],
         ),
       );
     },
