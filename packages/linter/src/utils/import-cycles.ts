@@ -1,10 +1,8 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { relative, resolve } from "node:path";
-import { type Aliases, getCandidates, listSourceFiles, MAX_GRAPH_AGE_MS, resolveTarget } from "./importers.ts";
+import { type Aliases, getCandidates, listSourceFiles, MAX_GRAPH_AGE_MS, resolveAliases, resolveTarget } from "./importers.ts";
 import { normalizePath } from "./folders.ts";
-
-/** Specifiers of static imports and re-exports that run code. Type-only ones and dynamic `import()` don't. */
-const RUNTIME_IMPORT = /(?<=(?:^|[;\n])\s*(?:import|export)\s+(?!type\b)(?:[^'";]*?\sfrom\s*)?['"])[^'"]+/g;
+import { readImports } from "./module-imports.ts";
 
 interface ImportGraph {
   expiresAt: number;
@@ -33,7 +31,7 @@ function collectModules({ root, aliases }: SourceTree): Map<string, Module> {
   const files = existsSync(root) ? listSourceFiles(root) : [];
   const modules = new Map<string, Module>(files.map((file) => [file, { file, imports: [] }]));
   for (const module of modules.values()) {
-    for (const [specifier] of readFileSync(module.file, "utf8").matchAll(RUNTIME_IMPORT)) {
+    for (const { specifier } of readImports(module.file).filter(({ isStatic }) => isStatic)) {
       const target = resolveTarget(specifier, module.file, aliases);
       const imported = target === null ? undefined : findModule(target, modules);
       if (imported !== undefined) module.imports.push(imported);
@@ -51,15 +49,17 @@ function getModules(tree: SourceTree): Map<string, Module> {
   return modules;
 }
 
+/** Files on the way back from `last` to the module without a previous one, which comes first. */
+function tracePath(last: Module, previous: Map<Module, Module | null>): string[] {
+  const before = previous.get(last) ?? null;
+  return before === null ? [last.file] : [...tracePath(before, previous), last.file];
+}
+
 /** Files on the shortest import path from `start` to `end`, both included, or null when there is none. */
 function findPath(start: Module, end: string): string[] | null {
   const previous = new Map<Module, Module | null>([[start, null]]);
   for (const module of previous.keys()) {
-    if (module.file === end) {
-      const path: string[] = [];
-      for (let step: Module | null | undefined = module; step; step = previous.get(step)) path.unshift(step.file);
-      return path;
-    }
+    if (module.file === end) return tracePath(module, previous);
     for (const next of module.imports) {
       if (!previous.has(next)) previous.set(next, module);
     }
@@ -81,8 +81,7 @@ interface CycleQuery {
  */
 export function findImportCycle({ cwd, filename, sourceRoot, aliases, specifier }: CycleQuery): string[] | null {
   const root = resolve(cwd, sourceRoot);
-  const folders = Object.entries(aliases ?? { "@/": root }).map(([prefix, folder]) => [prefix, resolve(cwd, folder)]);
-  const tree = { root, aliases: Object.fromEntries(folders) };
+  const tree = { root, aliases: resolveAliases(cwd, aliases ?? { "@/": root }) };
   const file = resolve(cwd, filename);
   const target = resolveTarget(specifier, file, tree.aliases);
   const imported = target === null ? undefined : findModule(target, getModules(tree));

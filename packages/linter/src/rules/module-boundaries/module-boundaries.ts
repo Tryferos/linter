@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { basename, dirname, resolve } from "node:path";
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import { createRule } from "../../utils/create-rule.ts";
-import { type Aliases, aliasesSchema } from "../../utils/importers.ts";
+import { type Aliases, aliasesSchema, resolveAliases, resolveTarget } from "../../utils/importers.ts";
 import {
   compileLayers,
   DEFAULT_ENTRIES,
@@ -56,25 +56,8 @@ type Relationship = "ancestor" | "descendant" | "sibling";
 
 const DEFAULT_POLICIES: Record<Relationship, ImportPolicy> = { ancestor: "any", descendant: "entry", sibling: "entry" };
 
-interface ResolveContext {
-  cwd: string;
-  filename: string;
-  root: string;
-  aliases: Aliases;
-}
-
 function isStringLiteral(node: TSESTree.Node): node is TSESTree.StringLiteral {
   return node.type === AST_NODE_TYPES.Literal && typeof node.value === "string";
-}
-
-/** Path of the imported file relative to the source root, or null for packages and files outside it. */
-function resolveSourcePath(specifier: string, { cwd, filename, root, aliases }: ResolveContext): string | null {
-  const alias = Object.entries(aliases).find(([prefix]) => specifier.startsWith(prefix));
-  let target: string;
-  if (specifier.startsWith(".")) target = resolve(dirname(resolve(cwd, filename)), specifier);
-  else if (alias === undefined) return null;
-  else target = resolve(cwd, alias[1], specifier.slice(alias[0].length));
-  return getPathInside(root, target);
 }
 
 function getExportedNames(node: TSESTree.ExportNamedDeclaration): { node: TSESTree.Node; name: string }[] {
@@ -111,6 +94,12 @@ function formatEntries({ entries = DEFAULT_ENTRIES }: Layer): string {
 function countShared(first: string[], second: string[]): number {
   const index = first.findIndex((module, position) => module !== second[position]);
   return index === -1 ? first.length : index;
+}
+
+/** How a module relates to one that shares its first `shared` folders, or null when they are the same. */
+function getRelationship(shared: number, target: string[], importer: string[]): Relationship | null {
+  if (shared === target.length) return shared === importer.length ? null : "ancestor";
+  return shared === importer.length ? "descendant" : "sibling";
 }
 
 function getName(node: TSESTree.Identifier | TSESTree.StringLiteral): string {
@@ -167,18 +156,16 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
     }
 
     const root = resolve(cwd, sourceRoot);
-    const resolveContext = { cwd, filename, root, aliases: aliases ?? { "@/": sourceRoot } };
+    const absoluteAliases = resolveAliases(cwd, aliases ?? { "@/": sourceRoot });
     const { module: importerModule, modules: importerModules, layer: importerLayer, index: importerIndex } = importer;
     const policies = { ...DEFAULT_POLICIES, ...importerLayer.submodules };
 
     function checkSubmodule(node: TSESTree.StringLiteral, target: LayerMatch): void {
       const shared = countShared(target.modules, importerModules);
-      const isAncestor = shared === target.modules.length;
-      if (isAncestor && shared === importerModules.length) return;
-      const relationship = isAncestor ? "ancestor" : shared === importerModules.length ? "descendant" : "sibling";
-      const policy = policies[relationship];
+      const relationship = getRelationship(shared, target.modules, importerModules);
+      const policy = relationship === null ? "any" : policies[relationship];
       if (policy === "any") return;
-      const module = isAncestor ? target.modules[shared - 1] : target.modules[shared];
+      const module = target.modules[relationship === "ancestor" ? shared - 1 : shared];
       if (policy === "entry") {
         const isPublic = target.isEntry && target.modules.length <= shared + 1;
         if (!isPublic) context.report({ node, messageId: "notEntry", data: { module, entries: formatEntries(target.layer) } });
@@ -209,7 +196,8 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
 
     function checkSource(source: TSESTree.Node | null): void {
       if (source === null || !isStringLiteral(source)) return;
-      const targetPath = resolveSourcePath(source.value, resolveContext);
+      const file = resolveTarget(source.value, resolve(cwd, filename), absoluteAliases);
+      const targetPath = file === null ? null : getPathInside(root, file);
       const target = targetPath === null ? null : matchLayer(targetPath, compiled);
       if (target !== null) checkTarget(source, target);
     }

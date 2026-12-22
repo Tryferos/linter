@@ -21,13 +21,15 @@ type Options = [NoImportCycleOptions];
 type MessageIds = "noImportCycle";
 type ImportNode = TSESTree.ImportDeclaration | TSESTree.ExportNamedDeclaration | TSESTree.ExportAllDeclaration;
 
+function isTypeSpecifier(specifier: TSESTree.ImportClause | TSESTree.ExportSpecifier): boolean {
+  if (specifier.type === AST_NODE_TYPES.ExportSpecifier) return specifier.exportKind === "type";
+  return specifier.type === AST_NODE_TYPES.ImportSpecifier && specifier.importKind === "type";
+}
+
 function isTypeOnly(node: ImportNode): boolean {
-  if (node.type === AST_NODE_TYPES.ImportDeclaration) {
-    const isTypeSpecifier = (specifier: TSESTree.ImportClause) =>
-      specifier.type === AST_NODE_TYPES.ImportSpecifier && specifier.importKind === "type";
-    return node.importKind === "type" || (node.specifiers.length > 0 && node.specifiers.every(isTypeSpecifier));
-  }
-  return node.exportKind === "type";
+  if (node.type === AST_NODE_TYPES.ExportAllDeclaration) return node.exportKind === "type";
+  const kind = node.type === AST_NODE_TYPES.ImportDeclaration ? node.importKind : node.exportKind;
+  return kind === "type" || (node.specifiers.length > 0 && node.specifiers.every(isTypeSpecifier));
 }
 
 export const noImportCycle = createRule<Options, MessageIds>({

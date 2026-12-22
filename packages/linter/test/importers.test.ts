@@ -45,6 +45,10 @@ it.each([
   ["src/lib/plain.js", "./lib/plain"],
   ["src/lib/view.jsx", "./lib/view"],
   ["src/lib/typed.ts", "./lib/typed.ts"],
+  ["src/lib/module.mts", "./lib/module.mjs"],
+  ["src/lib/common.cts", "./lib/common.cjs"],
+  ["src/lib/script.mjs", "./lib/script"],
+  ["src/lib/legacy.cjs", "./lib/legacy"],
   ["src/lib/compiled.ts", "./lib/compiled.js"],
   ["src/lib/ts/index.ts", "./lib/ts"],
   ["src/lib/tsx/index.tsx", "./lib/tsx"],
@@ -79,6 +83,40 @@ it("reads nested folders but not node_modules", () => {
     "src/node_modules/pkg/user.ts": 'import { a } from "../../a";',
   });
   expect(importersOf("src/a.ts")).toEqual(["src/deep/user.ts"]);
+});
+
+it("reads neither hidden folders nor the build output in the project root", () => {
+  writeFiles({
+    "package.json": "{}",
+    "src/a.ts": "",
+    "src/build/user.ts": 'import "../a";',
+    ".claude/worktrees/w/user.ts": 'import "@/src/a";',
+    ".next/user.js": 'import "@/src/a";',
+    "dist/user.js": 'import "../src/a";',
+    "build/user.js": 'import "../src/a";',
+    "out/user.js": 'import "../src/a";',
+    "coverage/user.js": 'import "../src/a";',
+  });
+  const importers = getImporters({ cwd, filename: "src/a.ts", sourceRoot: ".", aliases: undefined });
+  expect(importers).toEqual([join(cwd, "src/build/user.ts")]);
+});
+
+it("reads folders named like build output in a source root that is not the project root", () => {
+  writeFiles({ "src/build/user.ts": 'import "../a";' });
+  expect(importersOf("src/a.ts")).toEqual(["src/build/user.ts"]);
+});
+
+it("reads only imports that run", () => {
+  writeFiles({ "src/main.ts": '// import "./a";\nconst text = `import "./a"`;' });
+  expect(importersOf("src/a.ts")).toEqual([]);
+});
+
+it("picks the longest alias that matches", () => {
+  writeFiles({ "src/ui/a.ts": "", "design/a.ts": "", "src/main.ts": 'import "@/ui/a";' });
+  const aliases = { "@/": "src", "@/ui/": "design" };
+  const query = (sourceRoot: string, filename: string) => getImporters({ cwd, filename, sourceRoot, aliases });
+  expect(query("src", "src/ui/a.ts")).toEqual([]);
+  expect(query(".", "design/a.ts")).toEqual([join(cwd, "src/main.ts")]);
 });
 
 it("ignores self imports and unresolved imports", () => {

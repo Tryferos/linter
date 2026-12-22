@@ -16,11 +16,13 @@ function cycle(...files: string[]) {
 
 const cases: RuleCasesFor<typeof noImportCycle> = {
   valid: [
+    "export const total = 1;",
     { filename: file("lib/a.ts"), code: 'import { circle } from "./circle";', options },
     { filename: file("lib/a.ts"), code: 'import type { B } from "./b";', options },
     { filename: file("lib/a.ts"), code: 'import { type B } from "./b";', options },
     { filename: file("lib/a.ts"), code: 'import { type B, type C } from "./b";', options },
     { filename: file("lib/a.ts"), code: 'export type { B } from "./b";', options },
+    { filename: file("lib/a.ts"), code: 'export { type B } from "./b";', options },
     { filename: file("lib/a.ts"), code: 'export type * from "./b";', options },
     { filename: file("lib/a.ts"), code: "export const a = 1;", options },
     { filename: file("lib/a.ts"), code: 'const b = import("./b");', options },

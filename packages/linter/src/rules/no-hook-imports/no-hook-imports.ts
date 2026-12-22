@@ -1,7 +1,7 @@
 import { dirname, resolve } from "node:path";
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import { createRule } from "../../utils/create-rule.ts";
-import { type Aliases, aliasesSchema, resolveTarget } from "../../utils/importers.ts";
+import { type Aliases, aliasesSchema, resolveAliases, resolveTarget } from "../../utils/importers.ts";
 import { DEFAULT_SOURCE_ROOT, getPathInside, getSourcePath, sourceRootSchema } from "../../utils/source-files.ts";
 
 type Kind = "components" | "hooks" | "lib" | "data";
@@ -86,9 +86,7 @@ export const noHookImports = createRule<Options, MessageIds>({
 
     const root = resolve(cwd, sourceRoot);
     const importer = resolve(cwd, filename);
-    const absoluteAliases = Object.fromEntries(
-      Object.entries(aliases).map(([prefix, folder]) => [prefix, resolve(cwd, folder)]),
-    );
+    const absoluteAliases = resolveAliases(cwd, aliases);
 
     function check(source: TSESTree.Node): void {
       if (source.type !== AST_NODE_TYPES.Literal || typeof source.value !== "string") return;

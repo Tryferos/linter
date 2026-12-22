@@ -67,9 +67,10 @@ it("skips type-only and dynamic imports", () => {
   writeFiles({
     "src/a.ts": "",
     "src/b.ts": 'import type { A } from "./a";\nexport type { A } from "./a";\nconst a = import("./a");',
+    "src/d.ts": 'import { type A } from "./a";\n// import "./a";',
     "src/c.ts": "export const label = 'from ./a';\nexport const typed = \"./a\";",
   });
-  expect([cycleOf("src/a.ts", "./b"), cycleOf("src/a.ts", "./c")]).toEqual([null, null]);
+  expect(["./b", "./c", "./d"].map((specifier) => cycleOf("src/a.ts", specifier))).toEqual([null, null, null]);
 });
 
 it("resolves aliases and extensions", () => {
