@@ -135,6 +135,7 @@ const RULE_PACKAGE = /eslint|oxlint/;
 const GENERATED_FILES: Record<string, string[]> = {
   next: ["next-env.d.ts"],
   convex: ["convex/_generated/**"],
+  msw: ["**/mockServiceWorker.js"],
 };
 
 /** What the presets read from the project, besides their options. */
