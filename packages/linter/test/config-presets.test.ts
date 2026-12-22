@@ -345,6 +345,7 @@ describe("strict-types rule list for oxlint", () => {
   const RULES_ONLY_OFF_IN_ESLINT = ["no-dupe-args", "no-new-symbol", "no-return-await"];
   const PROJECT_CHOICES = ["consistent-type-definitions", "consistent-indexed-object-style"];
   const ADDED_RULES = [
+    "consistent-return",
     "consistent-type-imports",
     "no-unsafe-type-assertion",
     "no-void",

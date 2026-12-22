@@ -150,10 +150,14 @@ export const strictTypesRules: RulesPerLinter = {
   },
 };
 
-/** Core rules the TypeScript compiler already covers. oxlint only, since typescript-eslint turns them off itself. */
+/**
+ * Rules the TypeScript compiler already covers. oxlint only, since typescript-eslint turns them off itself.
+ * `consistent-return` reports a `switch` that returns for every member of a union, which `noImplicitReturns` understands.
+ */
 export const compilerCoveredRules: PresetRules = {
   "constructor-super": "off",
   "getter-return": "off",
+  "typescript/consistent-return": "off",
   "no-class-assign": "off",
   "no-const-assign": "off",
   "no-dupe-class-members": "off",
