@@ -7,7 +7,7 @@ export interface ExplicitBehaviorOptions {
 
 /**
  * WHAT: Requires `===`, an explicit `type` on every `<button>`, a name on every import except stylesheets, keys that
- * aren't array indexes or a sibling's key, `.catch` handlers that do something with the error, `<li>` in lists, and a
+ * aren't array indexes or a sibling's key, `.catch` handlers and `catch` blocks that do something with the error, a `cause` on errors thrown from them, `<li>` in lists, and a
  * way to stop global listeners and intervals.
  *
  * WHY: Each has a hidden default: `==` converts its operands, a button without a type submits its form, an import
@@ -30,6 +30,9 @@ export function explicitBehaviorRules(options: ExplicitBehaviorOptions = {}): Ru
       "tstr/no-duplicate-sibling-keys": "error",
       "tstr/no-side-effect-imports": sideEffectImports,
       "tstr/no-silent-catch": "error",
+      "tstr/no-swallowed-error": "error",
+      "no-useless-catch": "error",
+      "preserve-caught-error": "error",
       "import/no-unassigned-import": "off",
     },
     eslint: {
@@ -41,6 +44,9 @@ export function explicitBehaviorRules(options: ExplicitBehaviorOptions = {}): Ru
       "tstr/no-duplicate-sibling-keys": "error",
       "tstr/no-side-effect-imports": sideEffectImports,
       "tstr/no-silent-catch": "error",
+      "tstr/no-swallowed-error": "error",
+      "no-useless-catch": "error",
+      "preserve-caught-error": "error",
     },
   };
 }

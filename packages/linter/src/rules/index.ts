@@ -33,6 +33,7 @@ import { noRestrictedEffectCalls } from "./no-restricted-effect-calls/no-restric
 import { noSilentCatch } from "./no-silent-catch/no-silent-catch.ts";
 import { noSideEffectImports } from "./no-side-effect-imports/no-side-effect-imports.ts";
 import { noRawFetch } from "./no-raw-fetch/no-raw-fetch.ts";
+import { noSwallowedError } from "./no-swallowed-error/no-swallowed-error.ts";
 import { noTypeCasts } from "./no-type-casts/no-type-casts.ts";
 import { noUnjustifiedDisable } from "./no-unjustified-disable/no-unjustified-disable.ts";
 import { noUtilityTypes } from "./no-utility-types/no-utility-types.ts";
@@ -80,6 +81,7 @@ export const rules = {
   "no-restricted-effect-calls": noRestrictedEffectCalls,
   "no-side-effect-imports": noSideEffectImports,
   "no-silent-catch": noSilentCatch,
+  "no-swallowed-error": noSwallowedError,
   "no-type-casts": noTypeCasts,
   "no-unjustified-disable": noUnjustifiedDisable,
   "no-utility-types": noUtilityTypes,
