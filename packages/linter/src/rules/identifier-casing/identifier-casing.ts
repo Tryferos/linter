@@ -4,12 +4,13 @@ import { createRule } from "../../utils/create-rule.ts";
 export type Casing = "camelCase" | "PascalCase" | "UPPER_CASE" | "snake_case";
 
 const VALUE_CASINGS: Casing[] = ["camelCase", "PascalCase"];
+const CONSTANT_CASINGS: Casing[] = [...VALUE_CASINGS, "UPPER_CASE"];
 const TYPE_CASINGS: Casing[] = ["PascalCase"];
 
 export type IdentifierCasingOptions = {
   /**
-   * `const` declared at the top of a module, like `const maxRetries = 3`.
-   * @default ["camelCase", "PascalCase"]
+   * `const` declared at the top of a module, like `const MAX_RETRIES = 3`.
+   * @default ["camelCase", "PascalCase", "UPPER_CASE"]
    */
   globalConstant?: Casing[];
   /**
@@ -29,7 +30,7 @@ export type IdentifierCasingOptions = {
   function?: Casing[];
   /**
    * Variables holding an object literal, like `const Duration = { Fast: 150 } as const`.
-   * @default ["camelCase", "PascalCase"]
+   * @default ["camelCase", "PascalCase", "UPPER_CASE"]
    */
   object?: Casing[];
   /** @default ["PascalCase"] */
@@ -49,11 +50,11 @@ type Options = [IdentifierCasingOptions];
 type MessageIds = "casing";
 
 const DEFAULT_CASINGS: Required<IdentifierCasingOptions> = {
-  globalConstant: VALUE_CASINGS,
+  globalConstant: CONSTANT_CASINGS,
   localConstant: VALUE_CASINGS,
   variable: VALUE_CASINGS,
   function: VALUE_CASINGS,
-  object: VALUE_CASINGS,
+  object: CONSTANT_CASINGS,
   class: TYPE_CASINGS,
   interface: TYPE_CASINGS,
   typeAlias: TYPE_CASINGS,

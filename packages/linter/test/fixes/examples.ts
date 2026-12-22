@@ -179,7 +179,7 @@ export function IconCheck({ size, className }: Props) {
   },
   {
     rule: "identifier-casing",
-    before: { "src/data/limits.ts": `export const MAX_RETRIES = 3;\n` },
+    before: { "src/data/limits.ts": `export const max_retries = 3;\n` },
     after: { "src/data/limits.ts": `export const maxRetries = 3;\n` },
   },
   {

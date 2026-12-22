@@ -1,6 +1,6 @@
 # `tstr/identifier-casing`
 
-Require a chosen casing for each kind of declared name. By default, values and functions use camelCase or PascalCase, and types, interfaces, classes, enums and type parameters use PascalCase.
+Require a chosen casing for each kind of declared name. By default, values and functions use camelCase or PascalCase, constants at the top of a module and objects also UPPER_CASE, and types, interfaces, classes, enums and type parameters use PascalCase.
 
 | Linter | Supported |
 | ------ | --------- |
@@ -10,12 +10,12 @@ Require a chosen casing for each kind of declared name. By default, values and f
 
 ## Why
 
-One casing per kind of thing lets readers tell a type from a value at a glance, and nobody has to remember whether a constant was `MAX_RETRIES` or `maxRetries`.
+One casing per kind of thing lets readers tell a type from a value at a glance.
 
 ## ❌ Incorrect
 
 ```ts
-const MAX_RETRIES = 3;
+let MAX_RETRIES = 3;
 const { first_name } = user;
 function get_user() {}
 type user_id = string;
@@ -25,7 +25,7 @@ function first<item>(items: item[]) {}
 ## ✅ Correct
 
 ```ts
-const maxRetries = 3;
+const MAX_RETRIES = 3;
 const { first_name: firstName } = user;
 function getUser() {}
 type UserId = string;
@@ -40,11 +40,11 @@ Each kind takes the casings it allows. Kinds you leave out keep their default.
 
 | Kind | Names | Default |
 | ---- | ----- | ------- |
-| `globalConstant` | `const` at the top of a module | camelCase, PascalCase |
+| `globalConstant` | `const` at the top of a module | camelCase, PascalCase, UPPER_CASE |
 | `localConstant` | `const` inside a function, block or namespace | camelCase, PascalCase |
 | `variable` | `let` and `var` | camelCase, PascalCase |
 | `function` | functions, and variables holding a function | camelCase, PascalCase |
-| `object` | variables holding an object literal | camelCase, PascalCase |
+| `object` | variables holding an object literal | camelCase, PascalCase, UPPER_CASE |
 | `class` | classes | PascalCase |
 | `interface` | interfaces | PascalCase |
 | `typeAlias` | `type` aliases | PascalCase |
@@ -54,5 +54,5 @@ Each kind takes the casings it allows. Kinds you leave out keep their default.
 Casings: `camelCase`, `PascalCase`, `UPPER_CASE`, `snake_case`. camelCase and PascalCase have no underscores. A destructured name takes the kind of its declaration, `const` or `let`, never `function` or `object`.
 
 ```ts
-"tstr/identifier-casing": ["error", { globalConstant: ["camelCase", "UPPER_CASE"], function: ["camelCase"] }]
+"tstr/identifier-casing": ["error", { globalConstant: ["UPPER_CASE"], function: ["camelCase"] }]
 ```

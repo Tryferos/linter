@@ -3,6 +3,7 @@ import { at, type RuleCasesFor } from "../../../test/rule-cases.ts";
 import { identifierCasing } from "./identifier-casing.ts";
 
 const VALUE_CASINGS = "camelCase or PascalCase";
+const CONSTANT_CASINGS = "camelCase or PascalCase or UPPER_CASE";
 
 function casingError(kind: string, name: string, casings = VALUE_CASINGS) {
   return { messageId: "casing", data: { kind, name, casings } } as const;
@@ -17,6 +18,8 @@ const cases: RuleCasesFor<typeof identifierCasing> = {
     "export default function () {}",
     "export default class {}",
     "const maxRetries = 3;",
+    "const MAX_RETRIES = 3;",
+    "const FAST_DURATIONS = { fast: 150 } as const;",
     "const Duration = { Fast: 150 } as const;",
     "const $store = 1;",
     "function getUser() {}",
@@ -43,10 +46,12 @@ const cases: RuleCasesFor<typeof identifierCasing> = {
   ],
   invalid: [
     {
-      code: "const MAX_RETRIES = 3;",
-      errors: [{ ...casingError("global constant", "MAX_RETRIES"), ...at(1, 7, 1, 18) }],
+      code: "const max_retries = 3;",
+      errors: [{ ...casingError("global constant", "max_retries", CONSTANT_CASINGS), ...at(1, 7, 1, 18) }],
     },
-    { code: "export const MAX_RETRIES = 3;", errors: [casingError("global constant", "MAX_RETRIES")] },
+    { code: "export const max_retries = 3;", errors: [casingError("global constant", "max_retries", CONSTANT_CASINGS)] },
+    { code: "function f() { const MAX_RETRIES = 3; }", errors: [casingError("local constant", "MAX_RETRIES")] },
+    { code: "let MAX_RETRIES = 3;", errors: [casingError("variable", "MAX_RETRIES")] },
     { code: "const maxRetries = 3;", options: [{ globalConstant: ["UPPER_CASE"] }], errors: [casingError("global constant", "maxRetries", "UPPER_CASE")] },
     { code: "function f() { const MAX_RETRIES = 3; }", options: [{ globalConstant: ["UPPER_CASE"] }], errors: [casingError("local constant", "MAX_RETRIES")] },
     { code: "for (const MAX_ITEM of items) {}", options: [{ globalConstant: ["UPPER_CASE"] }], errors: [casingError("local constant", "MAX_ITEM")] },
@@ -54,17 +59,16 @@ const cases: RuleCasesFor<typeof identifierCasing> = {
     { code: "function f() { const maxRetries = 3; }", options: [{ localConstant: ["snake_case"] }], errors: [casingError("local constant", "maxRetries", "snake_case")] },
     { code: "let _cache = null;", errors: [casingError("variable", "_cache")] },
     { code: "var Cache = null;", options: [{ variable: ["camelCase"] }], errors: [casingError("variable", "Cache", "camelCase")] },
-    { code: "const { first_name } = user;", errors: [casingError("global constant", "first_name")] },
-    { code: "const { user: { last_name = '' }, ...other_fields } = data;", errors: [casingError("global constant", "last_name"), casingError("global constant", "other_fields")] },
-    { code: "const [first_item, , ...other_items] = items;", errors: [casingError("global constant", "first_item"), casingError("global constant", "other_items")] },
-    { code: "const { get_user } = { get_user: () => null };", options: [{ function: ["snake_case"], object: ["snake_case"] }], errors: [casingError("global constant", "get_user")] },
+    { code: "const { first_name } = user;", errors: [casingError("global constant", "first_name", CONSTANT_CASINGS)] },
+    { code: "const { user: { last_name = '' }, ...other_fields } = data;", errors: [casingError("global constant", "last_name", CONSTANT_CASINGS), casingError("global constant", "other_fields", CONSTANT_CASINGS)] },
+    { code: "const [first_item, , ...other_items] = items;", errors: [casingError("global constant", "first_item", CONSTANT_CASINGS), casingError("global constant", "other_items", CONSTANT_CASINGS)] },
+    { code: "const { get_user } = { get_user: () => null };", options: [{ function: ["snake_case"], object: ["snake_case"] }], errors: [casingError("global constant", "get_user", CONSTANT_CASINGS)] },
     { code: "function get_user() {}", errors: [casingError("function", "get_user")] },
     { code: "run(function get_user() {});", errors: [casingError("function", "get_user")] },
     { code: "declare function get_user(): void;", errors: [casingError("function", "get_user")] },
     { code: "const get_user = function () {};", errors: [casingError("function", "get_user")] },
     { code: "const GetUser = (() => null) as Getter;", options: [{ function: ["camelCase"] }], errors: [casingError("function", "GetUser", "camelCase")] },
-    { code: "const FAST_DURATIONS = { fast: 150 } as const;", errors: [casingError("object", "FAST_DURATIONS")] },
-    { code: "const fast_durations = { fast: 150 } satisfies Durations;", errors: [casingError("object", "fast_durations")] },
+    { code: "const fast_durations = { fast: 150 } satisfies Durations;", errors: [casingError("object", "fast_durations", CONSTANT_CASINGS)] },
     { code: "const Duration = { fast: 150 };", options: [{ object: ["UPPER_CASE"] }], errors: [casingError("object", "Duration", "UPPER_CASE")] },
     { code: "class userStore {}", errors: [{ ...typeError("class", "userStore"), ...at(1, 7, 1, 16) }] },
     { code: "run(class User_Store {});", errors: [typeError("class", "User_Store")] },
