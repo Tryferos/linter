@@ -1,7 +1,10 @@
 import { existsSync, readFileSync } from "node:fs";
-import { join, posix } from "node:path";
+import { dirname, join, posix, relative } from "node:path";
+import { createPathsMatcher, parseTsconfig, type TsConfigJsonResolved } from "get-tsconfig";
 import type { Layout } from "../presets/layout.ts";
-import type { Aliases } from "./importers.ts";
+import { normalizePath } from "./folders.ts";
+import { type Aliases, findAlias } from "./importers.ts";
+import { notify } from "./notices.ts";
 
 /** What a project already declares in its own config files. */
 export type Project = {
@@ -11,25 +14,28 @@ export type Project = {
 
 const TSCONFIG_FILES = ["tsconfig.json", "tsconfig.app.json"];
 const DEFAULT_ALIAS = "@/";
+const LINTER_NAME = /eslint|oxlint/;
+/** Packages the presets read that don't have a linter in their name. */
+const OTHER_LINT_PACKAGES = new Set(["@effect/tsgo", "@shadcn/lint", "babel-plugin-react-compiler"]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-/** Drops comments and trailing commas, which `tsconfig.json` allows, and leaves strings untouched. */
-function stripJsonc(text: string): string {
-  return text.replaceAll(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\/|,(?=\s*[}\]])/g, (match, string) =>
-    typeof string === "string" ? string : "",
-  );
+/** What `read` makes of a config file, or undefined when it is missing. One that can't be read is ignored out loud. */
+function readConfig<Config>(path: string, read: (path: string) => Config): Config | undefined {
+  if (!existsSync(path)) return undefined;
+  try {
+    return read(path);
+  } catch (error) {
+    notify(`can't read ${path}, so its settings are ignored. ${String(error)}`);
+    return undefined;
+  }
 }
 
 function readJson(path: string): Record<string, unknown> {
-  try {
-    const parsed: unknown = JSON.parse(stripJsonc(readFileSync(path, "utf8")));
-    return isRecord(parsed) ? parsed : {};
-  } catch {
-    return {};
-  }
+  const parsed = readConfig(path, (file): unknown => JSON.parse(readFileSync(file).toString()));
+  return isRecord(parsed) ? parsed : {};
 }
 
 function recordAt(object: Record<string, unknown>, key: string): Record<string, unknown> {
@@ -37,25 +43,60 @@ function recordAt(object: Record<string, unknown>, key: string): Record<string, 
   return isRecord(value) ? value : {};
 }
 
-function readDependencies(cwd: string): Set<string> {
-  const pkg = readJson(join(cwd, "package.json"));
-  return new Set([...Object.keys(recordAt(pkg, "dependencies")), ...Object.keys(recordAt(pkg, "devDependencies"))]);
+function isWorkspaceRoot(folder: string): boolean {
+  return existsSync(join(folder, "pnpm-workspace.yaml")) || "workspaces" in readJson(join(folder, "package.json"));
 }
 
-/** `paths` like `"@/*": ["./src/*"]` as `{ "@/": "src" }`, from the first tsconfig that has them. */
-function readAliases(cwd: string): Aliases | undefined {
-  for (const file of TSCONFIG_FILES) {
-    const options = recordAt(readJson(join(cwd, file)), "compilerOptions");
-    const paths = recordAt(options, "paths");
-    const baseUrl = typeof options["baseUrl"] === "string" ? options["baseUrl"] : "";
-    const aliases = Object.entries(paths).flatMap(([prefix, targets]) => {
-      const target: unknown = Array.isArray(targets) ? targets[0] : undefined;
-      if (!prefix.endsWith("/*") || typeof target !== "string" || !target.endsWith("*")) return [];
-      return [[prefix.slice(0, -1), posix.dirname(posix.join(baseUrl, target))] as const];
-    });
-    if (aliases.length > 0) return Object.fromEntries(aliases);
+/** The monorepo folder `cwd` is a package of, or undefined outside a monorepo and in its root. */
+export function findWorkspaceRoot(cwd: string): string | undefined {
+  for (let folder = dirname(cwd); folder !== dirname(folder); folder = dirname(folder)) {
+    if (isWorkspaceRoot(folder)) return folder;
   }
   return undefined;
+}
+
+function readDependencyNames(folder: string, fields: string[]): string[] {
+  const pkg = readJson(join(folder, "package.json"));
+  return fields.flatMap((field) => Object.keys(recordAt(pkg, field)));
+}
+
+/** A monorepo installs its linters once in the root, but frameworks there say nothing about this package. */
+function readDependencies(cwd: string): Set<string> {
+  const own = readDependencyNames(cwd, ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"]);
+  const workspaceRoot = findWorkspaceRoot(cwd);
+  if (workspaceRoot === undefined) return new Set(own);
+  const shared = readDependencyNames(workspaceRoot, ["dependencies", "devDependencies"]);
+  return new Set([...own, ...shared.filter((name) => LINTER_NAME.test(name) || OTHER_LINT_PACKAGES.has(name))]);
+}
+
+/** A tsconfig with the options of the ones it extends, or undefined when it is missing or malformed. */
+export function readTsconfig(path: string): TsConfigJsonResolved | undefined {
+  return readConfig(path, (file) => parseTsconfig(file));
+}
+
+/** `paths` like `"@/*": ["./src/*"]` as `{ "@/": "src" }`. */
+function readPaths(cwd: string, file: string): Aliases {
+  const path = join(cwd, file);
+  const config = readTsconfig(path);
+  if (config === undefined) return {};
+  const { paths = {} } = { ...config.compilerOptions };
+  const prefixes = Object.keys(paths).filter((prefix) => prefix.endsWith("/*"));
+  const match = createPathsMatcher({ path, config });
+  // Stryker disable next-line ConditionalExpression: a config without a matcher has no prefixes, but its type doesn't say so.
+  if (match === null) return {};
+  return Object.fromEntries(
+    prefixes.flatMap((prefix) => {
+      const target = match(prefix)[0];
+      if (target?.endsWith("/*") !== true) return [];
+      const folder = normalizePath(relative(cwd, dirname(target)));
+      return [[prefix.slice(0, -1), folder === "" ? "." : folder] as const];
+    }),
+  );
+}
+
+/** The aliases of the first tsconfig that has some. */
+function readAliases(cwd: string): Aliases | undefined {
+  return TSCONFIG_FILES.map((file) => readPaths(cwd, file)).find((aliases) => Object.keys(aliases).length > 0);
 }
 
 function readSourceRoot(cwd: string, aliases: Aliases | undefined): string {
@@ -65,7 +106,7 @@ function readSourceRoot(cwd: string, aliases: Aliases | undefined): string {
 }
 
 function resolveAlias(specifier: string, aliases: Aliases): string | undefined {
-  const alias = Object.entries(aliases).find(([prefix]) => specifier.startsWith(prefix));
+  const alias = findAlias(specifier, aliases);
   if (alias === undefined) return undefined;
   const [prefix, folder] = alias;
   return posix.join(folder, specifier.slice(prefix.length));
@@ -73,7 +114,7 @@ function resolveAlias(specifier: string, aliases: Aliases): string | undefined {
 
 /** The shadcn `ui` folder from `components.json`, relative to the source root. */
 function readVendored(cwd: string, sourceRoot: string, aliases: Aliases | undefined): string[] | undefined {
-  const ui = recordAt(readJson(join(cwd, "components.json")), "aliases")["ui"];
+  const ui = recordAt(readJson(join(cwd, "components.json")), "aliases").ui;
   if (typeof ui !== "string") return undefined;
   const folder = resolveAlias(ui, aliases ?? { [DEFAULT_ALIAS]: sourceRoot });
   if (folder === undefined) return undefined;
@@ -86,12 +127,11 @@ export function detectProject(cwd: string): Project {
   const sourceRoot = readSourceRoot(cwd, aliases);
   const vendored = readVendored(cwd, sourceRoot, aliases);
   const dependencies = readDependencies(cwd);
-  const framework = dependencies.has("next") ? "next" : undefined;
   const layout: Layout = {
     sourceRoot,
     ...(aliases && { aliases }),
     ...(vendored && { vendored }),
-    ...(framework && { framework }),
+    ...(dependencies.has("next") && { framework: "next" }),
   };
   return { dependencies, layout };
 }
