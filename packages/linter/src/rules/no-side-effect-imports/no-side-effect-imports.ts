@@ -1,12 +1,13 @@
 import { createRule } from "../../utils/create-rule.ts";
 import { globsSchema, matchesAnyGlob } from "../../utils/globs.ts";
 
-const DEFAULT_ALLOW = ["**/*.css"];
+/** Besides stylesheets, packages that export nothing: importing them is all they are for. */
+const DEFAULT_ALLOW = ["**/*.css", "server-only", "client-only"];
 
 export type NoSideEffectImportsOptions = {
   /**
    * Globs of import paths that may be imported for their side effect.
-   * @default ["**\/*.css"]
+   * @default ["**\/*.css", "server-only", "client-only"]
    */
   allow?: string[];
 };

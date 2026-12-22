@@ -31,12 +31,12 @@ startAnalytics();
 
 ```ts
 {
-  allow?: string[]; // default: ["**/*.css"]
+  allow?: string[]; // default: ["**/*.css", "server-only", "client-only"]
 }
 ```
 
 `allow` holds globs of import paths, as written in the import, that may be imported without a name. `*` matches inside one path segment, `**` across segments, and `{a,b}` either one. Setting the option replaces the default.
 
 ```ts
-"tstr/no-side-effect-imports": ["error", { allow: ["**/*.css", "server-only"] }]
+"tstr/no-side-effect-imports": ["error", { allow: ["**/*.css", "@testing-library/jest-dom/*"] }]
 ```

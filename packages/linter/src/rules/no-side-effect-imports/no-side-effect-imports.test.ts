@@ -14,6 +14,8 @@ const cases: RuleCasesFor<typeof noSideEffectImports> = {
     'import "./globals.css";',
     'import "katex/dist/katex.min.css";',
     'import type {} from "./types";',
+    'import "server-only";',
+    'import "client-only";',
     { code: 'import "server-only";', options: [{ allow: ["server-only", "**/*.css"] }] },
     { code: 'import "./polyfills/array";', options: [{ allow: ["./polyfills/**"] }] },
     { code: 'import "./theme.scss";', options: [{ allow: ["**/*.{css,scss}"] }] },
