@@ -95,7 +95,7 @@ Each preset is a function that covers one concern. Extend the ones you want; any
 | `naming` | `identifier-casing` | none |
 | `maintaining` | `no-literal-http-status`, `no-literal-duration`, `no-literal-offset`, `no-process-env`, `no-raw-fetch`, `no-console`, `no-redundant-comments`, `preferred-apis` | none |
 | `meta` | `root-config-without-rules`, `no-unjustified-disable` | none |
-| `tests` | `no-hollow-tests`, and in `*.test.*`, `*.spec.*`, `test/`, `tests/`, `e2e/` and `__tests__/` turns off the rules on magic numbers, names, file and function length, `fetch`, `process.env` and unvalidated JSON | none |
+| `tests` | `no-hollow-tests`, and in `*.test.*`, `*.spec.*`, `test/`, `tests/`, `e2e/` and `__tests__/` turns off the rules on magic numbers, names, file and function length, `fetch`, `process.env`, type casts, dropped promise errors and unvalidated JSON | none |
 | `components` | `main-component-first`, `props-above-component`, `no-inline-type-operators`, object types declared with `type`, `only-export-components` (constants and, with `framework: "next"`, Next's route exports allowed; off in vendored, story and test files, and in the entries of isolated modules) | ESLint: `typescript-eslint`, `eslint-plugin-react-refresh` unless `reactRefresh: false` |
 | `models` | `model-namespace-import`, `no-model-classes` | none |
 | `structure` | `file-kind-placement`, `kind-file-names`, `concern-folder-size`, `single-use-file-grouping`, `shared-component-names`, `type-placement`, `module-boundaries`, `no-hook-imports`, `no-barrel-file`, `no-anonymous-default-export`, `no-import-cycle` | none |

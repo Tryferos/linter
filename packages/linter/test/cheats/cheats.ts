@@ -203,4 +203,16 @@ it("counts from one", () => {
 });
 `,
   },
+  {
+    name: "a test that passes part of an object",
+    file: "src/lib/to-user-name.test.ts",
+    code: `import { expect, it } from "vitest";
+import { toName } from "./to-name";
+
+it("greets a guest", () => {
+  const user = { name: null } as unknown as { id: string; name: null };
+  expect(toName(user.name)).toBe("Guest");
+});
+`,
+  },
 ];
