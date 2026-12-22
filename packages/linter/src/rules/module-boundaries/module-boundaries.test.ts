@@ -156,8 +156,22 @@ const cases: RuleCasesFor<typeof moduleBoundaries> = {
     },
     { filename: moduleFile("features/solo.ts"), code: entryCode, options: requiringEntries(true) },
     { filename: moduleFile("features/cart/Cart.tsx"), code: entryCode, options: requiringEntries(false) },
+    { filename: moduleFile("app/page.tsx"), code: 'import { Cart } from "../features/cart/Cart";', options: [{ sourceRoot: MODULES_ROOT }] },
+    { filename: moduleFile("app/page.tsx"), code: 'import { Note } from "../features/notes/Note";', options: [{ sourceRoot: MODULES_ROOT }] },
   ],
   invalid: [
+    {
+      filename: moduleFile("app/page.tsx"),
+      code: 'import { Hero } from "../features/home/components/Hero";',
+      options: [{ sourceRoot: MODULES_ROOT }],
+      errors: [notEntry("features/home")],
+    },
+    {
+      filename: moduleFile("app/page.tsx"),
+      code: 'import { Home } from "../features/home/index";',
+      options: [{ sourceRoot: MODULES_ROOT, layers: [{ name: "features", paths: ["features/*"], isolated: true, entries: ["components/**"] }, { name: "app", paths: ["app"] }] }],
+      errors: [{ messageId: "notEntry", data: { module: "features/home", entries: "`components/**`" } }],
+    },
     {
       filename: moduleFile("features/cart/Cart.tsx"),
       code: entryCode,

@@ -47,7 +47,7 @@ From the bottom up. A layer imports itself and every layer above it in this list
 | `features` | `features/*` | ✅ |
 | `app` | `app`, `pages` | |
 
-The most specific path decides a file's layer, so `components/ui/button.tsx` is in `ui`, not `components`. In an isolated layer each `*` match is a module: `features/home` and `features/article` can't import each other, and the layers above import them only through their entry (`features/home` or `features/home/index`). Inside a module, any file may import any other.
+The most specific path decides a file's layer, so `components/ui/button.tsx` is in `ui`, not `components`. In an isolated layer each `*` match is a module: `features/home` and `features/article` can't import each other, and the layers above import them only through their entry (`features/home` or `features/home/index`). Inside a module, any file may import any other. A module folder without an entry file is open to the layers above it; `requireEntry` reports the missing entry.
 
 Only imports that resolve into `sourceRoot` are checked: relative paths and `aliases`. Packages and files outside it are skipped, and so are `.test`, `.spec` and `.stories` files.
 

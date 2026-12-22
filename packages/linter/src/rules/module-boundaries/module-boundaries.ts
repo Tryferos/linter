@@ -1,7 +1,9 @@
 import { existsSync, readdirSync } from "node:fs";
-import { basename, dirname, resolve } from "node:path";
+import { basename, resolve } from "node:path";
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import { createRule } from "../../utils/create-rule.ts";
+import { normalizePath } from "../../utils/folders.ts";
+import { matchesAnyGlob } from "../../utils/globs.ts";
 import { type Aliases, aliasesSchema, resolveAliases, resolveTarget } from "../../utils/importers.ts";
 import {
   compileLayers,
@@ -77,14 +79,11 @@ function getExportedNames(node: TSESTree.ExportNamedDeclaration): { node: TSESTr
   return isIdentifier(id) ? [{ node: id, name: id.name }] : [];
 }
 
-function hasScript(folder: string, name: string): boolean {
-  return existsSync(folder) && readdirSync(folder).some((file) => SCRIPT_EXTENSION.test(file) && file.replace(SCRIPT_EXTENSION, "") === name);
-}
-
 /** Whether `folder` is a module folder without an entry file. A module that is a single file is its own entry. */
 function lacksEntry(folder: string, { entries = DEFAULT_ENTRIES }: Layer): boolean {
   if (!existsSync(folder)) return false;
-  return !entries.some((entry) => hasScript(resolve(folder, dirname(entry)), basename(entry)));
+  const files = readdirSync(folder, { recursive: true }).map(String);
+  return !files.some((file) => matchesAnyGlob(normalizePath(file).replace(SCRIPT_EXTENSION, ""), entries));
 }
 
 function formatEntries({ entries = DEFAULT_ENTRIES }: Layer): string {
@@ -160,6 +159,12 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
     const { module: importerModule, modules: importerModules, layer: importerLayer, index: importerIndex } = importer;
     const policies = { ...DEFAULT_POLICIES, ...importerLayer.submodules };
 
+    /** A project whose modules have no entries has nothing else to import. `requireEntry` reports the missing entry. */
+    function reportNotEntry(node: TSESTree.StringLiteral, module: string, layer: Layer): void {
+      if (lacksEntry(resolve(root, module), layer)) return;
+      context.report({ node, messageId: "notEntry", data: { module, entries: formatEntries(layer) } });
+    }
+
     function checkSubmodule(node: TSESTree.StringLiteral, target: LayerMatch): void {
       const shared = countShared(target.modules, importerModules);
       const relationship = getRelationship(shared, target.modules, importerModules);
@@ -168,7 +173,7 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
       const module = target.modules[relationship === "ancestor" ? shared - 1 : shared];
       if (policy === "entry") {
         const isPublic = target.isEntry && target.modules.length <= shared + 1;
-        if (!isPublic) context.report({ node, messageId: "notEntry", data: { module, entries: formatEntries(target.layer) } });
+        if (!isPublic) reportNotEntry(node, String(module), target.layer);
         return;
       }
       const data = { module: importerModules.at(-1), source: node.value, relationship, target: module };
@@ -191,7 +196,7 @@ export const moduleBoundaries = createRule<Options, MessageIds>({
         return;
       }
       if (target.isEntry && target.modules.length === 1) return;
-      context.report({ node, messageId: "notEntry", data: { module: target.module, entries: formatEntries(target.layer) } });
+      reportNotEntry(node, target.module, target.layer);
     }
 
     function checkSource(source: TSESTree.Node | null): void {
