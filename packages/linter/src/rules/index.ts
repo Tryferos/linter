@@ -29,6 +29,7 @@ import { noLiteralOffset } from "./no-literal-offset/no-literal-offset.ts";
 import { noModelClasses } from "./no-model-classes/no-model-classes.ts";
 import { noParamMutation } from "./no-param-mutation/no-param-mutation.ts";
 import { noProcessEnv } from "./no-process-env/no-process-env.ts";
+import { noRedundantComments } from "./no-redundant-comments/no-redundant-comments.ts";
 import { noRestrictedEffectCalls } from "./no-restricted-effect-calls/no-restricted-effect-calls.ts";
 import { noSilentCatch } from "./no-silent-catch/no-silent-catch.ts";
 import { noSideEffectImports } from "./no-side-effect-imports/no-side-effect-imports.ts";
@@ -79,6 +80,7 @@ export const rules = {
   "no-param-mutation": noParamMutation,
   "no-process-env": noProcessEnv,
   "no-raw-fetch": noRawFetch,
+  "no-redundant-comments": noRedundantComments,
   "no-restricted-effect-calls": noRestrictedEffectCalls,
   "no-side-effect-imports": noSideEffectImports,
   "no-silent-catch": noSilentCatch,

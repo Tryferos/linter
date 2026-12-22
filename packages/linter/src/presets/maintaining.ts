@@ -19,7 +19,8 @@ export interface MaintainingOptions {
 
 /**
  * WHAT: Requires names for HTTP statuses, durations and animation offsets, and one module each for environment
- * variables, `fetch` calls and logging, and the project's own replacements for the APIs it lists.
+ * variables, `fetch` calls and logging, and the project's own replacements for the APIs it lists. Bans commented-out code and
+ * comments that repeat the next line.
  *
  * WHY: Values and access points scattered over the code drift apart, and changing one means finding them all.
  */
@@ -31,6 +32,7 @@ export function maintainingRules(options: MaintainingOptions = {}): PresetRules 
     "tstr/no-literal-offset": withOptions(options["no-literal-offset"]),
     "tstr/no-process-env": withOptions(options["no-process-env"]),
     "tstr/no-raw-fetch": withOptions(options["no-raw-fetch"]),
+    "tstr/no-redundant-comments": "error",
     "tstr/preferred-apis": withOptions(options["preferred-apis"]),
   };
 }
