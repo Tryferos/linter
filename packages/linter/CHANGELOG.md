@@ -1,5 +1,33 @@
 # @tstr/linter
 
+## 0.27.0
+
+### Minor Changes
+
+- [`162c8da`](https://github.com/Tryferos/linter/commit/162c8da73289eefcfee050423cc5f43b0e3cae13) Thanks [@Tryferos](https://github.com/Tryferos)! - Add five rules, on by default: `no-unjustified-disable` (a disable comment names its rules and says why), `no-swallowed-error` (a `catch` logs, returns or rethrows the error), `no-unvalidated-json` (parsed JSON goes through a schema), `no-redundant-comments` (no commented-out code or comments that repeat the code) and `no-hollow-tests` (no `.only`, `.skip` or test without an assertion). A rethrown error now also needs its `cause`.
+
+- [`499a54c`](https://github.com/Tryferos/linter/commit/499a54c104bb1aa50d1bb0d6835e9956cbb9c47b) Thanks [@Tryferos](https://github.com/Tryferos)! - `no-else-after-guard` and `no-enum` fix what they report where the fix is safe.
+
+- [`b29b9fb`](https://github.com/Tryferos/linter/commit/b29b9fb5680940a4fa214e19daf5191333e2cebb) Thanks [@Tryferos](https://github.com/Tryferos)! - Add `tstr doctor`, which lists the presets that are on, the ones that are off and why, and the compiler options the rules rely on. `tstr()` now names a preset that is off for a missing package on stderr, and finds lint packages in the workspace root and `paths` in extended tsconfigs.
+
+- [`574e5cf`](https://github.com/Tryferos/linter/commit/574e5cf1ef189442805fa3e47f65811ac4544267) Thanks [@Tryferos](https://github.com/Tryferos)! - Projects that lint only with oxlint no longer install ESLint or TypeScript through this package.
+
+- [`c46fddb`](https://github.com/Tryferos/linter/commit/c46fddbf4097643758f9f129ea18c0e55e8c51a7) Thanks [@Tryferos](https://github.com/Tryferos)! - `no-silent-catch` also reports `await load().catch(() => null)` when the result is kept, like `no-swallowed-error` does for `catch { return null; }`.
+
+- [`d5a8a59`](https://github.com/Tryferos/linter/commit/d5a8a59459c080b214ba7159d16743b1fbca47d9) Thanks [@Tryferos](https://github.com/Tryferos)! - `no-param-mutation` also reports `push`, `sort`, `set` and other methods that change a parameter, and `no-raw-fetch` ignores a `fetch` the file declares or imports. `named-conditions` allows conditions that narrow a type.
+
+- [`730d882`](https://github.com/Tryferos/linter/commit/730d882f57099138764bb339b7b01857ab4ebb03) Thanks [@Tryferos](https://github.com/Tryferos)! - `tstr()` runs only the rules that find bugs. Pass `style: true` to keep the ones on names, folder layout, literals, sizes and access points, or turn on single presets, like `naming: true`. Until you pass `style`, a notice on stderr says that these rules are off.
+
+- [`b59eea2`](https://github.com/Tryferos/linter/commit/b59eea2cbd5179b58570ce6130b1d190bb2db51e) Thanks [@Tryferos](https://github.com/Tryferos)! - Add the `tests` preset. It turns on `no-hollow-tests` in test files, and turns off the rules on magic numbers, names, file and function length, `fetch`, `process.env`, type casts, dropped promise errors and unvalidated JSON there.
+
+- [`b976f6e`](https://github.com/Tryferos/linter/commit/b976f6e670b01e6cc74a2801f08f3223d63994f5) Thanks [@Tryferos](https://github.com/Tryferos)! - `identifier-casing` allows `UPPER_CASE` for objects and for constants at the top of a module.
+
+### Patch Changes
+
+- [`4778cf5`](https://github.com/Tryferos/linter/commit/4778cf54e27a2b2e826e0f8a351f0ca4f844c049) Thanks [@Tryferos](https://github.com/Tryferos)! - Fix false positives: `consistent-return` in a `switch` that covers every case (the rule is off, turn on `noImplicitReturns`), type-only re-exports in `no-import-cycle`, overlapping aliases in `module-boundaries`, the root `index` file and config files in `no-barrel-file`, barrels in `file-kind-placement`, and `server-only` and `client-only` in `no-side-effect-imports`.
+
+- [`00b1185`](https://github.com/Tryferos/linter/commit/00b118568908d00c92954362b4f19bee47a284eb) Thanks [@Tryferos](https://github.com/Tryferos)! - `module-boundaries` no longer asks to import a module through its entry when the module has none.
+
 ## 0.26.2
 
 ### Patch Changes
