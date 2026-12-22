@@ -1,5 +1,6 @@
 import { notify } from "../utils/notices.ts";
 import { detectProject, type Project } from "../utils/project.ts";
+import { STYLE_PRESETS } from "./bug-rules.ts";
 import type { ComponentsOptions } from "./components.ts";
 import type { DesignSystemOptions } from "./design-system.ts";
 import type { ExplicitBehaviorOptions } from "./explicit-behavior.ts";
@@ -59,6 +60,12 @@ export type PresetOptions = {
 export type PresetName = keyof PresetOptions;
 
 export type TstrOptions = PresetOptions & {
+  /**
+   * Also turns on the rules about style: names, folder layout, literals, sizes and access points. Without it, only
+   * rules that find bugs run, and all rules of the presets you turn on yourself.
+   * @default false
+   */
+  style?: boolean;
   /**
    * Folder to read `package.json`, `tsconfig.json` and `components.json` from.
    * @default process.cwd()
@@ -162,10 +169,12 @@ export type ResolvedTstr = {
   presets: PresetName[];
   skipped: SkippedPreset[];
   isOn: (name: PresetName) => boolean;
+  /** Whether the preset runs with its style rules. */
+  hasStyle: (name: PresetName) => boolean;
 };
 
-function findSkipped(linter: Linter, options: PresetOptions, dependencies: Set<string>): SkippedPreset[] {
-  return PRESET_ORDER.flatMap((name) => {
+function findSkipped(linter: Linter, options: TstrOptions, dependencies: Set<string>): SkippedPreset[] {
+  return PRESET_ORDER.filter((name) => options.style === true || !STYLE_PRESETS.has(name)).flatMap((name) => {
     const missing = (PRESET_DEPENDENCIES[linter][name] ?? []).filter((dependency) => !dependencies.has(dependency));
     const isUseful = missing.length > 0 && missing.every((dependency) => RULE_PACKAGE.test(dependency));
     return options[name] === undefined && isUseful ? [{ name, missing }] : [];
@@ -179,13 +188,20 @@ export function reportSkipped(skipped: SkippedPreset[]): void {
   }
 }
 
+/** Says that the style rules are off, until the project decides. */
+export function reportStyle({ style }: TstrOptions): void {
+  if (style !== undefined) return;
+  notify("only the rules that find bugs are on. Pass `style: true` for the ones on names, layout and literals too, or `style: false` to hide this.");
+}
+
 export function resolveTstr(linter: Linter, options: TstrOptions): ResolvedTstr {
   const project = detectProject(options.cwd ?? process.cwd());
   const hasAll = (packages: string[] = []) => packages.every((name) => project.dependencies.has(name));
+  const hasStyle = (name: PresetName) => options.style === true || Boolean(options[name]);
   const isOn = (name: PresetName) => {
     const value = options[name];
-    if (value === undefined) return hasAll(PRESET_DEPENDENCIES[linter][name]);
-    return value !== false;
+    if (value !== undefined) return value !== false;
+    return hasAll(PRESET_DEPENDENCIES[linter][name]) && (hasStyle(name) || !STYLE_PRESETS.has(name));
   };
   const generated = [...project.dependencies].flatMap((name) => GENERATED_FILES[name] ?? []);
   return {
@@ -199,6 +215,7 @@ export function resolveTstr(linter: Linter, options: TstrOptions): ResolvedTstr 
     presets: PRESET_ORDER.filter(isOn),
     skipped: findSkipped(linter, options, project.dependencies),
     isOn,
+    hasStyle,
   };
 }
 

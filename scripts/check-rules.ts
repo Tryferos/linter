@@ -1,5 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { isBugRule, STYLE_PRESETS } from "../packages/linter/src/presets/bug-rules.ts";
+import { PRESET_ORDER } from "../packages/linter/src/presets/tstr.ts";
 import { rules } from "../packages/linter/src/rules/index.ts";
 
 const PACKAGE_DIR = join(import.meta.dirname, "../packages/linter");
@@ -25,6 +27,16 @@ function presetRows(configuration: string, preset: string): string {
   return configuration.split("\n").filter((line) => line.startsWith(`| \`${preset}\` |`)).join("\n");
 }
 
+/** The list of rules that run without `style`. */
+function bugRuleList(configuration: string): string {
+  return configuration.split(/^(?=##+ )/m).find((section) => section.startsWith("### Style\n")) ?? "";
+}
+
+function isOnWithoutStyle(name: string, category: string): boolean {
+  const preset = PRESET_ORDER.find((candidate) => candidate === toCamelCase(category));
+  return preset !== undefined && !STYLE_PRESETS.has(preset) && isBugRule(`tstr/${name}`, preset);
+}
+
 function optionNames({ meta: { schema } }: Rule): string[] {
   const [first] = Array.isArray(schema) ? schema : [schema];
   return Object.keys(first?.properties ?? {});
@@ -42,6 +54,7 @@ function findDocProblems(name: string, rule: Rule, readme: string, configuration
   return [
     readmeSection(readme, preset).includes(`/${name}.md)`) ? [] : `the README doesn't list it under \`${toCamelCase(preset)}\``,
     presetRows(configuration, preset).includes(`\`${name}\``) ? [] : `docs/configuration.md doesn't list it in the \`${preset}\` row`,
+    bugRuleList(configuration).includes(`\`${name}\``) === isOnWithoutStyle(name, preset) ? [] : "docs/configuration.md is wrong about whether it runs without `style`",
     docs.includes("| Fixable |") === (rule.meta.fixable !== undefined) ? [] : `${name}.md is wrong about whether it is fixable`,
     ...optionNames(rule)
       .filter((option) => !docs.includes(option))

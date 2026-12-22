@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import type { OxlintConfig } from "oxlint";
+import { withoutStyle } from "../../bug-rules.ts";
 import type { Layout } from "../../layout.ts";
 import {
   type PresetContext,
@@ -9,6 +10,7 @@ import {
   type PresetOptions,
   presetOptions,
   reportSkipped,
+  reportStyle,
   resolveTstr,
   type TstrOptions,
   VENDORED_PRESETS,
@@ -120,8 +122,12 @@ function vendoredConfig(presets: OxlintConfig[], layout: Layout, plugins: Plugin
 export function buildConfig(options: OxlintTstrOptions, strict: () => OxlintConfig): OxlintConfig {
   const resolved = resolveTstr("oxlint", options);
   reportSkipped(resolved.skipped);
+  reportStyle(options);
   const presetsByName: Builders = { ...builders, strictTypes: strict };
-  const build = (name: PresetName) => presetsByName[name](options, resolved.context);
+  const build = (name: PresetName) => {
+    const preset = presetsByName[name](options, resolved.context);
+    return resolved.hasStyle(name) ? preset : withoutStyle(name, preset);
+  };
   const { dependencies } = resolved.project;
   const react = dependencies.has("react");
   const plugins: Plugin[] = [

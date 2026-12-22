@@ -31,7 +31,7 @@ it("runs custom and type-aware rules in Bun without Oxlint", () => {
     writeFileSync(join(dir, "tsconfig.json"), '{"compilerOptions":{"strict":true}}');
     writeFileSync(join(dir, "oxlint.config.ts"), `
       import { tstr } from ${JSON.stringify(join(source, "presets/linters/bun/tstr.ts"))};
-      export default tstr();
+      export default tstr({ style: true });
     `);
     const file = join(dir, "example.ts");
     const lint = () => spawnSync("bun", ["lint", "--no-script", "example.ts"], { cwd: dir, encoding: "utf8" });

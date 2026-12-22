@@ -43,6 +43,12 @@ export default defineConfig(tstr());
 
 `tstr()` reads `package.json`, `tsconfig.json` and `components.json` to pick presets, path aliases and the folder of generated UI code. In a monorepo it also finds lint packages installed in the root, and paths from the tsconfigs it `extends`.
 
+Only the rules that find bugs run. `style: true` adds the ones about names, folder layout, literals, sizes and access points:
+
+```ts
+export default defineConfig(tstr({ style: true }));
+```
+
 A preset that is off because a package is missing is named on stderr. `bunx tstr doctor` lists what is on, what is off and why, and which compiler options the rules rely on.
 
 <details>
@@ -80,7 +86,7 @@ export default tstr();
 
 ## What it blocks
 
-Grouped by preset. A preset that needs packages is off until `package.json` lists them. The others are always on.
+Grouped by preset. A preset that needs packages is off until `package.json` lists them. [Without `style: true`](https://github.com/Tryferos/linter/blob/main/packages/linter/docs/configuration.md#style), only the rules that find bugs run.
 
 ### `explicitBehavior`
 
@@ -213,7 +219,7 @@ Works for Vitest, Jest, `bun:test`, `node:test` and Playwright. In test files it
 
 ## Configure
 
-`false` turns a preset off. An object sets the options of its rules:
+`false` turns a preset off. `true` or an object with options for its rules turns on all of it, also without `style`:
 
 ```ts
 tstr({

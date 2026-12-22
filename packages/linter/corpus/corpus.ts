@@ -130,7 +130,7 @@ async function readOwnConfig(dir: string): Promise<OxlintConfig> {
 
 async function readProject(dir: string, hasOwnConfig: boolean): Promise<Project> {
   process.chdir(dir);
-  const config = hasOwnConfig ? await readOwnConfig(dir) : tstr({ cwd: dir });
+  const config = hasOwnConfig ? await readOwnConfig(dir) : tstr({ cwd: dir, style: true });
   const tracked = run("git", ["ls-files"], dir).split("\n");
   return {
     dir,

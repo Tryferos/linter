@@ -28,7 +28,7 @@ Utils get their own `<util>.test.ts` next to them. CI mutates the rule and util 
 
 ## Defaults
 
-A rule is on by default when it catches bugs, its fix always works, and one file is enough to follow it. Anything else, such as taste, folder layout or names that depend on other files, is an option or a preset that a project turns on.
+A rule is on by default when it catches bugs, its fix always works, and one file is enough to follow it. Anything else, such as taste, folder layout or names that depend on other files, runs only with `style: true`. A new rule is style until `src/presets/bug-rules.ts` lists it.
 
 Nothing turns off silently. When a preset, a config file or a rule can't run, `notify` says so.
 

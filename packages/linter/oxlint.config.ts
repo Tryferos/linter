@@ -4,6 +4,7 @@ import { notAnApp, syntaxTrees, testHelpers } from "./lint/this-package.ts";
 
 export default defineConfig(
   tstr({
+    style: true,
     ignorePatterns: ["fixtures/**"],
     components: false,
     naming: false,

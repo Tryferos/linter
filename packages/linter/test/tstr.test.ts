@@ -43,7 +43,7 @@ function nextRules(config: Linter.Config[]) {
 
 describe("oxlint tstr", () => {
   it("sets up a Next project with shadcn from its config files", () => {
-    const config = oxlintTstr({ cwd: project("next-shadcn") });
+    const config = oxlintTstr({ cwd: project("next-shadcn"), style: true });
     expect(config.plugins).toEqual(["typescript", "import", "unicorn", "react", "jsx-a11y", "nextjs"]);
     expect(config.ignorePatterns).toEqual(["next-env.d.ts", "convex/_generated/**"]);
     expect(config.options).toEqual({ reportUnusedDisableDirectives: "error", typeAware: true });
@@ -54,7 +54,7 @@ describe("oxlint tstr", () => {
   });
 
   it("allows index keys in vendored files but keeps explicit-behavior bug rules", () => {
-    const rules = vendoredOverride(oxlintTstr({ cwd: project("next-shadcn") }))?.rules ?? {};
+    const rules = vendoredOverride(oxlintTstr({ cwd: project("next-shadcn"), style: true }))?.rules ?? {};
     expect(rules).toHaveProperty("react/no-array-index-key", "off");
     expect(rules).not.toHaveProperty("eqeqeq");
     expect(rules).not.toHaveProperty("react/button-has-type");
@@ -62,7 +62,7 @@ describe("oxlint tstr", () => {
   });
 
   it("leaves out presets whose packages a Vite project lacks", () => {
-    const config = oxlintTstr({ cwd: project("vite-react") });
+    const config = oxlintTstr({ cwd: project("vite-react"), style: true });
     expect(config.plugins).not.toContain("nextjs");
     expect(config.options).not.toHaveProperty("typeAware");
     expect(jsPluginsOf(config)).not.toContain("@shadcn/lint");
@@ -72,18 +72,18 @@ describe("oxlint tstr", () => {
   });
 
   it("only turns off category rules of enabled plugins in vendored files", () => {
-    const rules = vendoredOverride(oxlintTstr({ cwd: project("missing") }))?.rules ?? {};
+    const rules = vendoredOverride(oxlintTstr({ cwd: project("missing"), style: true }))?.rules ?? {};
     expect(rules).toHaveProperty("no-shadow", "off");
     expect(rules).not.toHaveProperty("react/set-state-in-effect");
   });
 
   it("adds Effect's strict preset, type-aware, when the project depends on effect", () => {
-    const config = oxlintTstr({ cwd: project("effect") });
+    const config = oxlintTstr({ cwd: project("effect"), style: true });
     expect(config.options).toHaveProperty("typeAware", true);
     expect(rulesOf(config)).toMatchObject({ "effecttsgo/floating-effect": "error", "effecttsgo/lazy-effect": "error" });
-    expect(rulesOf(oxlintTstr({ cwd: project("effect"), effect: false }))).not.toHaveProperty("effecttsgo/floating-effect");
-    expect(rulesOf(oxlintTstr({ cwd: project("vite-react") }))).not.toHaveProperty("effecttsgo/floating-effect");
-    expect(rulesOf(oxlintTstr({ cwd: project("vite-react"), effect: true }))).toHaveProperty("effecttsgo/floating-effect");
+    expect(rulesOf(oxlintTstr({ cwd: project("effect"), style: true, effect: false }))).not.toHaveProperty("effecttsgo/floating-effect");
+    expect(rulesOf(oxlintTstr({ cwd: project("vite-react"), style: true }))).not.toHaveProperty("effecttsgo/floating-effect");
+    expect(rulesOf(oxlintTstr({ cwd: project("vite-react"), style: true, effect: true }))).toHaveProperty("effecttsgo/floating-effect");
   });
 
   it("leaves out Effect's preset when @effect/tsgo is not installed", () => {
@@ -100,7 +100,7 @@ describe("oxlint tstr", () => {
 
   it("lets options turn presets on and off, and win over the layout it reads", () => {
     const config = oxlintTstr({
-      cwd: project("vite-react"),
+      cwd: project("vite-react"), style: true,
       designSystem: { shadcn: true, "no-restyle": { allow: ["layout"] } },
       structure: false,
       layout: { vendored: ["ui"] },
@@ -127,7 +127,7 @@ describe("oxlint tstr on example projects", () => {
   function lint(name: string, files: string[]): Diagnostic[] {
     dir = mkdtempSync(join(PACKAGE_ROOT, ".tstr-test-"));
     cpSync(project(name), dir, { recursive: true });
-    const config = oxlintTstr({ cwd: dir, strictTypes: false });
+    const config = oxlintTstr({ cwd: dir, style: true, strictTypes: false });
     const json = JSON.stringify(config).replaceAll('"@tstr/linter"', JSON.stringify(TSTR_SOURCE));
     writeFileSync(join(dir, "oxlint.config.ts"), `export default ${json};`);
     const output = spawnSync(process.execPath, [OXLINT_BIN, "--format", "json", ...files], { cwd: dir, encoding: "utf8" });
@@ -153,7 +153,7 @@ describe("oxlint tstr on example projects", () => {
 
 describe("ESLint tstr", () => {
   it("turns on only the presets whose plugins the project declares", async () => {
-    const names = (await eslintTstr({ cwd: project("next-shadcn") })).map(({ name }) => name);
+    const names = (await eslintTstr({ cwd: project("next-shadcn"), style: true })).map(({ name }) => name);
     expect(names).toEqual(
       expect.arrayContaining([
         "tstr/ignores",
@@ -169,21 +169,21 @@ describe("ESLint tstr", () => {
   });
 
   it("reports unused disable directives as errors", async () => {
-    const config = await eslintTstr({ cwd: project("next-shadcn") });
+    const config = await eslintTstr({ cwd: project("next-shadcn"), style: true });
     const linterOptions = config.find(({ name }) => name === "tstr/linter-options")?.linterOptions;
     expect(linterOptions).toEqual({ reportUnusedDisableDirectives: "error" });
   });
 
   it("adds eslint-config-next before the presets when the project depends on it", async () => {
-    const names = (await eslintTstr({ cwd: project("next-shadcn") })).map(({ name }) => name);
+    const names = (await eslintTstr({ cwd: project("next-shadcn"), style: true })).map(({ name }) => name);
     expect(names.indexOf("next")).toBeLessThan(names.indexOf("tstr/types"));
     expect(names).toContain("next/core-web-vitals");
-    const withoutNext = (await eslintTstr({ cwd: project("next-shadcn"), next: false })).map(({ name }) => name);
+    const withoutNext = (await eslintTstr({ cwd: project("next-shadcn"), style: true, next: false })).map(({ name }) => name);
     expect(withoutNext).not.toContain("next");
   });
 
   it("lints with eslint-config-next and presets that load the same plugins", async () => {
-    const config = await eslintTstr({ cwd: project("next-shadcn"), components: true, reactEffects: true });
+    const config = await eslintTstr({ cwd: project("next-shadcn"), style: true, components: true, reactEffects: true });
     const eslint = new ESLint({ cwd: project("next-shadcn"), overrideConfigFile: true, overrideConfig: config });
     const [result] = await eslint.lintText(
       `import { useEffect } from "react";
@@ -197,7 +197,7 @@ describe("ESLint tstr", () => {
   });
 
   it("skips Next's style and accessibility rules in vendored files but keeps its bug rules", async () => {
-    const config = await eslintTstr({ cwd: project("next-shadcn") });
+    const config = await eslintTstr({ cwd: project("next-shadcn"), style: true });
     const eslint = new ESLint({ cwd: project("next-shadcn"), overrideConfigFile: true, overrideConfig: config });
     const code = `export function Avatar({ items }: { items: string[] }) {
       return <>{items.map((item) => <img src={item} />)}</>;
@@ -214,7 +214,7 @@ describe("ESLint tstr", () => {
   });
 
   it("turns Next's warnings into errors and its redundant rules off", async () => {
-    const rules = nextRules(await eslintTstr({ cwd: project("next-shadcn") }));
+    const rules = nextRules(await eslintTstr({ cwd: project("next-shadcn"), style: true }));
     expect(rules).toMatchObject({
       "@next/next/no-img-element": "error",
       "jsx-a11y/alt-text": ["error", { elements: ["img"], img: ["Image"] }],
@@ -223,13 +223,13 @@ describe("ESLint tstr", () => {
       "react/display-name": "off",
       "import/no-anonymous-default-export": "off",
     });
-    const withoutStructure = nextRules(await eslintTstr({ cwd: project("next-shadcn"), structure: false }));
+    const withoutStructure = nextRules(await eslintTstr({ cwd: project("next-shadcn"), style: true, structure: false }));
     expect(withoutStructure?.["import/no-anonymous-default-export"]).toBe("error");
   });
 
   it("lints an example project", async () => {
     const config = await eslintTstr({
-      cwd: project("next-shadcn"),
+      cwd: project("next-shadcn"), style: true,
       components: true,
       namedValues: true,
       designSystem: false,

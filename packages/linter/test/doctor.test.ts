@@ -32,7 +32,7 @@ it("finds no problems in a complete project", () => {
   const { lines, hasProblems } = diagnose(cwd);
   expect(hasProblems).toBe(false);
   expect(lines).toEqual(
-    expect.arrayContaining(["Presets of tstr() in oxlint", "  ✔ strictTypes", "  - components: not needed here", "  ✔ all on"]),
+    expect.arrayContaining(["Presets of tstr() in oxlint", "  ✔ strictTypes", "  - components: not needed here", "  - naming: only with `style: true`", "  ✔ all on"]),
   );
 });
 

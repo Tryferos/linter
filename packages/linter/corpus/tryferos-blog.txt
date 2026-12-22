@@ -24,7 +24,6 @@ src/features/article/article.layout/index.tsx:69:24 tstr/classes-to-component Us
 src/features/article/article.layout/index.tsx:79:26 tstr/classes-to-component Use `<Spacer>` instead of the `mt-3` class, so the design system styles it in one place.
 src/features/article/article.layout/index.tsx:83:26 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
 src/features/article/article.layout/lib/membrane.ts:126:13 tstr/type-placement Move type `MembraneTap` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
-src/features/article/article.layout/lib/membrane.ts:175:9 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
 src/features/article/article.layout/lib/membrane.ts:216:35 tstr/no-silent-catch This handler drops the error, so a failure leaves no trace. Handle it, log it, or let it reach the caller.
 src/features/article/article.layout/lib/membrane.ts:27:6 tstr/type-placement Move type `Point` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
 src/features/article/article.layout/lib/membrane.ts:28:6 tstr/type-placement Move type `Pluck` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
@@ -39,7 +38,6 @@ src/features/article/article.sidebar/lib/article-heart/heart-burst.ts:18:6 tstr/
 src/features/article/article.sidebar/lib/article-heart/heart-burst.ts:1:1 tstr/concern-folder-size `article-heart/` is the only entry in `lib/`, so it groups nothing. Move its files up into `lib/`.
 src/features/article/article.sidebar/lib/article-heart/heart-burst.ts:27:13 tstr/type-placement Move type `Burst` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
 src/features/article/article.sidebar/lib/article-heart/heart-fill.ts:1:1 tstr/concern-folder-size `article-heart/` is the only entry in `lib/`, so it groups nothing. Move its files up into `lib/`.
-src/features/article/article.sidebar/lib/article-heart/heart-fill.ts:8:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
 src/features/article/article.sidebar/lib/article-heart/heart-floater.ts:1:1 tstr/concern-folder-size `article-heart/` is the only entry in `lib/`, so it groups nothing. Move its files up into `lib/`.
 src/features/article/article.sidebar/lib/article-heart/heart-floater.ts:6:13 tstr/type-placement Move type `Floater` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
 src/features/article/article.sidebar/lib/article-heart/heart-random.ts:1:1 tstr/concern-folder-size `article-heart/` is the only entry in `lib/`, so it groups nothing. Move its files up into `lib/`.
@@ -61,7 +59,6 @@ src/features/site-layout/site-layout.footer/index.tsx:120:20 tstr/classes-to-com
 src/features/site-layout/site-layout.footer/index.tsx:27:22 tstr/classes-to-component Use `<Spacer>` instead of the `pt-14` class, so the design system styles it in one place.
 src/features/site-layout/site-layout.header/components/search-dialog/SearchResult.tsx:33:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-3` class, so the design system styles it in one place.
 src/features/site-layout/site-layout.header/components/search-dialog/SearchResult.tsx:48:25 tstr/classes-to-component Use `<Spacer>` instead of the `mt-1` class, so the design system styles it in one place.
-src/features/site-layout/site-layout.header/hooks/useModShortcut.ts:7:28 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
 src/lib/sounds.ts:36:6 tstr/no-silent-catch This handler drops the error, so a failure leaves no trace. Handle it, log it, or let it reach the caller.
 src/mdx-components.tsx:17:17 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
 src/mdx-components.tsx:42:17 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-2` class, so the design system styles it in one place.

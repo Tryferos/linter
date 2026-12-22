@@ -1,4 +1,5 @@
 import type { ESLint, Linter } from "eslint";
+import { withoutStyle } from "../../bug-rules.ts";
 import { TYPESCRIPT_FILES } from "../../strict-types.ts";
 import {
   type PresetContext,
@@ -6,6 +7,8 @@ import {
   type PresetOptions,
   presetOptions,
   reportSkipped,
+  reportStyle,
+  type ResolvedTstr,
   resolveTstr,
   type TstrOptions,
   VENDORED_PRESETS,
@@ -51,8 +54,9 @@ const builders: Builders = {
   tests: async (options) => (await import("./tests.ts")).tests(presetOptions(options.tests)),
 };
 
-function build(name: PresetName, options: PresetOptions, context: PresetContext): Promise<Linter.Config[]> {
-  return builders[name](options, context);
+async function build(name: PresetName, options: PresetOptions, { context, hasStyle }: ResolvedTstr): Promise<Linter.Config[]> {
+  const preset = await builders[name](options, context);
+  return hasStyle(name) ? preset : preset.map((config) => withoutStyle(name, config));
 }
 
 /** Presets that come with typescript-eslint, whose parser then reads TypeScript files. */
@@ -92,12 +96,13 @@ function sharePlugins(configs: Linter.Config[], preferred: Linter.Config[]): Lin
 export async function tstr(options: EslintTstrOptions = {}): Promise<Linter.Config[]> {
   const resolved = resolveTstr("eslint", options);
   reportSkipped(resolved.skipped);
-  const presets = await Promise.all(resolved.presets.map((name) => build(name, options, resolved.context)));
+  reportStyle(options);
+  const presets = await Promise.all(resolved.presets.map((name) => build(name, options, resolved)));
   const relaxed = resolved.presets.flatMap((name, index) =>
     (VENDORED_PRESETS.includes(name) ? [presets[index] ?? []] : []));
   const nextOn = options.next ?? resolved.project.dependencies.has("eslint-config-next");
   const next = nextOn
-    ? await (await import("./next.ts")).next({ layout: resolved.context.layout, structure: resolved.isOn("structure") })
+    ? await (await import("./next.ts")).next({ layout: resolved.context.layout, structure: resolved.isOn("structure") && resolved.hasStyle("structure") })
     : [];
   const parser = TYPESCRIPT_PRESETS.some(resolved.isOn) ? await typescriptParser() : [];
   const ignores = resolved.ignorePatterns.length > 0 ? [{ name: "tstr/ignores", ignores: resolved.ignorePatterns }] : [];

@@ -55,13 +55,35 @@ A preset with extra packages is on only when the project depends on them:
 | `reactEffects` | `react`, `eslint-plugin-react-you-might-not-need-an-effect` | `react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-you-might-not-need-an-effect` |
 | `explicitBehavior`, `modernSyntax`, `namedValues` | nothing | their plugin from the tables below |
 
-`designSystem` without `@shadcn/lint` keeps its own rules (`classes-to-component`, `icon-button-tooltip`, `icon-size-classes`, `prefer-ui-primitives`); pass `designSystem: { shadcn: true }` or `false` to decide yourself. The other presets are always on. Vendored files keep only the rules that catch bugs, and in oxlint also skip the category rules that shadcn components break on purpose, like `jsx-a11y/click-events-have-key-events`.
+`designSystem` without `@shadcn/lint` keeps its own rules (`classes-to-component`, `icon-button-tooltip`, `icon-size-classes`, `prefer-ui-primitives`); pass `designSystem: { shadcn: true }` or `false` to decide yourself. The other presets are always on, except `naming`, `models`, `designSystem` and `namedValues`, which are only about [style](#style). Vendored files keep only the rules that catch bugs, and in oxlint also skip the category rules that shadcn components break on purpose, like `jsx-a11y/click-events-have-key-events`.
+
+### Style
+
+`tstr()` runs only rules that find bugs, whatever a project's conventions are:
+
+- `types`: `no-type-casts`, `no-unvalidated-json`
+- `explicitBehavior`: `no-silent-catch`, `no-swallowed-error`, `listener-teardown`, `list-item-children`, `no-duplicate-sibling-keys`, and its rules from other plugins
+- `modularCode`: `no-param-mutation`, `no-param-reassign`
+- `modernSyntax`: `no-accumulating-spread`
+- `structure`: `no-import-cycle`
+- `maintaining`: `no-redundant-comments`
+- `meta`: `no-unjustified-disable`
+- `tests`: `no-hollow-tests`
+- `reactEffects`: `no-restricted-effect-calls`, and its rules from other plugins
+- all of `strictTypes` and `reactCompiler`
+
+`tstr({ style: true })` adds the rest: names, folder layout, literals, sizes, access points, syntax and the design system. To add the style of one preset, turn that preset on, like `tstr({ naming: true })`. Passing options to a preset turns it on as well.
+
+Until a project passes `style`, `tstr()` says on stderr that these rules are off. `style: false` hides that.
+
+### Change it
 
 Everything can be changed. `false` turns a preset off, `true` turns it on, and options turn it on with those options:
 
 ```ts
 export default defineConfig(
   tstr({
+    style: true,
     layout: { vendored: ["components/ui", "lib/highlighter.tsx"] },
     ignorePatterns: [".claude/**"],
     structure: { "module-boundaries": { allowUnlayered: false } },
@@ -74,6 +96,7 @@ export default defineConfig(
 
 | Option | Default |
 | ------ | ------- |
+| `style` | `false`; `true` adds the rules about style (see [Style](#style)) |
 | `cwd` | `process.cwd()`, where the config files are read |
 | `layout` | the detected layout; the keys you pass win (see [Layout](#layout)) |
 | `ignorePatterns` | added to the generated files above |

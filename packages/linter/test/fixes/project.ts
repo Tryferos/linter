@@ -72,7 +72,7 @@ export function createProject(files: Record<string, string>): string {
 
 /** Everything the whole `tstr()` config reports. Files are named, since git, and so oxlint, ignores the folder. */
 export async function lintProject(dir: string, files: string[], options: OxlintTstrOptions = {}): Promise<Diagnostic[]> {
-  const config = JSON.stringify(tstr({ cwd: dir, ...options })).replaceAll('"@tstr/linter"', JSON.stringify(TSTR_SOURCE));
+  const config = JSON.stringify(tstr({ cwd: dir, style: true, ...options })).replaceAll('"@tstr/linter"', JSON.stringify(TSTR_SOURCE));
   writeFileSync(join(dir, "oxlint.config.ts"), `export default ${config};`);
   return parseOxlintReport(await run(OXLINT_BIN, ["--format", "json", ...files], dir)).diagnostics;
 }

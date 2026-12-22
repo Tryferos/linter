@@ -60,7 +60,9 @@ function readNotices(linter: "eslint" | "oxlint"): string {
 it.each([
   ["oxlint", "Install oxlint-tsgolint"],
   ["eslint", "Install typescript-eslint"],
-] as const)("reports skipped presets from the %s config", (linter, notice) => {
+] as const)("reports skipped presets and style rules from the %s config", (linter, notice) => {
   install("react");
-  expect(readNotices(linter)).toContain(notice);
+  const notices = readNotices(linter);
+  expect(notices).toContain(notice);
+  expect(notices).toContain("Pass `style: true`");
 }, 30_000);

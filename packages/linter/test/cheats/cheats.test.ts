@@ -29,7 +29,7 @@ async function lintWithOxlint(): Promise<ReportsByFile> {
 }
 
 async function lintWithEslint(): Promise<ReportsByFile> {
-  const eslint = new ESLint({ cwd: dir, overrideConfigFile: true, overrideConfig: await tstr({ cwd: dir }) });
+  const eslint = new ESLint({ cwd: dir, overrideConfigFile: true, overrideConfig: await tstr({ cwd: dir, style: true }) });
   const results = await eslint.lintFiles(Object.keys(files));
   return group(
     results.flatMap(({ filePath, messages }) =>

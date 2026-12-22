@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { STYLE_PRESETS } from "../presets/bug-rules.ts";
 import { type Linter, PRESET_ORDER, resolveTstr, type ResolvedTstr } from "../presets/tstr.ts";
 import { findWorkspaceRoot, readTsconfig } from "../utils/project.ts";
 
@@ -32,6 +33,7 @@ function describePresets(linter: Linter, { presets, skipped }: ResolvedTstr): st
   const missingByName = new Map(skipped.map(({ name, missing }) => [name, missing]));
   const lines = PRESET_ORDER.map((name) => {
     if (presets.includes(name)) return `  ✔ ${name}`;
+    if (STYLE_PRESETS.has(name)) return `  - ${name}: only with \`style: true\``;
     const missing = missingByName.get(name);
     return missing === undefined ? `  - ${name}: not needed here` : `  ✘ ${name}: install ${missing.join(", ")}`;
   });
