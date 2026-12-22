@@ -7,6 +7,7 @@ Disallow `else` after an `if` block that ends in `return`, `throw`, `continue` o
 | oxlint | ✅ |
 | ESLint | ✅ |
 | Type-aware | No |
+| Fixable | Yes, unless the `else` has comments or declares names, or is an `else if` branch of another `if` |
 
 ## Why
 
