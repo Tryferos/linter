@@ -20,6 +20,18 @@ const cases: RuleCasesFor<typeof noParamMutation> = {
     "function merge(shader) { Object.assign(this.shader, { ready: true }); }",
     "function merge(shader) { return (other) => Object.assign(target, other); }",
     "function merge(shader) { { const shader = {}; Object.assign(shader, { ready: true }); } }",
+    "function open(router: Router) { router.push('/'); }",
+    "function open(router) { router.push('/'); }",
+    "function add(items: string[]) { items.at(0); }",
+    "function add(items: string[]) { items[push]('a'); }",
+    "function add(items: string[]) { const all = [...items]; all.push('a'); }",
+    "function add(byId: Map<string, User>) { byId.add('a'); byId.get('a'); }",
+    "function add(ids: Set<string>) { ids.set('a'); ids.has('a'); }",
+    "function add({ items }: { items: string[] }) { items.push('a'); }",
+    "function add(user: { items: string[] }) { user.items.push('a'); }",
+    "const items: string[] = []; items.push('a');",
+    "function add(items: string[]) { push('a'); }",
+    "function add() { missing.push('a'); }",
   ],
   invalid: [
     {
@@ -38,6 +50,26 @@ const cases: RuleCasesFor<typeof noParamMutation> = {
     { code: "function align(shader) { Reflect.deleteProperty(shader, 'a'); }", errors: [error("Reflect.deleteProperty", "shader")] },
     { code: "function align(shader) { Reflect.setPrototypeOf(shader, null); }", errors: [error("Reflect.setPrototypeOf", "shader")] },
     { code: "class Earth { align(shader) { Object['assign'](shader, {}); } }", errors: [error("Object.assign", "shader")] },
+    {
+      code: "function add(items: string[]) { items.push('a'); }",
+      errors: [{ messageId: "paramMethod", data: { name: "items", method: "push" }, ...at(1, 33, 1, 38) }],
+    },
+    ...["copyWithin", "fill", "pop", "reverse", "shift", "sort", "splice", "unshift"].map((method) => ({
+      code: `function change(items: Array<string>) { return () => items.${method}(); }`,
+      errors: [{ messageId: "paramMethod" as const, data: { name: "items", method } }],
+    })),
+    ...["set", "delete", "clear"].map((method) => ({
+      code: `const change = (byId: Map<string, User>) => byId.${method}('a');`,
+      errors: [{ messageId: "paramMethod" as const, data: { name: "byId", method } }],
+    })),
+    ...["add", "delete", "clear"].map((method) => ({
+      code: `const change = (ids: Set<string>) => ids.${method}('a');`,
+      errors: [{ messageId: "paramMethod" as const, data: { name: "ids", method } }],
+    })),
+    {
+      code: "function add(pair: [string, string]) { pair.reverse(); }",
+      errors: [{ messageId: "paramMethod", data: { name: "pair", method: "reverse" } }],
+    },
   ],
 };
 
