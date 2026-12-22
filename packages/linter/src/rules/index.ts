@@ -34,6 +34,7 @@ import { noSilentCatch } from "./no-silent-catch/no-silent-catch.ts";
 import { noSideEffectImports } from "./no-side-effect-imports/no-side-effect-imports.ts";
 import { noRawFetch } from "./no-raw-fetch/no-raw-fetch.ts";
 import { noTypeCasts } from "./no-type-casts/no-type-casts.ts";
+import { noUnjustifiedDisable } from "./no-unjustified-disable/no-unjustified-disable.ts";
 import { noUtilityTypes } from "./no-utility-types/no-utility-types.ts";
 import { preferUiPrimitives } from "./prefer-ui-primitives/prefer-ui-primitives.ts";
 import { preferredApis } from "./preferred-apis/preferred-apis.ts";
@@ -80,6 +81,7 @@ export const rules = {
   "no-side-effect-imports": noSideEffectImports,
   "no-silent-catch": noSilentCatch,
   "no-type-casts": noTypeCasts,
+  "no-unjustified-disable": noUnjustifiedDisable,
   "no-utility-types": noUtilityTypes,
   "prefer-ui-primitives": preferUiPrimitives,
   "preferred-apis": preferredApis,

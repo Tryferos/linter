@@ -95,6 +95,7 @@ export const VENDORED_PRESETS: PresetName[] = [
   "types",
   "naming",
   "maintaining",
+  "meta",
   "designSystem",
   "modernSyntax",
   "modularCode",
