@@ -1,4 +1,4 @@
 {
   "files": [],
-  "references": [{ "path": "packages/linter" }, { "path": "packages/cli" }]
+  "references": [{ "path": "packages/linter" }]
 }

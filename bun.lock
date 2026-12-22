@@ -13,9 +13,9 @@
         "vitest": "^5.1.2",
       },
     },
-    "packages/cli": {
-      "name": "@tstr/cli",
-      "version": "0.0.0",
+    "packages/linter": {
+      "name": "@tstr/linter",
+      "version": "0.26.2",
       "bin": {
         "tstr-lint": "./dist/index.mjs",
       },
@@ -530,8 +530,6 @@
     "@stryker-mutator/vitest-runner": ["@stryker-mutator/vitest-runner@10.1.1", "", { "dependencies": { "@stryker-mutator/api": "10.1.1", "@stryker-mutator/util": "10.1.1", "semver": "^7.7.4", "tslib": "~2.8.0" }, "peerDependencies": { "@stryker-mutator/core": "10.1.1", "vitest": ">=2.0.0" } }, "sha512-w/OmNt1vHD4Yeacy8Rxhl2Ue/9l662iyOW8XxM4rc9huixF6IySHW3cvhTs8JnMvG9tG7vS7ZZ52wUXx7xy1IQ=="],
 
     "@swc/helpers": ["@swc/helpers@0.5.24", "", {}, "sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg=="],
-
-    "@tstr/cli": ["@tstr/cli@workspace:packages/cli"],
 
     "@tstr/linter": ["@tstr/linter@workspace:packages/linter"],
 

@@ -5,7 +5,6 @@ Opinionated lint rules and presets for TypeScript, React and Tailwind codebases.
 | Package | Description |
 | ------- | ----------- |
 | [`@tstr/linter`](packages/linter) | Rules, presets and the `tstr()` config, for Bun, oxlint and ESLint |
-| [`@tstr/cli`](packages/cli) | Interactive setup (unreleased) |
 
 For Bun 1.5 or later, use [the Bun preset](packages/linter/docs/configuration.md#bun-15) with the built-in linter.
 
