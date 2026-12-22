@@ -7,6 +7,7 @@ Disallow TypeScript `enum` and `const enum`. Use an `as const` object or a union
 | oxlint | ✅ |
 | ESLint | ✅ |
 | Type-aware | No |
+| Fixable | Yes, for enums that are not exported and have only string members |
 
 ## Why
 
