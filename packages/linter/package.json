@@ -23,6 +23,9 @@
   "files": [
     "dist"
   ],
+  "bin": {
+    "tstr": "./dist/cli/tstr.mjs"
+  },
   "publishConfig": {
     "access": "public"
   },

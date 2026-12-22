@@ -41,6 +41,7 @@ export const config = defineConfig({
     "eslint/react-compiler": "src/presets/linters/eslint/react-compiler.ts",
     "eslint/react-effects": "src/presets/linters/eslint/react-effects.ts",
     "eslint/tests": "src/presets/linters/eslint/tests.ts",
+    "cli/tstr": "src/cli/tstr.ts",
   },
   /** Projects may not have it, so only its types are used, and none of them are part of the public ones. */
   deps: { neverBundle: [/^@typescript-eslint\/utils/] },
