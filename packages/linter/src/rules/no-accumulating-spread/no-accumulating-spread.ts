@@ -76,7 +76,7 @@ export const noAccumulatingSpread = createRule<[], MessageIds>({
     },
     messages: {
       noAccumulatingSpread:
-        "Spreading `{{name}}` copies all of it on every iteration, so the loop takes quadratic time. Add to `{{name}}` in place, or build the result with `map` and `Object.fromEntries`.",
+        "Spreading `{{name}}` copies all of it on every iteration, so the loop takes quadratic time. Build the result with `map` and `Object.fromEntries`, or fill a local `Map` or array in a `for` loop.",
     },
     schema: [],
   },
