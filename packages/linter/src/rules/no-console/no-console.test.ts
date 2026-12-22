@@ -15,6 +15,8 @@ const cases: RuleCasesFor<typeof noConsole> = {
     { filename: "src/users.ts", code: "const { log } = terminal;" },
     { filename: "src/users.ts", code: "const [first] = console;" },
     { filename: "src/users.ts", code: "let log;" },
+    { filename: "src/users.ts", code: "function show(console: Panel) { console.log(1); }" },
+    { filename: "src/users.ts", code: "function show(console: Panel) { const { log } = console; }" },
   ],
   invalid: [
     { filename: "src/users.ts", code: "console.log('saved');", errors: [{ ...error, ...at(1, 1, 1, 12) }] },

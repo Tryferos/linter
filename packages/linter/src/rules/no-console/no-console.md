@@ -31,7 +31,7 @@ export const logger = {
 logger.error("payment failed", error);
 ```
 
-Members of `console`, `globalThis.console`, `window.console` and `self.console` are reported, and so is destructuring them. Passing `console` itself around is not.
+Members of `console`, `globalThis.console`, `window.console` and `self.console` are reported, and so is destructuring them. Passing `console` itself around is not, and neither is a `console` the file declares or imports.
 
 ## Options
 

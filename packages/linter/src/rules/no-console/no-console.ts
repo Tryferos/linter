@@ -1,6 +1,7 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import { allowedFilesSchema, formatAllowedFiles, isAllowedFile } from "../../utils/allowed-files.ts";
 import { createRule } from "../../utils/create-rule.ts";
+import { isDeclaredInFile } from "../../utils/scopes.ts";
 import { getStaticPath } from "../../utils/static-path.ts";
 
 const DEFAULT_ALLOWED_FILES = ["logger.ts"];
@@ -40,15 +41,17 @@ export const noConsole = createRule<Options, MessageIds>({
   create(context, [{ allowedFiles = DEFAULT_ALLOWED_FILES }]) {
     if (isAllowedFile(context.filename, allowedFiles)) return {};
     const data = { allowedFiles: formatAllowedFiles(allowedFiles) };
+    function isConsole(node: TSESTree.Node): boolean {
+      return CONSOLE_PATHS.has(getStaticPath(node)) && !isDeclaredInFile(node, context.sourceCode.getScope(node));
+    }
+
     return {
       MemberExpression(node) {
-        if (!CONSOLE_PATHS.has(getStaticPath(node.object))) return;
+        if (!isConsole(node.object)) return;
         context.report({ node, messageId: "noConsole", data });
       },
       VariableDeclarator(node) {
-        if (node.id.type !== AST_NODE_TYPES.ObjectPattern || !CONSOLE_PATHS.has(getStaticPath(node.init ?? node.id))) {
-          return;
-        }
+        if (node.id.type !== AST_NODE_TYPES.ObjectPattern || !isConsole(node.init ?? node.id)) return;
         context.report({ node, messageId: "noConsole", data });
       },
     };
