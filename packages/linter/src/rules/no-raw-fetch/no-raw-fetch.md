@@ -33,6 +33,8 @@ export async function get<T>(path: string, schema: Schema<T>): Promise<T> {
 const user = await apiClient.get(`/users/${id}`, userSchema);
 ```
 
+`fetch` on `globalThis`, `window` and `self` counts as well. A function named `fetch` that the file declares or imports does not.
+
 ## Options
 
 ```ts

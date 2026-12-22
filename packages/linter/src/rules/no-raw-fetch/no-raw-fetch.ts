@@ -1,5 +1,6 @@
 import { allowedFilesSchema, formatAllowedFiles, isAllowedFile } from "../../utils/allowed-files.ts";
 import { createRule } from "../../utils/create-rule.ts";
+import { isDeclaredInFile } from "../../utils/scopes.ts";
 import { getStaticPath } from "../../utils/static-path.ts";
 
 const DEFAULT_ALLOWED_FILES = ["api-client.ts"];
@@ -41,6 +42,7 @@ export const noRawFetch = createRule<Options, MessageIds>({
     return {
       CallExpression(node) {
         if (!FETCH_PATHS.has(getStaticPath(node.callee))) return;
+        if (isDeclaredInFile(node.callee, context.sourceCode.getScope(node))) return;
         context.report({ node, messageId: "noRawFetch", data: { allowedFiles: formatAllowedFiles(allowedFiles) } });
       },
     };

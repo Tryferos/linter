@@ -14,6 +14,9 @@ const cases: RuleCasesFor<typeof noRawFetch> = {
     { filename: "src/users.ts", code: "window.alert('/users');" },
     { filename: "src/users.ts", code: "createClient()('/users');" },
     { filename: "src/users.ts", code: "app.window.fetch('/users');" },
+    { filename: "src/users.ts", code: "function load(fetch: Load) { return fetch('/users'); }" },
+    { filename: "src/users.ts", code: "function load(fetch: Load) { return () => fetch('/users'); }" },
+    { filename: "src/users.ts", code: "import { fetch } from './api'; fetch('/users');" },
   ],
   invalid: [
     { filename: "src/users.ts", code: "await fetch('/users');", errors: [{ ...error, ...at(1, 7, 1, 22) }] },
