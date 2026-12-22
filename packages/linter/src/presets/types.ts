@@ -8,15 +8,16 @@ export interface TypesOptions {
 }
 
 /**
- * WHAT: Bans type casts, utility types and enums.
+ * WHAT: Bans type casts, utility types and enums, and requires JSON to be validated before it is used.
  *
  * WHY: Casts silence the compiler, utility types hide the shape the reader is looking for, and enums add runtime code
- * that plain types don't need.
+ * that plain types don't need. Parsed JSON is `any`, so a wrong shape only fails far from where it came in.
  */
 export function typesRules(options: TypesOptions = {}): PresetRules {
   return {
     "tstr/no-enum": "error",
     "tstr/no-type-casts": withOptions(options["no-type-casts"]),
+    "tstr/no-unvalidated-json": "error",
     "tstr/no-utility-types": withOptions(options["no-utility-types"]),
   };
 }

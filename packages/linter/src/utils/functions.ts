@@ -11,8 +11,8 @@ const FUNCTION_TYPES = new Set<AST_NODE_TYPES>([
   AST_NODE_TYPES.FunctionExpression,
 ]);
 
-function isFunction(node: TSESTree.Node): node is FunctionNode {
-  return FUNCTION_TYPES.has(node.type);
+export function isFunction(node: TSESTree.Node | null | undefined): node is FunctionNode {
+  return node !== null && node !== undefined && FUNCTION_TYPES.has(node.type);
 }
 
 /** Functions around `node`, from the innermost to the outermost. */

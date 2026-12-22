@@ -36,6 +36,7 @@ import { noRawFetch } from "./no-raw-fetch/no-raw-fetch.ts";
 import { noSwallowedError } from "./no-swallowed-error/no-swallowed-error.ts";
 import { noTypeCasts } from "./no-type-casts/no-type-casts.ts";
 import { noUnjustifiedDisable } from "./no-unjustified-disable/no-unjustified-disable.ts";
+import { noUnvalidatedJson } from "./no-unvalidated-json/no-unvalidated-json.ts";
 import { noUtilityTypes } from "./no-utility-types/no-utility-types.ts";
 import { preferUiPrimitives } from "./prefer-ui-primitives/prefer-ui-primitives.ts";
 import { preferredApis } from "./preferred-apis/preferred-apis.ts";
@@ -84,6 +85,7 @@ export const rules = {
   "no-swallowed-error": noSwallowedError,
   "no-type-casts": noTypeCasts,
   "no-unjustified-disable": noUnjustifiedDisable,
+  "no-unvalidated-json": noUnvalidatedJson,
   "no-utility-types": noUtilityTypes,
   "prefer-ui-primitives": preferUiPrimitives,
   "preferred-apis": preferredApis,

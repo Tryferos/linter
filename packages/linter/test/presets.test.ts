@@ -208,6 +208,7 @@ describe("vendored", () => {
       "tstr/no-type-casts": "off",
       "tstr/no-utility-types": "off",
       "tstr/no-enum": "off",
+      "tstr/no-unvalidated-json": "off",
       "no-magic-numbers": "off",
       "tstr/no-literal-comparison": "off",
       "tstr/named-conditions": "off",
@@ -223,6 +224,7 @@ describe("vendored", () => {
       "tstr/no-enum",
       "tstr/no-literal-comparison",
       "tstr/no-type-casts",
+      "tstr/no-unvalidated-json",
       "tstr/no-utility-types",
     ]);
   });
