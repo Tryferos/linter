@@ -1,9 +1,14 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import type { Scope } from "@typescript-eslint/utils/ts-eslint";
 import { createRule } from "../../utils/create-rule.ts";
+import { isFunction } from "../../utils/functions.ts";
+import { findVariable } from "../../utils/scopes.ts";
 import { getMemberName } from "../../utils/static-name.ts";
+import { getStaticPath } from "../../utils/static-path.ts";
 
 type MessageIds = "silentCatch";
+
+const NOOP = /(?:^|\.)noop$/i;
 
 function isNothing(node: TSESTree.Node): boolean {
   if (node.type === AST_NODE_TYPES.Literal) return true;
@@ -11,12 +16,31 @@ function isNothing(node: TSESTree.Node): boolean {
   return node.type === AST_NODE_TYPES.UnaryExpression && node.operator === "void" && isNothing(node.argument);
 }
 
-function isSilent(handler: TSESTree.CallExpressionArgument | undefined): boolean {
-  if (handler?.type !== AST_NODE_TYPES.ArrowFunctionExpression && handler?.type !== AST_NODE_TYPES.FunctionExpression) {
-    return false;
-  }
-  const { body } = handler;
-  return body.type === AST_NODE_TYPES.BlockStatement ? body.body.length === 0 : isNothing(body);
+function doesNothing(statement: TSESTree.Statement): boolean {
+  if (statement.type !== AST_NODE_TYPES.ReturnStatement) return statement.type === AST_NODE_TYPES.EmptyStatement;
+  return statement.argument === null || isNothing(statement.argument);
+}
+
+function isSilentFunction(node: TSESTree.Node | null | undefined): boolean {
+  if (!isFunction(node)) return false;
+  return node.body.type === AST_NODE_TYPES.BlockStatement ? node.body.body.every(doesNothing) : isNothing(node.body);
+}
+
+/** A handler written in place, or passed by the name of a function that is declared in the file or called `noop`. */
+function isSilent(handler: TSESTree.CallExpressionArgument | undefined, scope: Scope.Scope): boolean {
+  if (handler === undefined) return false;
+  const path = getStaticPath(handler);
+  if (NOOP.test(path)) return true;
+  if (handler.type !== AST_NODE_TYPES.Identifier) return isSilentFunction(handler);
+  const [definition] = findVariable(scope, handler.name)?.defs ?? [];
+  if (definition?.node.type === AST_NODE_TYPES.VariableDeclarator) return isSilentFunction(definition.node.init);
+  return isSilentFunction(definition?.node);
+}
+
+/** The function a promise method passes the error to. */
+function getRejectionHandler(method: string | null, args: TSESTree.CallExpressionArgument[]) {
+  if (method === "catch") return args[0];
+  return method === "then" ? args[1] : undefined;
 }
 
 function isDiscarded({ parent }: TSESTree.CallExpression): boolean {
@@ -31,11 +55,11 @@ export const noSilentCatch = createRule<[], MessageIds>({
     type: "problem",
     docs: {
       category: "explicit-behavior",
-      description: "Disallow `.catch` handlers that drop the error, like `.catch(() => undefined)`.",
+      description: "Disallow promise handlers that drop the error, like `.catch(() => undefined)`.",
     },
     messages: {
       silentCatch:
-        "This `.catch` drops the error, so a failure leaves no trace. Handle it, log it, or let it reach the caller.",
+        "This handler drops the error, so a failure leaves no trace. Handle it, log it, or let it reach the caller.",
     },
     schema: [],
   },
@@ -44,9 +68,9 @@ export const noSilentCatch = createRule<[], MessageIds>({
     return {
       CallExpression(node) {
         const { callee } = node;
-        if (callee.type !== AST_NODE_TYPES.MemberExpression || getMemberName(callee) !== "catch") return;
-        const [handler] = node.arguments;
-        if (!isSilent(handler) || !isDiscarded(node)) return;
+        if (callee.type !== AST_NODE_TYPES.MemberExpression) return;
+        const handler = getRejectionHandler(getMemberName(callee), node.arguments);
+        if (!isDiscarded(node) || !isSilent(handler, context.sourceCode.getScope(node))) return;
         context.report({ node: callee.property, messageId: "silentCatch" });
       },
     };

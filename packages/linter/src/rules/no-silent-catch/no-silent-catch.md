@@ -1,6 +1,6 @@
 # `tstr/no-silent-catch`
 
-Disallow `.catch` handlers that drop the error, like `.catch(() => undefined)`.
+Disallow promise handlers that drop the error, like `.catch(() => undefined)`.
 
 | Linter | Supported |
 | ------ | --------- |
@@ -20,6 +20,8 @@ void loadTextures().catch(() => undefined);
 await saveTrip(trip).catch(() => {});
 
 void import("./SearchTrace").catch(() => null);
+
+void saveTrip(trip).then(showSaved, noop);
 ```
 
 ## ✅ Correct
@@ -35,8 +37,8 @@ if (texture === undefined) showFallback();
 
 ## Details
 
-A handler is reported when it is a function whose body is empty, or that returns only `undefined`, a literal like `null` or `false`, or `void 0`, and the result of `.catch` is thrown away: the call is a statement on its own, behind `await` in a statement, or behind `void`. When the result is kept, like `await load().catch(() => undefined)` assigned to a variable, the value stands in for the failure and the code after it can check it.
+A handler is reported when it is a function whose body is empty, or that returns only `undefined`, a literal like `null` or `false`, or `void 0`, and the result is thrown away: the call is a statement on its own, behind `await` in a statement, or behind `void`. When the result is kept, like `await load().catch(() => undefined)` assigned to a variable, the value stands in for the failure and the code after it can check it.
 
-A handler passed by name, like `.catch(ignore)`, is not reported.
+The second argument of `.then` counts as well. A handler passed by name is reported when it is called `noop`, or when the file declares it as a function that does nothing. Other names, like an imported `report`, are not reported. [`no-swallowed-error`](../no-swallowed-error/no-swallowed-error.md) does the same for `catch` blocks.
 
 The rule has no options. The `explicit-behavior` preset turns it on.
