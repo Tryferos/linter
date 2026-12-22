@@ -1,0 +1,277 @@
+app/(auth)/login/page.tsx:29:22 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-6` class, so the design system styles it in one place.
+app/(auth)/login/page.tsx:30:24 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-2` class, so the design system styles it in one place.
+app/(auth)/register/page.tsx:27:24 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-6` class, so the design system styles it in one place.
+app/(auth)/register/page.tsx:28:26 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-2` class, so the design system styles it in one place.
+app/(dashboard)/dashboard/billing/loading.tsx:12:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-10` class, so the design system styles it in one place.
+app/(dashboard)/dashboard/billing/page.tsx:49:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-8` class, so the design system styles it in one place.
+app/(dashboard)/dashboard/layout.tsx:24:20 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-6` class, so the design system styles it in one place.
+app/(dashboard)/dashboard/layout.tsx:25:25 tstr/classes-to-component Use `<Separator>` from `@/components/ui/Separator` instead of the `border-b` class, so the design system styles it in one place.
+app/(dashboard)/dashboard/layout.tsx:37:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-12` class, so the design system styles it in one place.
+app/(dashboard)/dashboard/layout.tsx:45:29 tstr/classes-to-component Use `<Separator>` from `@/components/ui/Separator` instead of the `border-t` class, so the design system styles it in one place.
+app/(dashboard)/dashboard/settings/loading.tsx:13:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-10` class, so the design system styles it in one place.
+app/(dashboard)/dashboard/settings/page.tsx:27:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-10` class, so the design system styles it in one place.
+app/(docs)/docs/[[...slug]]/page.tsx:101:24 tstr/classes-to-component Use `<Spacer>` instead of the `-mt-10` class, so the design system styles it in one place.
+app/(docs)/docs/[[...slug]]/page.tsx:93:21 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-10` class, so the design system styles it in one place.
+app/(docs)/docs/[[...slug]]/page.tsx:97:10 tstr/prefer-ui-primitives Use `<Separator>` from `components/ui` instead of `<hr>`, so the design system styles it in one place.
+app/(docs)/docs/layout.tsx:10:20 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-6` class, so the design system styles it in one place.
+app/(docs)/docs/layout.tsx:11:24 tstr/classes-to-component Use `<ScrollArea>` from `@/components/ui/ScrollArea` instead of the `overflow-y-auto` class, so the design system styles it in one place.
+app/(docs)/guides/[...slug]/page.tsx:111:24 tstr/classes-to-component Use `<Spacer>` instead of the `-mt-10` class, so the design system styles it in one place.
+app/(docs)/guides/[...slug]/page.tsx:95:21 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-10` class, so the design system styles it in one place.
+app/(docs)/guides/[...slug]/page.tsx:99:10 tstr/prefer-ui-primitives Use `<Separator>` from `components/ui` instead of `<hr>`, so the design system styles it in one place.
+app/(docs)/guides/page.tsx:28:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+app/(docs)/guides/page.tsx:39:30 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-4` class, so the design system styles it in one place.
+app/(docs)/guides/page.tsx:40:32 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-2` class, so the design system styles it in one place.
+app/(docs)/layout.tsx:18:25 tstr/classes-to-component Use `<Separator>` from `@/components/ui/Separator` instead of the `border-b` class, so the design system styles it in one place.
+app/(docs)/layout.tsx:19:24 tstr/classes-to-component Use `<Row/Column>` instead of the `space-x-4` class, so the design system styles it in one place.
+app/(docs)/layout.tsx:23:26 tstr/classes-to-component Use `<Row/Column>` instead of the `space-x-4` class, so the design system styles it in one place.
+app/(docs)/layout.tsx:27:28 tstr/classes-to-component Use `<Row/Column>` instead of the `space-x-4` class, so the design system styles it in one place.
+app/(docs)/layout.tsx:41:29 tstr/classes-to-component Use `<Separator>` from `@/components/ui/Separator` instead of the `border-t` class, so the design system styles it in one place.
+app/(editor)/editor/[postId]/loading.tsx:10:22 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-6` class, so the design system styles it in one place.
+app/(editor)/editor/[postId]/loading.tsx:5:20 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-10` class, so the design system styles it in one place.
+app/(editor)/editor/layout.tsx:7:20 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-10` class, so the design system styles it in one place.
+app/(marketing)/[...slug]/page.tsx:87:22 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-4` class, so the design system styles it in one place.
+app/(marketing)/[...slug]/page.tsx:95:8 tstr/prefer-ui-primitives Use `<Separator>` from `components/ui` instead of `<hr>`, so the design system styles it in one place.
+app/(marketing)/blog/[...slug]/page.tsx:118:23 tstr/classes-to-component Use `<Spacer>` instead of the `mt-2` class, so the design system styles it in one place.
+app/(marketing)/blog/[...slug]/page.tsx:122:26 tstr/classes-to-component Use `<Spacer>` instead of the `mt-4` class, so the design system styles it in one place.
+app/(marketing)/blog/[...slug]/page.tsx:128:29 tstr/classes-to-component Use `<Row/Column>` instead of the `space-x-2` class, so the design system styles it in one place.
+app/(marketing)/blog/[...slug]/page.tsx:160:21 tstr/classes-to-component Use `<Spacer>` instead of the `mt-12` class, so the design system styles it in one place.
+app/(marketing)/blog/[...slug]/page.tsx:160:8 tstr/prefer-ui-primitives Use `<Separator>` from `components/ui` instead of `<hr>`, so the design system styles it in one place.
+app/(marketing)/blog/page.tsx:21:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+app/(marketing)/blog/page.tsx:22:24 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-4` class, so the design system styles it in one place.
+app/(marketing)/blog/page.tsx:31:8 tstr/prefer-ui-primitives Use `<Separator>` from `components/ui` instead of `<hr>`, so the design system styles it in one place.
+app/(marketing)/blog/page.tsx:33:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-10` class, so the design system styles it in one place.
+app/(marketing)/blog/page.tsx:37:25 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-2` class, so the design system styles it in one place.
+app/(marketing)/page.tsx:104:30 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-2` class, so the design system styles it in one place.
+app/(marketing)/page.tsx:10:28 tstr/no-raw-fetch Don't call `fetch` directly. Go through the API client in `api-client.ts`.
+app/(marketing)/page.tsx:117:30 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-2` class, so the design system styles it in one place.
+app/(marketing)/page.tsx:130:30 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-2` class, so the design system styles it in one place.
+app/(marketing)/page.tsx:150:30 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-2` class, so the design system styles it in one place.
+app/(marketing)/page.tsx:163:30 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-2` class, so the design system styles it in one place.
+app/(marketing)/page.tsx:180:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+app/(marketing)/page.tsx:204:30 tstr/classes-to-component Use `<Row/Column>` instead of the `space-x-2` class, so the design system styles it in one place.
+app/(marketing)/page.tsx:27:24 tstr/no-unvalidated-json Nothing checks that this JSON has the shape the code expects. Pass it to a schema, like `userSchema.parse(…)`, or type it `unknown` and narrow it.
+app/(marketing)/page.tsx:30:5 tstr/no-swallowed-error This `catch` drops the error, so a failure leaves no trace. Log it, return it, rethrow it with a `cause`, or remove the `try` so it reaches the caller.
+app/(marketing)/page.tsx:40:26 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-6` class, so the design system styles it in one place.
+app/(marketing)/page.tsx:41:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+app/(marketing)/page.tsx:56:26 tstr/classes-to-component Use `<Row/Column>` instead of the `space-x-4` class, so the design system styles it in one place.
+app/(marketing)/page.tsx:73:19 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-6` class, so the design system styles it in one place.
+app/(marketing)/page.tsx:75:24 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-4` class, so the design system styles it in one place.
+app/(marketing)/page.tsx:85:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+app/(marketing)/page.tsx:91:30 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-2` class, so the design system styles it in one place.
+app/(marketing)/pricing/page.tsx:13:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-6` class, so the design system styles it in one place.
+app/(marketing)/pricing/page.tsx:14:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+app/(marketing)/pricing/page.tsx:22:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-10` class, so the design system styles it in one place.
+app/(marketing)/pricing/page.tsx:23:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-6` class, so the design system styles it in one place.
+app/(marketing)/pricing/page.tsx:27:25 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-3` class, so the design system styles it in one place.
+app/(marketing)/pricing/page.tsx:49:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+app/(marketing)/pricing/page.tsx:61:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+app/api/og/route.tsx:11:19 tstr/no-raw-fetch Don't call `fetch` directly. Go through the API client in `api-client.ts`.
+app/api/og/route.tsx:143:5 tstr/no-swallowed-error This `catch` drops the error, so a failure leaves no trace. Log it, return it, rethrow it with a `cause`, or remove the `try` so it reaches the caller.
+app/api/og/route.tsx:145:15 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+app/api/og/route.tsx:28:28 tstr/no-literal-comparison Compare against a named value instead of "dark", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+app/api/og/route.tsx:39:24 tstr/no-literal-comparison Compare against a named value instead of "dark", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+app/api/og/route.tsx:7:22 tstr/no-raw-fetch Don't call `fetch` directly. Go through the API client in `api-client.ts`.
+app/api/posts/[postId]/route.ts:24:43 tstr/no-literal-http-status Replace `403` with a named HTTP status constant from your shared module.
+app/api/posts/[postId]/route.ts:27:5 tstr/no-redundant-comments This comment repeats the code below it. Delete it, or say why the code is there.
+app/api/posts/[postId]/route.ts:30:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+app/api/posts/[postId]/route.ts:34:41 tstr/no-literal-http-status Replace `204` with a named HTTP status constant from your shared module.
+app/api/posts/[postId]/route.ts:37:67 tstr/no-literal-http-status Replace `422` with a named HTTP status constant from your shared module.
+app/api/posts/[postId]/route.ts:40:41 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+app/api/posts/[postId]/route.ts:54:43 tstr/no-literal-http-status Replace `403` with a named HTTP status constant from your shared module.
+app/api/posts/[postId]/route.ts:58:24 tstr/no-unvalidated-json Nothing checks that this JSON has the shape the code expects. Pass it to a schema, like `userSchema.parse(…)`, or type it `unknown` and narrow it.
+app/api/posts/[postId]/route.ts:73:41 tstr/no-literal-http-status Replace `200` with a named HTTP status constant from your shared module.
+app/api/posts/[postId]/route.ts:76:67 tstr/no-literal-http-status Replace `422` with a named HTTP status constant from your shared module.
+app/api/posts/[postId]/route.ts:79:41 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+app/api/posts/route.ts:19:53 tstr/no-literal-http-status Replace `403` with a named HTTP status constant from your shared module.
+app/api/posts/route.ts:36:5 tstr/no-swallowed-error This `catch` drops the error, so a failure leaves no trace. Log it, return it, rethrow it with a `cause`, or remove the `try` so it reaches the caller.
+app/api/posts/route.ts:37:41 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+app/api/posts/route.ts:46:53 tstr/no-literal-http-status Replace `403` with a named HTTP status constant from your shared module.
+app/api/posts/route.ts:61:11 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+app/api/posts/route.ts:66:24 tstr/no-unvalidated-json Nothing checks that this JSON has the shape the code expects. Pass it to a schema, like `userSchema.parse(…)`, or type it `unknown` and narrow it.
+app/api/posts/route.ts:83:67 tstr/no-literal-http-status Replace `422` with a named HTTP status constant from your shared module.
+app/api/posts/route.ts:87:58 tstr/no-literal-http-status Replace `402` with a named HTTP status constant from your shared module.
+app/api/posts/route.ts:90:41 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+app/api/users/[userId]/route.ts:24:27 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+app/api/users/[userId]/route.ts:25:43 tstr/no-literal-http-status Replace `403` with a named HTTP status constant from your shared module.
+app/api/users/[userId]/route.ts:29:24 tstr/no-unvalidated-json Nothing checks that this JSON has the shape the code expects. Pass it to a schema, like `userSchema.parse(…)`, or type it `unknown` and narrow it.
+app/api/users/[userId]/route.ts:32:5 tstr/no-redundant-comments This comment repeats the code below it. Delete it, or say why the code is there.
+app/api/users/[userId]/route.ts:42:41 tstr/no-literal-http-status Replace `200` with a named HTTP status constant from your shared module.
+app/api/users/[userId]/route.ts:45:67 tstr/no-literal-http-status Replace `422` with a named HTTP status constant from your shared module.
+app/api/users/[userId]/route.ts:48:41 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+app/api/users/stripe/route.ts:17:43 tstr/no-literal-http-status Replace `403` with a named HTTP status constant from your shared module.
+app/api/users/stripe/route.ts:56:67 tstr/no-literal-http-status Replace `422` with a named HTTP status constant from your shared module.
+app/api/users/stripe/route.ts:59:41 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+app/api/webhooks/stripe/route.ts:10:21 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+app/api/webhooks/stripe/route.ts:21:70 tstr/no-literal-http-status Replace `400` with a named HTTP status constant from your shared module.
+app/api/webhooks/stripe/route.ts:24:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+app/api/webhooks/stripe/route.ts:26:22 tstr/no-literal-comparison Compare against a named value instead of "checkout.session.completed", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+app/api/webhooks/stripe/route.ts:29:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+app/api/webhooks/stripe/route.ts:41:27 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+app/api/webhooks/stripe/route.ts:50:22 tstr/no-literal-comparison Compare against a named value instead of "invoice.payment_succeeded", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+app/api/webhooks/stripe/route.ts:53:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+app/api/webhooks/stripe/route.ts:70:39 tstr/no-literal-http-status Replace `200` with a named HTTP status constant from your shared module.
+components/billing-form.tsx:25:29 tstr/props-above-component Type the props of `BillingForm` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/billing-form.tsx:37:28 tstr/no-raw-fetch Don't call `fetch` directly. Go through the API client in `api-client.ts`.
+components/billing-form.tsx:50:27 tstr/no-unvalidated-json Nothing checks that this JSON has the shape the code expects. Pass it to a schema, like `userSchema.parse(…)`, or type it `unknown` and narrow it.
+components/billing-form.tsx:67:31 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-2` class, so the design system styles it in one place.
+components/billing-form.tsx:68:12 tstr/prefer-ui-primitives Use `<Button>` from `components/ui` instead of `<button>`, so the design system styles it in one place.
+components/callout.tsx:18:46 tstr/no-literal-comparison Compare against a named value instead of "danger", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+components/callout.tsx:19:52 tstr/no-literal-comparison Compare against a named value instead of "warning", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+components/callout.tsx:1:1 tstr/shared-component-names `callout.tsx` is used by 2 files. Rename it to `callout.shared.tsx`.
+components/callout.tsx:9:25 tstr/props-above-component Type the props of `Callout` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/card-skeleton.tsx:1:1 tstr/shared-component-names `card-skeleton.tsx` is used by 2 files. Rename it to `card-skeleton.shared.tsx`.
+components/card-skeleton.tsx:7:29 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-2` class, so the design system styles it in one place.
+components/editor.tsx:125:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-10` class, so the design system styles it in one place.
+components/editor.tsx:127:26 tstr/classes-to-component Use `<Row/Column>` instead of the `space-x-10` class, so the design system styles it in one place.
+components/editor.tsx:141:12 tstr/prefer-ui-primitives Use `<Button>` from `components/ui` instead of `<button>`, so the design system styles it in one place.
+components/editor.tsx:24:6 tstr/type-placement Move type `FormData` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+components/editor.tsx:26:24 tstr/props-above-component Type the props of `Editor` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/editor.tsx:91:28 tstr/no-raw-fetch Don't call `fetch` directly. Go through the API client in `api-client.ts`.
+components/empty-placeholder.tsx:1:1 tstr/shared-component-names `empty-placeholder.tsx` is used by 2 files. Rename it to `empty-placeholder.shared.tsx`.
+components/empty-placeholder.tsx:28:11 tstr/type-placement Move type `EmptyPlaceholderIconProps` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+components/empty-placeholder.tsx:51:11 tstr/type-placement Move type `EmptyPlacholderTitleProps` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+components/empty-placeholder.tsx:59:23 tstr/classes-to-component Use `<Spacer>` instead of the `mt-6` class, so the design system styles it in one place.
+components/empty-placeholder.tsx:63:11 tstr/type-placement Move type `EmptyPlacholderDescriptionProps` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+components/empty-placeholder.tsx:73:9 tstr/classes-to-component Use `<Spacer>` instead of the `mb-8` class, so the design system styles it in one place.
+components/empty-placeholder.tsx:8:34 tstr/props-above-component Type the props of `EmptyPlaceholder` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/header.tsx:14:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-1` class, so the design system styles it in one place.
+components/header.tsx:1:1 tstr/shared-component-names `header.tsx` is used by 6 files. Rename it to `header.shared.tsx`.
+components/header.tsx:7:8 tstr/main-component-first Start the file with its exported component `Header`. Helpers go after it.
+components/icons.tsx:1:1 tstr/shared-component-names `icons.tsx` is used by 22 files. Rename it to `icons.shared.tsx`.
+components/icons.tsx:29:13 tstr/type-placement Move type `Icon` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+components/main-nav.tsx:18:25 tstr/props-above-component Type the props of `MainNav` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/main-nav.tsx:1:1 tstr/shared-component-names `main-nav.tsx` is used by 3 files. Rename it to `main-nav.shared.tsx`.
+components/main-nav.tsx:23:20 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-6` class, so the design system styles it in one place.
+components/main-nav.tsx:24:32 tstr/classes-to-component Use `<Row/Column>` instead of the `space-x-2` class, so the design system styles it in one place.
+components/main-nav.tsx:31:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-6` class, so the design system styles it in one place.
+components/main-nav.tsx:49:8 tstr/prefer-ui-primitives Use `<Button>` from `components/ui` instead of `<button>`, so the design system styles it in one place.
+components/main-nav.tsx:50:19 tstr/classes-to-component Use `<Row/Column>` instead of the `space-x-2` class, so the design system styles it in one place.
+components/mdx-card.tsx:10:25 tstr/props-above-component Type the props of `MdxCard` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/mdx-card.tsx:1:1 tstr/single-use-file-grouping `mdx-card.tsx` is only used by `mdx-components.tsx`, so they share a concern. Move both into a folder in `components/`, such as `components/mdx-components/`.
+components/mdx-card.tsx:26:22 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-4` class, so the design system styles it in one place.
+components/mdx-card.tsx:27:24 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-2` class, so the design system styles it in one place.
+components/mdx-components.tsx:102:26 tstr/prefer-ui-primitives Use `<Separator>` from `components/ui` instead of `<hr>`, so the design system styles it in one place.
+components/mdx-components.tsx:104:20 tstr/classes-to-component Use `<ScrollArea>` from `@/components/ui/ScrollArea` instead of the `overflow-y-auto` class, so the design system styles it in one place.
+components/mdx-components.tsx:110:21 tstr/classes-to-component Use `<Separator>` from `@/components/ui/Separator` instead of the `border-t` class, so the design system styles it in one place.
+components/mdx-components.tsx:135:9 tstr/classes-to-component Use `<Spacer>` instead of the `mb-4` class, so the design system styles it in one place.
+components/mdx-components.tsx:13:9 tstr/classes-to-component Use `<Spacer>` instead of the `mt-2` class, so the design system styles it in one place.
+components/mdx-components.tsx:159:8 tstr/main-component-first Start the file with its exported component `MdxComponents`. Helpers go after it.
+components/mdx-components.tsx:1:1 tstr/shared-component-names `mdx-components.tsx` is used by 4 files. Rename it to `mdx-components.shared.tsx`.
+components/mdx-components.tsx:22:9 tstr/classes-to-component Use `<Spacer>` instead of the `mt-10` class, so the design system styles it in one place.
+components/mdx-components.tsx:31:9 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
+components/mdx-components.tsx:40:9 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
+components/mdx-components.tsx:49:9 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
+components/mdx-components.tsx:58:9 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
+components/mdx-components.tsx:72:21 tstr/classes-to-component Use `<Spacer>` instead of the `mt-6` class, so the design system styles it in one place.
+components/mdx-components.tsx:83:23 tstr/classes-to-component Use `<Spacer>` instead of the `mt-2` class, so the design system styles it in one place.
+components/mdx-components.tsx:88:9 tstr/classes-to-component Use `<Spacer>` instead of the `mt-6` class, so the design system styles it in one place.
+components/mdx-components.tsx:99:5 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @next/next/no-img-element -- <reason>`. If there is no reason, fix the code.
+components/mobile-nav.tsx:15:27 tstr/props-above-component Type the props of `MobileNav` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/mobile-nav.tsx:1:1 tstr/single-use-file-grouping `mobile-nav.tsx` is only used by `main-nav.tsx`, so they share a concern. Move both into a folder in `components/`, such as `components/main-nav/`.
+components/mobile-nav.tsx:21:9 tstr/classes-to-component Use `<ScrollArea>` from `@/components/ui/ScrollArea` instead of the `overflow-auto` class, so the design system styles it in one place.
+components/mobile-nav.tsx:24:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-6` class, so the design system styles it in one place.
+components/mobile-nav.tsx:25:34 tstr/classes-to-component Use `<Row/Column>` instead of the `space-x-2` class, so the design system styles it in one place.
+components/mode-toggle.tsx:1:1 tstr/single-use-file-grouping `mode-toggle.tsx` is only used by `site-footer.tsx`, so they share a concern. Move both into a folder in `components/`, such as `components/site-footer/`.
+components/nav.tsx:14:8 tstr/main-component-first Start the file with its exported component `Nav`. Helpers go after it.
+components/nav.tsx:22:20 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-2` class, so the design system styles it in one place.
+components/page-header.tsx:16:26 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-4` class, so the design system styles it in one place.
+components/page-header.tsx:1:1 tstr/shared-component-names `page-header.tsx` is used by 3 files. Rename it to `page-header.shared.tsx`.
+components/page-header.tsx:22:8 tstr/prefer-ui-primitives Use `<Separator>` from `components/ui` instead of `<hr>`, so the design system styles it in one place.
+components/page-header.tsx:8:8 tstr/main-component-first Start the file with its exported component `PageHeader`. Helpers go after it.
+components/pager.tsx:13:8 tstr/main-component-first Start the file with its exported component `Pager`. Helpers go after it.
+components/pager.tsx:44:8 tstr/file-kind-placement `getPagerForDoc` belongs in a `lib/` folder, not in `components/`. Move it next to the code of its kind.
+components/pager.tsx:60:8 tstr/file-kind-placement `flatten` belongs in a `lib/` folder, not in `components/`. Move it next to the code of its kind.
+components/post-create-button.tsx:13:34 tstr/props-above-component Type the props of `PostCreateButton` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/post-create-button.tsx:1:1 tstr/shared-component-names `post-create-button.tsx` is used by 2 files. Rename it to `post-create-button.shared.tsx`.
+components/post-create-button.tsx:24:28 tstr/no-raw-fetch Don't call `fetch` directly. Go through the API client in `api-client.ts`.
+components/post-create-button.tsx:37:11 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+components/post-create-button.tsx:37:31 tstr/no-literal-http-status Replace `402` with a named HTTP status constant from your shared module.
+components/post-create-button.tsx:52:24 tstr/no-unvalidated-json Nothing checks that this JSON has the shape the code expects. Pass it to a schema, like `userSchema.parse(…)`, or type it `unknown` and narrow it.
+components/post-create-button.tsx:61:6 tstr/prefer-ui-primitives Use `<Button>` from `components/ui` instead of `<button>`, so the design system styles it in one place.
+components/post-item.tsx:12:26 tstr/props-above-component Type the props of `PostItem` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/post-item.tsx:15:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-1` class, so the design system styles it in one place.
+components/post-item.tsx:1:1 tstr/shared-component-names `post-item.tsx` is used by 2 files. Rename it to `post-item.shared.tsx`.
+components/post-item.tsx:36:22 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-3` class, so the design system styles it in one place.
+components/post-operations.tsx:1:1 tstr/single-use-file-grouping `post-operations.tsx` is only used by `post-item.tsx`, so they share a concern. Move both into a folder in `components/`, such as `components/post-item/`.
+components/post-operations.tsx:28:1 tstr/main-component-first Start the file with its exported component `PostOperations`. Helpers go after it.
+components/post-operations.tsx:29:26 tstr/no-raw-fetch Don't call `fetch` directly. Go through the API client in `api-client.ts`.
+components/post-operations.tsx:48:32 tstr/props-above-component Type the props of `PostOperations` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/search.tsx:11:8 tstr/main-component-first Start the file with its exported component `Search`. Helpers go after it.
+components/search.tsx:32:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-1` class, so the design system styles it in one place.
+components/shell.tsx:13:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-8` class, so the design system styles it in one place.
+components/shell.tsx:1:1 tstr/shared-component-names `shell.tsx` is used by 6 files. Rename it to `shell.shared.tsx`.
+components/shell.tsx:7:8 tstr/main-component-first Start the file with its exported component `Shell`. Helpers go after it.
+components/sidebar-nav.tsx:13:8 tstr/main-component-first Start the file with its exported component `SidebarNav`. Helpers go after it.
+components/sidebar-nav.tsx:19:40 tstr/classes-to-component Use `<Spacer>` instead of the `pb-8` class, so the design system styles it in one place.
+components/sidebar-nav.tsx:1:1 tstr/shared-component-names `sidebar-nav.tsx` is used by 2 files. Rename it to `sidebar-nav.shared.tsx`.
+components/sidebar-nav.tsx:20:25 tstr/classes-to-component Use `<Spacer>` instead of the `mb-1` class, so the design system styles it in one place.
+components/sidebar-nav.tsx:37:8 tstr/main-component-first `DocsSidebarNavItems` is a second exported component in `SidebarNav`'s file. Move it to its own file, or name it `SidebarNav…` if it is part of `SidebarNav`.
+components/site-footer.tsx:11:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+components/site-footer.tsx:12:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+components/site-footer.tsx:1:1 tstr/shared-component-names `site-footer.tsx` is used by 3 files. Rename it to `site-footer.shared.tsx`.
+components/site-footer.tsx:8:28 tstr/props-above-component Type the props of `SiteFooter` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/tailwind-indicator.tsx:2:32 tstr/no-literal-comparison Compare against a named value instead of "production", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+components/tailwind-indicator.tsx:2:7 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+components/theme-provider.tsx:7:31 tstr/props-above-component Type the props of `ThemeProvider` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/toc.tsx:13:42 tstr/props-above-component Type the props of `DashboardTableOfContents` with a type named `DashboardTableOfContentsProps`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/toc.tsx:13:8 tstr/main-component-first Start the file with its exported component `Toc`. Helpers go after it.
+components/toc.tsx:1:1 tstr/shared-component-names `toc.tsx` is used by 2 files. Rename it to `toc.shared.tsx`.
+components/toc.tsx:33:20 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-2` class, so the design system styles it in one place.
+components/toc.tsx:40:1 tstr/main-component-first `useActiveItem` is 42 lines. Helpers next to a component have at most 30 lines; move it to its own file.
+components/toc.tsx:94:41 tstr/classes-to-component Use `<Spacer>` instead of the `mt-0` class, so the design system styles it in one place.
+components/ui/use-toast.ts:1:1 tstr/file-kind-placement Files in `components/` are `.tsx` components. Move `use-toast.ts` to `hooks/`, `lib/` or `data/`.
+components/user-account-nav.tsx:20:32 tstr/props-above-component Type the props of `UserAccountNav` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/user-account-nav.tsx:30:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-2` class, so the design system styles it in one place.
+components/user-account-nav.tsx:31:26 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-1` class, so the design system styles it in one place.
+components/user-auth-form.tsx:101:8 tstr/prefer-ui-primitives Use `<Button>` from `components/ui` instead of `<button>`, so the design system styles it in one place.
+components/user-auth-form.tsx:1:1 tstr/shared-component-names `user-auth-form.tsx` is used by 2 files. Rename it to `user-auth-form.shared.tsx`.
+components/user-auth-form.tsx:20:6 tstr/type-placement Move type `FormData` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+components/user-auth-form.tsx:22:30 tstr/props-above-component Type the props of `UserAuthForm` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/user-auth-form.tsx:60:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-6` class, so the design system styles it in one place.
+components/user-auth-form.tsx:62:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-2` class, so the design system styles it in one place.
+components/user-auth-form.tsx:63:26 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-1` class, so the design system styles it in one place.
+components/user-auth-form.tsx:83:12 tstr/prefer-ui-primitives Use `<Button>` from `components/ui` instead of `<button>`, so the design system styles it in one place.
+components/user-auth-form.tsx:93:27 tstr/classes-to-component Use `<Separator>` from `@/components/ui/Separator` instead of the `border-t` class, so the design system styles it in one place.
+components/user-avatar.tsx:11:28 tstr/props-above-component Type the props of `UserAvatar` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/user-avatar.tsx:1:1 tstr/single-use-file-grouping `user-avatar.tsx` is only used by `user-account-nav.tsx`, so they share a concern. Move both into a folder in `components/`, such as `components/user-account-nav/`.
+components/user-name-form.tsx:107:12 tstr/prefer-ui-primitives Use `<Button>` from `components/ui` instead of `<button>`, so the design system styles it in one place.
+components/user-name-form.tsx:30:6 tstr/type-placement Move type `FormData` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+components/user-name-form.tsx:32:30 tstr/props-above-component Type the props of `UserNameForm` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+components/user-name-form.tsx:49:28 tstr/no-raw-fetch Don't call `fetch` directly. Go through the API client in `api-client.ts`.
+components/user-name-form.tsx:91:26 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-1` class, so the design system styles it in one place.
+env.mjs:26:19 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+env.mjs:27:22 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+env.mjs:28:23 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+env.mjs:29:27 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+env.mjs:30:26 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+env.mjs:31:19 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+env.mjs:32:16 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+env.mjs:33:25 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+env.mjs:34:32 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+env.mjs:35:35 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+env.mjs:36:21 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+env.mjs:37:28 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+env.mjs:38:33 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+env.mjs:39:26 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+lib/auth.ts:17:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+lib/auth.ts:51:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+lib/db.ts:4:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-var -- <reason>`. If there is no reason, fix the code.
+lib/db.ts:9:30 tstr/no-literal-comparison Compare against a named value instead of "production", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+lib/db.ts:9:5 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+lib/toc.ts:19:11 tstr/type-placement Move type `Item` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+lib/toc.ts:25:11 tstr/type-placement Move type `Items` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+lib/toc.ts:34:21 tstr/no-literal-comparison Compare against a named value instead of "paragraph", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+lib/toc.ts:34:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+lib/toc.ts:36:11 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+lib/toc.ts:36:25 tstr/no-literal-comparison Compare against a named value instead of "link", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+lib/toc.ts:41:11 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+lib/toc.ts:41:25 tstr/no-literal-comparison Compare against a named value instead of "text", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+lib/toc.ts:49:21 tstr/no-literal-comparison Compare against a named value instead of "list", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+lib/toc.ts:49:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+lib/toc.ts:53:10 tstr/no-else-after-guard The `if` block ends in `return`, so the `else` isn't needed. Move its body after the `if`.
+lib/toc.ts:53:14 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+lib/toc.ts:53:28 tstr/no-literal-comparison Compare against a named value instead of "listItem", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+lib/toc.ts:56:9 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+lib/toc.ts:71:13 tstr/type-placement Move type `TableOfContents` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+next.config.mjs:3:1 tstr/no-side-effect-imports `./env.mjs` is imported only for its side effect, which the import line doesn't show. Import a named function and call it.
+types/index.d.ts:4:23 tstr/module-boundaries The shared layer can't import `@/components/icons` from the components layer, which builds on it. Move what both need down to shared or below.

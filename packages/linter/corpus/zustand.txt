@@ -1,0 +1,435 @@
+eslint.config.mjs:33:5 tstr/root-config-without-rules Don't declare rules inline in the root lint config. Move them to an intent-named file (e.g. `lint/react-performance.ts`) and add it to `extends`.
+eslint.config.mjs:94:5 tstr/root-config-without-rules Don't declare rules inline in the root lint config. Move them to an intent-named file (e.g. `lint/react-performance.ts`) and add it to `extends`.
+examples/demo/eslint.config.js:34:5 tstr/root-config-without-rules Don't declare rules inline in the root lint config. Move them to an intent-named file (e.g. `lint/react-performance.ts`) and add it to `extends`.
+examples/demo/eslint.config.js:7:1 tstr/no-anonymous-default-export Assign array to a variable before exporting as module default
+examples/demo/src/components/CodePreview.jsx:12:20 tstr/no-literal-comparison Compare against a named value instead of "javascript", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+examples/demo/src/components/CopyButton.jsx:16:60 tstr/no-literal-duration Replace `3000` with a named duration from your shared module.
+examples/demo/src/components/Scene.jsx:18:1 tstr/no-side-effect-imports `../materials/layerMaterial` is imported only for its side effect, which the import line doesn't show. Import a named function and call it.
+examples/demo/src/resources/javascript-code.js:1:1 tstr/no-anonymous-default-export Assign literal to a variable before exporting as module default
+examples/demo/src/resources/typescript-code.js:1:1 tstr/no-anonymous-default-export Assign literal to a variable before exporting as module default
+rollup.config.mjs:101:15 tstr/no-literal-comparison Compare against a named value instead of "index", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+rollup.config.mjs:93:1 tstr/no-anonymous-default-export Unexpected default export of anonymous function
+src/middleware.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+src/middleware/combine.ts:14:56 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/combine.ts:3:20 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
+src/middleware/combine.ts:3:6 tstr/type-placement Move type `Write` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:103:6 tstr/type-placement Move type `ActionCreators` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:113:6 tstr/type-placement Move type `ActionCreatorObject` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:120:6 tstr/type-placement Move type `DropdownAction` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:126:18 tstr/type-placement Move type `DevtoolsOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:136:6 tstr/type-placement Move type `Devtools` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:146:6 tstr/type-placement Move type `DevtoolsImpl` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:151:13 tstr/type-placement Move type `NamedSet` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:153:6 tstr/type-placement Move type `Connection` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:156:6 tstr/type-placement Move type `ConnectionName` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:157:6 tstr/type-placement Move type `StoreName` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:158:6 tstr/type-placement Move type `StoreInformation` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:159:6 tstr/type-placement Move type `ConnectionInformation` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:15:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-unused-vars -- <reason>`. If there is no reason, fix the code.
+src/middleware/devtools.ts:181:12 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
+src/middleware/devtools.ts:189:46 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:197:44 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:211:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/devtools.ts:229:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/devtools.ts:22:6 tstr/type-placement Move type `Message` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:243:10 tstr/type-placement Move type `S` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:246:10 tstr/type-placement Move type `PartialState` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:252:21 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+src/middleware/devtools.ts:252:47 tstr/no-literal-comparison Compare against a named value instead of "production", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+src/middleware/devtools.ts:254:7 tstr/no-swallowed-error This `catch` drops the error, so a failure leaves no trace. Log it, return it, rethrow it with a `cause`, or remove the `try` so it reaches the caller.
+src/middleware/devtools.ts:267:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:268:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:28:6 tstr/type-placement Move type `WithDispatch` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:298:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:306:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:308:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:316:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:337:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+src/middleware/devtools.ts:344:40 tstr/no-literal-comparison Compare against a named value instead of "untracked", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+src/middleware/devtools.ts:344:9 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/devtools.ts:34:6 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:35:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:365:11 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/devtools.ts:365:11 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+src/middleware/devtools.ts:365:37 tstr/no-literal-comparison Compare against a named value instead of "production", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+src/middleware/devtools.ts:366:28 tstr/no-literal-comparison Compare against a named value instead of "__setState", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+src/middleware/devtools.ts:369:11 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+src/middleware/devtools.ts:37:6 tstr/type-placement Move type `Cast` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:380:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:380:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:386:17 tstr/cognitive-complexity This function has a cognitive complexity of 36, above the 10 allowed. Move parts of it into smaller functions.
+src/middleware/devtools.ts:38:20 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
+src/middleware/devtools.ts:38:6 tstr/type-placement Move type `Write` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:396:15 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+src/middleware/devtools.ts:39:6 tstr/type-placement Move type `TakeTwo` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:403:15 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+src/middleware/devtools.ts:439:13 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+src/middleware/devtools.ts:443:31 tstr/no-literal-comparison Compare against a named value instead of "__setState", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+src/middleware/devtools.ts:446:17 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+src/middleware/devtools.ts:455:36 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:458:17 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/devtools.ts:458:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:459:15 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+src/middleware/devtools.ts:467:40 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:472:15 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/devtools.ts:487:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:497:36 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:517:38 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:529:19 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/devtools.ts:532:40 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:547:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:562:25 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:562:25 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:573:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+src/middleware/devtools.ts:578:32 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/devtools.ts:585:54 tstr/no-literal-comparison Compare against a named value instead of "**", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+src/middleware/devtools.ts:595:6 tstr/type-placement Move type `StateFunction` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:59:6 tstr/type-placement Move type `WithDevtools` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:61:6 tstr/type-placement Move type `Action` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:631:23 tstr/cognitive-complexity This function has a cognitive complexity of 19, above the 10 allowed. Move parts of it into smaller functions.
+src/middleware/devtools.ts:642:9 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/devtools.ts:643:11 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/devtools.ts:643:21 tstr/no-literal-comparison Compare against a named value instead of ")", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+src/middleware/devtools.ts:644:11 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/devtools.ts:644:21 tstr/no-literal-comparison Compare against a named value instead of ",", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+src/middleware/devtools.ts:649:11 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/devtools.ts:649:21 tstr/no-literal-comparison Compare against a named value instead of "=", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+src/middleware/devtools.ts:668:10 tstr/cognitive-complexity This function has a cognitive complexity of 13, above the 10 allowed. Move parts of it into smaller functions.
+src/middleware/devtools.ts:67:6 tstr/type-placement Move type `StoreDevtools` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:684:11 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/devtools.ts:690:11 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/devtools.ts:700:13 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/devtools.ts:733:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+src/middleware/devtools.ts:83:6 tstr/type-placement Move type `Join` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:87:6 tstr/type-placement Move type `NextPrefix` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:8:6 tstr/type-placement Move type `Config` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/devtools.ts:91:6 tstr/type-placement Move type `FunctionPaths` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/immer.ts:15:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-unused-vars -- <reason>`. If there is no reason, fix the code.
+src/middleware/immer.ts:21:20 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
+src/middleware/immer.ts:21:6 tstr/type-placement Move type `Write` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/immer.ts:22:6 tstr/type-placement Move type `SkipTwo` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/immer.ts:36:42 tstr/no-utility-types Avoid `Exclude<...>`. Declare an explicit, named type instead.
+src/middleware/immer.ts:36:6 tstr/type-placement Move type `SetStateType` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/immer.ts:38:6 tstr/type-placement Move type `WithImmer` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/immer.ts:40:6 tstr/type-placement Move type `StoreImmer` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/immer.ts:5:6 tstr/type-placement Move type `Immer` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/immer.ts:69:6 tstr/type-placement Move type `ImmerImpl` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/immer.ts:74:8 tstr/type-placement Move type `T` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/immer.ts:77:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/immer.ts:78:47 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/immer.ts:81:27 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/immer.ts:87:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/immer.ts:87:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:123:6 tstr/type-placement Move type `PersistListener` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/persist.ts:125:6 tstr/type-placement Move type `StorePersist` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/persist.ts:13:13 tstr/type-placement Move type `StorageValue` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/persist.ts:149:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:155:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:164:62 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:170:16 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:177:8 tstr/type-placement Move type `S` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/persist.ts:184:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:18:18 tstr/type-placement Move type `PersistStorage` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/persist.ts:200:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+src/middleware/persist.ts:203:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:212:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:221:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:227:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:260:13 tstr/cognitive-complexity This function has a cognitive complexity of 12, above the 10 allowed. Move parts of it into smaller functions.
+src/middleware/persist.ts:26:6 tstr/type-placement Move type `JsonStorageOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/persist.ts:276:13 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+src/middleware/persist.ts:287:13 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/persist.ts:292:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:296:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:303:13 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/persist.ts:315:53 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:321:15 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/persist.ts:329:5 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:334:32 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/middleware/persist.ts:383:6 tstr/type-placement Move type `Persist` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/persist.ts:38:5 tstr/no-swallowed-error This `catch` drops the error, so a failure leaves no trace. Log it, return it, rethrow it with a `cause`, or remove the `try` so it reaches the caller.
+src/middleware/persist.ts:399:20 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
+src/middleware/persist.ts:399:6 tstr/type-placement Move type `Write` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/persist.ts:401:6 tstr/type-placement Move type `WithPersist` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/persist.ts:403:6 tstr/type-placement Move type `PersistImpl` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/persist.ts:408:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:408:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:48:16 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/persist.ts:63:18 tstr/type-placement Move type `PersistOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/persist.ts:7:18 tstr/type-placement Move type `StateStorage` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/redux.ts:13:6 tstr/type-placement Move type `ReduxState` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/redux.ts:17:6 tstr/type-placement Move type `WithRedux` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/redux.ts:19:6 tstr/type-placement Move type `Redux` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/redux.ts:34:6 tstr/type-placement Move type `ReduxImpl` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/redux.ts:40:8 tstr/type-placement Move type `S` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/redux.ts:41:8 tstr/type-placement Move type `A` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/redux.ts:42:5 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/redux.ts:43:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/redux.ts:46:5 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/redux.ts:48:36 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/redux.ts:4:20 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
+src/middleware/redux.ts:4:6 tstr/type-placement Move type `Write` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/redux.ts:50:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/redux.ts:50:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/redux.ts:6:6 tstr/type-placement Move type `Action` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/redux.ts:8:6 tstr/type-placement Move type `StoreRedux` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/ssrSafe.ts:23:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/subscribeWithSelector.ts:15:20 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
+src/middleware/subscribeWithSelector.ts:15:6 tstr/type-placement Move type `Write` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/subscribeWithSelector.ts:17:6 tstr/type-placement Move type `WithSelectorSubscribe` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/subscribeWithSelector.ts:22:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-unused-vars -- <reason>`. If there is no reason, fix the code.
+src/middleware/subscribeWithSelector.ts:28:6 tstr/type-placement Move type `StoreSubscribeWithSelector` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/subscribeWithSelector.ts:3:6 tstr/type-placement Move type `SubscribeWithSelector` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/subscribeWithSelector.ts:42:6 tstr/type-placement Move type `SubscribeWithSelectorImpl` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/subscribeWithSelector.ts:48:10 tstr/type-placement Move type `S` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/subscribeWithSelector.ts:49:10 tstr/type-placement Move type `Listener` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/middleware/subscribeWithSelector.ts:50:27 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/subscribeWithSelector.ts:51:21 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/subscribeWithSelector.ts:73:3 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/middleware/subscribeWithSelector.ts:73:3 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/react.ts:11:6 tstr/type-placement Move type `ReadonlyStoreApi` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/react.ts:28:45 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/react.ts:39:13 tstr/type-placement Move type `UseBoundStore` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/react.ts:44:6 tstr/type-placement Move type `Create` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/react.ts:63:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/react/shallow.ts:9:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/shallow.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+src/traditional.ts:14:6 tstr/type-placement Move type `ReadonlyStoreApi` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/traditional.ts:33:45 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/traditional.ts:47:13 tstr/type-placement Move type `UseBoundStoreWithEqualityFn` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/traditional.ts:55:6 tstr/type-placement Move type `CreateWithEqualityFn` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/traditional.ts:82:37 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/vanilla.ts:16:13 tstr/type-placement Move type `ExtractState` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/vanilla.ts:18:6 tstr/type-placement Move type `Get` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/vanilla.ts:1:6 tstr/type-placement Move type `SetStateInternal` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/vanilla.ts:20:13 tstr/type-placement Move type `Mutate` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/vanilla.ts:28:13 tstr/type-placement Move type `StateCreator` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/vanilla.ts:39:1 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-empty-object-type -- <reason>`. If there is no reason, fix the code.
+src/vanilla.ts:40:18 tstr/type-placement Move type `StoreMutators` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/vanilla.ts:41:13 tstr/type-placement Move type `StoreMutatorIdentifier` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/vanilla.ts:43:6 tstr/type-placement Move type `CreateStore` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/vanilla.ts:53:6 tstr/type-placement Move type `CreateStoreImpl` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/vanilla.ts:61:8 tstr/type-placement Move type `TState` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/vanilla.ts:62:8 tstr/type-placement Move type `Listener` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/vanilla.ts:71:12 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/vanilla.ts:77:14 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/vanilla.ts:96:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/vanilla.ts:99:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+src/vanilla.ts:9:18 tstr/type-placement Move type `StoreApi` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+src/vanilla/shallow.ts:18:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+src/vanilla/shallow.ts:60:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+tests/basic.test.tsx:16:22 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/basic.test.tsx:19:3 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/basic.test.tsx:277:33 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/basic.test.tsx:322:3 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/basic.test.tsx:344:7 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line testing-library/no-node-access -- <reason>`. If there is no reason, fix the code.
+tests/basic.test.tsx:371:3 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/basic.test.tsx:394:7 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line testing-library/no-node-access -- <reason>`. If there is no reason, fix the code.
+tests/devtools.test.tsx:123:3 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1301:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1302:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1303:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1304:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1324:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1324:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1327:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1327:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1330:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1330:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1334:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1334:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1338:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1338:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1344:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1344:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1348:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1348:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1352:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1352:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1352:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1352:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:146:24 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:147:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:148:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1512:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1513:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1514:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:151:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:152:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1536:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1537:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1538:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1557:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1558:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1559:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1560:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1561:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1562:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1584:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1587:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1590:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1611:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1612:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1613:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1614:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1615:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1616:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1620:38 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:1621:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:1638:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:163:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:1651:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:1664:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:1677:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:1688:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:1699:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:1711:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1712:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1713:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:1715:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:1914:38 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:1915:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:1938:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:1953:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:1968:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:1987:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2078:38 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2079:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2102:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2117:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2132:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2148:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2240:38 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2241:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2263:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2278:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2293:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2309:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2631:40 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2632:11 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2643:18 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2653:18 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2661:11 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2689:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:2690:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:2708:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:2709:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:2736:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:2737:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:2738:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:2739:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:2757:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:2760:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:2947:33 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:2959:25 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2960:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:2963:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3078:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3095:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3122:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3135:26 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3136:7 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3139:7 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3163:14 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3216:14 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3226:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:3232:14 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3245:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3254:14 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:3401:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:3403:14 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3417:14 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3440:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3475:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:3515:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:379:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:379:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:42:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:433:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:433:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:501:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:512:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:518:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:519:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:530:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:538:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:539:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:53:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:541:36 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:542:7 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:552:14 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:565:14 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:572:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:574:7 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:61:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:642:38 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:643:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:655:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:669:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:695:38 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:696:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:707:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:720:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:72:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:746:38 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:747:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:758:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:771:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:913:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:914:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:923:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:923:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:926:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:926:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:930:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:930:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:934:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:934:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:943:33 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:944:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:945:36 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:945:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:946:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:951:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:958:24 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:959:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:962:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/devtools.test.tsx:967:25 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/devtools.test.tsx:978:25 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/middlewareTypes.test.tsx:239:20 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/middlewareTypes.test.tsx:27:20 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
+tests/middlewareTypes.test.tsx:31:5 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
+tests/middlewareTypes.test.tsx:464:20 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/middlewareTypes.test.tsx:491:22 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/middlewareTypes.test.tsx:586:22 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/middlewareTypes.test.tsx:622:22 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/middlewareTypes.test.tsx:664:22 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/middlewareTypes.test.tsx:695:18 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/middlewareTypes.test.tsx:710:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/middlewareTypes.test.tsx:721:18 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/middlewareTypes.test.tsx:798:22 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/middlewareTypes.test.tsx:86:31 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/middlewareTypes.test.tsx:96:32 tstr/no-utility-types Avoid `Exclude<...>`. Declare an explicit, named type instead.
+tests/persistAsync.test.tsx:1001:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/persistAsync.test.tsx:1045:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/persistAsync.test.tsx:335:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/persistAsync.test.tsx:371:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/persistAsync.test.tsx:376:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/persistAsync.test.tsx:44:24 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/persistAsync.test.tsx:52:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/persistAsync.test.tsx:541:34 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/persistPromiseLike.test.ts:36:12 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
+tests/persistSync.test.tsx:174:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/persistSync.test.tsx:196:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/persistSync.test.tsx:316:34 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/persistSync.test.tsx:36:24 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/persistSync.test.tsx:38:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/persistSync.test.tsx:454:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/setup.ts:1:1 tstr/no-side-effect-imports `@testing-library/jest-dom/vitest` is imported only for its side effect, which the import line doesn't show. Import a named function and call it.
+tests/shallow.test.tsx:11:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/test-utils.ts:15:10 tstr/no-else-after-guard The `if` block ends in `return`, so the `else` isn't needed. Move its body after the `if`.
+tests/types.test.tsx:235:5 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+tests/vanilla/basic.test.ts:10:3 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/vanilla/basic.test.ts:8:22 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+tests/vanilla/shallow.test.tsx:126:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+vitest.config.mts:18:16 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.

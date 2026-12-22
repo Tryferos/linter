@@ -1,0 +1,427 @@
+apps/nextjs-app/__mocks__/zustand.ts:21:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/__mocks__/zustand.ts:38:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/generators/component/index.cjs:30:54 tstr/no-literal-comparison Compare against a named value instead of "components", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/generators/component/index.cjs:35:47 tstr/no-literal-comparison Compare against a named value instead of "components", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/mock-server.ts:13:13 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs-app/mock-server.ts:35:3 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+apps/nextjs-app/mock-server.ts:36:14 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs-app/mock-server.ts:37:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+apps/nextjs-app/mock-server.ts:38:54 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs-app/playwright.config.ts:19:17 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs-app/playwright.config.ts:21:12 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs-app/playwright.config.ts:23:12 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs-app/playwright.config.ts:54:27 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs-app/playwright.config.ts:9:1 tstr/no-redundant-comments Delete this commented-out code. Git keeps the old version.
+apps/nextjs-app/src/app/app/_components/dashboard-info.tsx:17:28 tstr/no-literal-comparison Compare against a named value instead of "USER", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/app/app/_components/dashboard-info.tsx:23:28 tstr/no-literal-comparison Compare against a named value instead of "ADMIN", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/app/app/_components/dashboard-layout.tsx:100:25 tstr/classes-to-component Use `<Spacer>` instead of the `pt-10` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/app/_components/dashboard-layout.tsx:102:30 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-6` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/app/_components/dashboard-layout.tsx:160:25 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/app/_components/dashboard-layout.tsx:22:6 tstr/type-placement Move type `SideNavigationItem` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/app/app/_components/dashboard-layout.tsx:46:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/app/app/_components/dashboard-layout.tsx:49:25 tstr/no-literal-comparison Compare against a named value instead of "ADMIN", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/app/app/_components/dashboard-layout.tsx:59:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/app/_components/dashboard-layout.tsx:88:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/app/_components/dashboard-layout.tsx:89:27 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/app/discussions/[discussionId]/_components/discussion.tsx:16:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/app/discussions/[discussionId]/_components/discussion.tsx:6:26 tstr/module-boundaries Import `features/comments` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/app/discussions/[discussionId]/_components/discussion.tsx:7:31 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/app/discussions/[discussionId]/_components/discussion.tsx:8:32 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/app/discussions/[discussionId]/page.tsx:11:8 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/app/discussions/[discussionId]/page.tsx:7:49 tstr/module-boundaries Import `features/comments` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/app/discussions/__tests__/discussions.test.tsx:21:4 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+apps/nextjs-app/src/app/app/discussions/__tests__/discussions.test.tsx:21:4 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/app/app/discussions/_components/discussions.tsx:18:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-4` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/app/discussions/_components/discussions.tsx:6:49 tstr/module-boundaries Import `features/comments` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/app/discussions/_components/discussions.tsx:7:34 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/app/discussions/_components/discussions.tsx:8:33 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/app/discussions/page.tsx:7:44 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/app/profile/_components/profile.tsx:11:18 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/app/profile/_components/profile.tsx:13:19 tstr/classes-to-component Use `<Spacer>` instead of the `mt-1` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/app/profile/_components/profile.tsx:33:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-1` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/app/profile/_components/profile.tsx:37:22 tstr/classes-to-component Use `<Separator>` from `@/components/ui/Separator` instead of the `border-t` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/app/profile/_components/profile.tsx:3:31 tstr/module-boundaries Import `features/users` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/app/users/_components/users.tsx:7:38 tstr/module-boundaries Import `features/users` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/app/users/_components/users.tsx:8:27 tstr/module-boundaries Import `features/users` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/auth/_components/auth-layout.tsx:46:23 tstr/classes-to-component Use `<Spacer>` instead of the `mt-3` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/auth/_components/auth-layout.tsx:51:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/auth/login/page.tsx:6:27 tstr/module-boundaries Import `features/auth` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/auth/register/page.tsx:7:30 tstr/module-boundaries Import `features/auth` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/auth/register/page.tsx:8:26 tstr/module-boundaries Import `features/teams` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/not-found.tsx:6:20 tstr/classes-to-component Use `<Spacer>` instead of the `mt-52` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/page.tsx:17:24 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
+apps/nextjs-app/src/app/provider.tsx:27:10 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs-app/src/app/public/discussions/[discussionId]/page.tsx:12:8 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/app/public/discussions/[discussionId]/page.tsx:8:49 tstr/module-boundaries Import `features/comments` through its entry (`index`), not its internal files.
+apps/nextjs-app/src/components/errors/main.tsx:11:19 tstr/classes-to-component Use `<Spacer>` instead of the `mt-4` class, so the design system styles it in one place.
+apps/nextjs-app/src/components/errors/main.tsx:3:14 tstr/main-component-first Start the file with its exported component `Main`. Helpers go after it.
+apps/nextjs-app/src/components/layouts/content-layout.tsx:1:1 tstr/concern-folder-size The concern folder `layouts/` holds one file. Move it back to `components/`, or add the files that share its concern.
+apps/nextjs-app/src/components/layouts/content-layout.tsx:1:1 tstr/shared-component-names `content-layout.tsx` is used by 3 files. Rename it to `content-layout.shared.tsx`.
+apps/nextjs-app/src/components/layouts/content-layout.tsx:8:31 tstr/props-above-component Type the props of `ContentLayout` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/nextjs-app/src/components/ui/button/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/nextjs-app/src/components/ui/dialog/confirmation-dialog/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/nextjs-app/src/components/ui/dialog/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/nextjs-app/src/components/ui/drawer/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/nextjs-app/src/components/ui/dropdown/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/nextjs-app/src/components/ui/form/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/nextjs-app/src/components/ui/link/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/nextjs-app/src/components/ui/md-preview/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/nextjs-app/src/components/ui/notifications/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/nextjs-app/src/components/ui/notifications/notifications-store.ts:1:1 tstr/file-kind-placement Files in `components/` are `.tsx` components. Move `notifications-store.ts` to `hooks/`, `lib/` or `data/`.
+apps/nextjs-app/src/components/ui/spinner/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/nextjs-app/src/components/ui/table/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/nextjs-app/src/config/env.ts:10:31 tstr/no-literal-comparison Compare against a named value instead of "true", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/config/env.ts:17:14 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs-app/src/config/env.ts:18:25 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs-app/src/config/env.ts:19:14 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs-app/src/config/env.ts:20:24 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs-app/src/config/env.ts:2:1 tstr/no-side-effect-imports `dotenv/config` is imported only for its side effect, which the import line doesn't show. Import a named function and call it.
+apps/nextjs-app/src/config/env.ts:9:28 tstr/no-literal-comparison Compare against a named value instead of "true", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/config/env.ts:9:44 tstr/no-literal-comparison Compare against a named value instead of "false", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/features/auth/components/login-form.tsx:15:27 tstr/props-above-component Type the props of `LoginForm` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/nextjs-app/src/features/auth/components/login-form.tsx:56:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-2` class, so the design system styles it in one place.
+apps/nextjs-app/src/features/auth/components/register-form.tsx:110:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-2` class, so the design system styles it in one place.
+apps/nextjs-app/src/features/auth/components/register-form.tsx:20:30 tstr/props-above-component Type the props of `RegisterForm` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/nextjs-app/src/features/auth/components/register-form.tsx:68:28 tstr/classes-to-component Use `<Row/Column>` instead of the `space-x-2` class, so the design system styles it in one place.
+apps/nextjs-app/src/features/comments/api/create-comment.ts:25:6 tstr/type-placement Move type `UseCreateCommentOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/features/comments/api/delete-comment.ts:12:6 tstr/type-placement Move type `UseDeleteCommentOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/features/comments/api/get-comments.ts:26:48 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/features/comments/api/get-comments.ts:29:11 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/nextjs-app/src/features/comments/api/get-comments.ts:37:6 tstr/type-placement Move type `UseCommentsOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/features/comments/components/comments-list.tsx:21:30 tstr/props-above-component Type the props of `CommentsList` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/nextjs-app/src/features/comments/components/comments-list.tsx:51:43 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-3` class, so the design system styles it in one place.
+apps/nextjs-app/src/features/comments/components/comments.tsx:12:26 tstr/props-above-component Type the props of `Comments` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/nextjs-app/src/features/comments/components/comments.tsx:17:22 tstr/classes-to-component Use `<Spacer>` instead of the `mb-4` class, so the design system styles it in one place.
+apps/nextjs-app/src/features/comments/components/create-comment.tsx:18:31 tstr/props-above-component Type the props of `CreateComment` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/nextjs-app/src/features/comments/components/delete-comment.tsx:16:31 tstr/props-above-component Type the props of `DeleteComment` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/nextjs-app/src/features/discussions/api/create-discussion.ts:26:6 tstr/type-placement Move type `UseCreateDiscussionOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/features/discussions/api/delete-discussion.ts:16:6 tstr/type-placement Move type `UseDeleteDiscussionOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/features/discussions/api/get-discussion.ts:22:6 tstr/type-placement Move type `UseDiscussionOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/features/discussions/api/get-discussions.ts:29:6 tstr/type-placement Move type `UseDiscussionsOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/features/discussions/api/update-discussion.ts:28:6 tstr/type-placement Move type `UseUpdateDiscussionOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/features/discussions/components/create-discussion.tsx:90:28 tstr/classes-to-component Use `<Row/Column>` instead of the `space-x-2` class, so the design system styles it in one place.
+apps/nextjs-app/src/features/discussions/components/delete-discussion.tsx:17:34 tstr/props-above-component Type the props of `DeleteDiscussion` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/nextjs-app/src/features/discussions/components/delete-discussion.tsx:1:1 tstr/single-use-file-grouping `delete-discussion.tsx` is only used by `discussions-list.tsx`, so they share a concern. Move both into a folder in `components/`, such as `components/discussions-list/`.
+apps/nextjs-app/src/features/discussions/components/discussion-view.tsx:15:32 tstr/props-above-component Type the props of `DiscussionView` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/nextjs-app/src/features/discussions/components/discussion-view.tsx:50:23 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-2` class, so the design system styles it in one place.
+apps/nextjs-app/src/features/discussions/components/discussion-view.tsx:54:43 tstr/icon-size-classes Size `<LinkIcon>` with a `size-*` class, like `className="size-5"`, instead of a `size` prop.
+apps/nextjs-app/src/features/discussions/components/discussion-view.tsx:58:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-6` class, so the design system styles it in one place.
+apps/nextjs-app/src/features/discussions/components/discussion-view.tsx:67:30 tstr/classes-to-component Use `<Spacer>` instead of the `mt-1` class, so the design system styles it in one place.
+apps/nextjs-app/src/features/discussions/components/discussions-list.tsx:21:33 tstr/props-above-component Type the props of `DiscussionsList` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/nextjs-app/src/features/discussions/components/update-discussion.tsx:100:28 tstr/classes-to-component Use `<Row/Column>` instead of the `space-x-2` class, so the design system styles it in one place.
+apps/nextjs-app/src/features/discussions/components/update-discussion.tsx:1:1 tstr/single-use-file-grouping `update-discussion.tsx` is only used by `discussion-view.tsx`, so they share a concern. Move both into a folder in `components/`, such as `components/discussion-view/`.
+apps/nextjs-app/src/features/discussions/components/update-discussion.tsx:28:34 tstr/props-above-component Type the props of `UpdateDiscussion` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/nextjs-app/src/features/teams/api/get-teams.ts:18:6 tstr/type-placement Move type `UseTeamsOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/features/users/api/delete-user.ts:16:6 tstr/type-placement Move type `UseDeleteUserOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/features/users/api/delete-user.ts:8:13 tstr/type-placement Move type `DeleteUserDTO` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/features/users/api/get-users.ts:18:6 tstr/type-placement Move type `UseUsersOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/features/users/api/update-profile.ts:21:6 tstr/type-placement Move type `UseUpdateProfileOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/features/users/components/delete-user.tsx:14:28 tstr/props-above-component Type the props of `DeleteUser` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/nextjs-app/src/features/users/components/delete-user.tsx:1:1 tstr/single-use-file-grouping `delete-user.tsx` is only used by `users-list.tsx`, so they share a concern. Move both into a folder in `components/`, such as `components/users-list/`.
+apps/nextjs-app/src/features/users/components/delete-user.tsx:28:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:12:27 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:17:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:52:27 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:57:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:62:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:68:30 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:77:30 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:86:30 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:95:30 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/lib/api-client.ts:1:34 tstr/module-boundaries The shared layer can't import `@/components/ui/notifications` from the ui layer, which builds on it. Move what both need down to shared or below.
+apps/nextjs-app/src/lib/api-client.ts:26:5 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/lib/api-client.ts:44:7 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+apps/nextjs-app/src/lib/api-client.ts:4:6 tstr/type-placement Move type `RequestOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/lib/api-client.ts:87:28 tstr/no-unvalidated-json Nothing checks that this JSON has the shape the code expects. Pass it to a schema, like `userSchema.parse(…)`, or type it `unknown` and narrow it.
+apps/nextjs-app/src/lib/api-client.ts:98:10 tstr/no-unvalidated-json Nothing checks that this JSON has the shape the code expects. Pass it to a schema, like `userSchema.parse(…)`, or type it `unknown` and narrow it.
+apps/nextjs-app/src/lib/auth.tsx:17:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/lib/auth.tsx:31:14 tstr/file-kind-placement `useUser` belongs in a `hooks/` folder, not in `lib/`. Move it next to the code of its kind.
+apps/nextjs-app/src/lib/auth.tsx:33:14 tstr/file-kind-placement `useLogin` belongs in a `hooks/` folder, not in `lib/`. Move it next to the code of its kind.
+apps/nextjs-app/src/lib/auth.tsx:44:14 tstr/file-kind-placement `useRegister` belongs in a `hooks/` folder, not in `lib/`. Move it next to the code of its kind.
+apps/nextjs-app/src/lib/auth.tsx:55:14 tstr/file-kind-placement `useLogout` belongs in a `hooks/` folder, not in `lib/`. Move it next to the code of its kind.
+apps/nextjs-app/src/lib/authorization.ts:10:25 tstr/no-literal-comparison Compare against a named value instead of "ADMIN", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/lib/authorization.ts:14:25 tstr/no-literal-comparison Compare against a named value instead of "ADMIN", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/lib/authorization.ts:21:22 tstr/no-literal-comparison Compare against a named value instead of "ADMIN", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/lib/authorization.ts:21:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/nextjs-app/src/lib/authorization.ts:25:22 tstr/no-literal-comparison Compare against a named value instead of "USER", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/lib/authorization.ts:25:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/nextjs-app/src/lib/authorization.ts:4:25 tstr/no-literal-comparison Compare against a named value instead of "ADMIN", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/lib/authorization.ts:7:25 tstr/no-literal-comparison Compare against a named value instead of "ADMIN", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/lib/react-query.ts:12:13 tstr/type-placement Move type `ApiFnReturnType` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/lib/react-query.ts:15:13 tstr/type-placement Move type `QueryConfig` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/lib/react-query.ts:15:62 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
+apps/nextjs-app/src/lib/react-query.ts:20:13 tstr/type-placement Move type `MutationConfig` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/testing/mocks/db.ts:42:13 tstr/type-placement Move type `Model` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/testing/mocks/db.ts:52:14 tstr/no-unvalidated-json Nothing checks that this JSON has the shape the code expects. Pass it to a schema, like `userSchema.parse(…)`, or type it `unknown` and narrow it.
+apps/nextjs-app/src/testing/mocks/db.ts:54:11 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/nextjs-app/src/testing/mocks/db.ts:54:27 tstr/no-literal-comparison Compare against a named value instead of "ENOENT", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/testing/mocks/db.ts:58:14 tstr/no-else-after-guard The `if` block ends in `return`, so the `else` isn't needed. Move its body after the `if`.
+apps/nextjs-app/src/testing/mocks/db.ts:59:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+apps/nextjs-app/src/testing/mocks/db.ts:82:32 tstr/no-literal-comparison Compare against a named value instead of "test", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/testing/mocks/db.ts:82:7 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs-app/src/testing/mocks/handlers/auth.ts:107:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/auth.ts:116:27 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/testing/mocks/handlers/auth.ts:131:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/auth.ts:15:6 tstr/type-placement Move type `RegisterBody` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/testing/mocks/handlers/auth.ts:161:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/auth.ts:24:6 tstr/type-placement Move type `LoginBody` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/testing/mocks/handlers/auth.ts:33:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/testing/mocks/handlers/auth.ts:46:21 tstr/no-literal-http-status Replace `400` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/auth.ts:74:23 tstr/no-literal-http-status Replace `400` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/comments.ts:104:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/comments.ts:117:66 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/comments.ts:119:27 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/testing/mocks/handlers/comments.ts:125:32 tstr/no-literal-comparison Compare against a named value instead of "USER", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/testing/mocks/handlers/comments.ts:137:21 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/comments.ts:33:66 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/comments.ts:81:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/comments.ts:8:6 tstr/type-placement Move type `CreateCommentBody` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/testing/mocks/handlers/comments.ts:92:64 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/comments.ts:94:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:117:66 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:133:23 tstr/no-literal-http-status Replace `404` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:13:6 tstr/type-placement Move type `DiscussionBody` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:154:21 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:166:64 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:168:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:180:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:193:66 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:195:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:196:30 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:214:21 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:228:66 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:230:30 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:244:21 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:26:64 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:77:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/discussions.ts:87:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/testing/mocks/handlers/teams.ts:18:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/users.ts:100:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/users.ts:13:6 tstr/type-placement Move type `ProfileBody` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/nextjs-app/src/testing/mocks/handlers/users.ts:27:64 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/users.ts:43:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/users.ts:54:64 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/users.ts:56:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/testing/mocks/handlers/users.ts:70:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/users.ts:81:64 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/nextjs-app/src/testing/mocks/handlers/users.ts:83:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/testing/mocks/utils.ts:101:5 tstr/no-swallowed-error This `catch` drops the error, so a failure leaves no trace. Log it, return it, rethrow it with a `cause`, or remove the `try` so it reaches the caller.
+apps/nextjs-app/src/testing/mocks/utils.ts:107:21 tstr/no-literal-comparison Compare against a named value instead of "ADMIN", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs-app/src/testing/mocks/utils.ts:107:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/nextjs-app/src/testing/mocks/utils.ts:19:10 tstr/no-unvalidated-json Nothing checks that this JSON has the shape the code expects. Pass it to a schema, like `userSchema.parse(…)`, or type it `unknown` and narrow it.
+apps/nextjs-app/src/testing/mocks/utils.ts:33:21 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs-app/src/testing/mocks/utils.ts:40:18 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/testing/mocks/utils.ts:68:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/nextjs-app/src/testing/mocks/utils.ts:78:14 tstr/identifier-casing Name the global constant `AUTH_COOKIE` in camelCase or PascalCase.
+apps/nextjs-app/src/testing/mocks/utils.ts:86:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/testing/setup-tests.ts:1:1 tstr/no-side-effect-imports `@testing-library/jest-dom/vitest` is imported only for its side effect, which the import line doesn't show. Import a named function and call it.
+apps/nextjs-app/src/testing/test-utils.tsx:24:16 tstr/no-literal-duration Replace `4000` with a named duration from your shared module.
+apps/nextjs-app/src/testing/test-utils.tsx:28:16 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/nextjs-app/src/testing/test-utils.tsx:49:10 tstr/no-else-after-guard The `if` block ends in `return`, so the `else` isn't needed. Move its body after the `if`.
+apps/nextjs-app/src/testing/test-utils.tsx:51:10 tstr/no-else-after-guard The `if` block ends in `return`, so the `else` isn't needed. Move its body after the `if`.
+apps/nextjs-app/src/utils/auth.ts:3:14 tstr/identifier-casing Name the global constant `AUTH_TOKEN_COOKIE_NAME` in camelCase or PascalCase.
+apps/react-vite/__mocks__/zustand.ts:21:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/__mocks__/zustand.ts:38:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/generators/component/index.cjs:30:54 tstr/no-literal-comparison Compare against a named value instead of "components", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/react-vite/generators/component/index.cjs:35:47 tstr/no-literal-comparison Compare against a named value instead of "components", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/react-vite/mock-server.ts:24:3 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+apps/react-vite/mock-server.ts:26:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+apps/react-vite/playwright.config.ts:19:17 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/react-vite/playwright.config.ts:21:12 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/react-vite/playwright.config.ts:23:12 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/react-vite/playwright.config.ts:54:27 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/react-vite/playwright.config.ts:9:1 tstr/no-redundant-comments Delete this commented-out code. Git keeps the old version.
+apps/react-vite/src/app/provider.tsx:36:14 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/react-vite/src/app/routes/app/discussions/__tests__/discussions.test.tsx:20:4 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+apps/react-vite/src/app/routes/app/discussions/__tests__/discussions.test.tsx:20:4 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/app/routes/app/discussions/discussion.tsx:12:8 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
+apps/react-vite/src/app/routes/app/discussions/discussion.tsx:13:32 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
+apps/react-vite/src/app/routes/app/discussions/discussion.tsx:18:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/app/routes/app/discussions/discussion.tsx:40:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/app/routes/app/discussions/discussion.tsx:61:24 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
+apps/react-vite/src/app/routes/app/discussions/discussion.tsx:7:49 tstr/module-boundaries Import `features/comments` through its entry (`index`), not its internal files.
+apps/react-vite/src/app/routes/app/discussions/discussion.tsx:8:26 tstr/module-boundaries Import `features/comments` through its entry (`index`), not its internal files.
+apps/react-vite/src/app/routes/app/discussions/discussions.tsx:32:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-4` class, so the design system styles it in one place.
+apps/react-vite/src/app/routes/app/discussions/discussions.tsx:5:49 tstr/module-boundaries Import `features/comments` through its entry (`index`), not its internal files.
+apps/react-vite/src/app/routes/app/discussions/discussions.tsx:6:44 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
+apps/react-vite/src/app/routes/app/discussions/discussions.tsx:7:34 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
+apps/react-vite/src/app/routes/app/discussions/discussions.tsx:8:33 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
+apps/react-vite/src/app/routes/app/profile.tsx:10:18 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/react-vite/src/app/routes/app/profile.tsx:12:19 tstr/classes-to-component Use `<Spacer>` instead of the `mt-1` class, so the design system styles it in one place.
+apps/react-vite/src/app/routes/app/profile.tsx:2:31 tstr/module-boundaries Import `features/users` through its entry (`index`), not its internal files.
+apps/react-vite/src/app/routes/app/profile.tsx:33:24 tstr/classes-to-component Use `<Spacer>` instead of the `mt-1` class, so the design system styles it in one place.
+apps/react-vite/src/app/routes/app/profile.tsx:37:24 tstr/classes-to-component Use `<Separator>` from `@/components/ui/Separator` instead of the `border-t` class, so the design system styles it in one place.
+apps/react-vite/src/app/routes/app/users.tsx:4:38 tstr/module-boundaries Import `features/users` through its entry (`index`), not its internal files.
+apps/react-vite/src/app/routes/app/users.tsx:5:27 tstr/module-boundaries Import `features/users` through its entry (`index`), not its internal files.
+apps/react-vite/src/app/routes/auth/login.tsx:5:27 tstr/module-boundaries Import `features/auth` through its entry (`index`), not its internal files.
+apps/react-vite/src/app/routes/auth/register.tsx:6:30 tstr/module-boundaries Import `features/auth` through its entry (`index`), not its internal files.
+apps/react-vite/src/app/routes/auth/register.tsx:7:26 tstr/module-boundaries Import `features/teams` through its entry (`index`), not its internal files.
+apps/react-vite/src/app/routes/landing.tsx:31:26 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
+apps/react-vite/src/app/routes/not-found.tsx:6:20 tstr/classes-to-component Use `<Spacer>` instead of the `mt-52` class, so the design system styles it in one place.
+apps/react-vite/src/components/errors/main.tsx:11:19 tstr/classes-to-component Use `<Spacer>` instead of the `mt-4` class, so the design system styles it in one place.
+apps/react-vite/src/components/errors/main.tsx:3:14 tstr/main-component-first Start the file with its exported component `Main`. Helpers go after it.
+apps/react-vite/src/components/layouts/auth-layout.tsx:16:28 tstr/props-above-component Type the props of `AuthLayout` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/react-vite/src/components/layouts/auth-layout.tsx:1:1 tstr/shared-component-names `auth-layout.tsx` is used by 2 files. Rename it to `auth-layout.shared.tsx`.
+apps/react-vite/src/components/layouts/auth-layout.tsx:45:25 tstr/classes-to-component Use `<Spacer>` instead of the `mt-3` class, so the design system styles it in one place.
+apps/react-vite/src/components/layouts/auth-layout.tsx:50:24 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
+apps/react-vite/src/components/layouts/content-layout.tsx:10:31 tstr/props-above-component Type the props of `ContentLayout` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:106:34 tstr/no-literal-comparison Compare against a named value instead of "Discussions", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:127:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:128:27 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:139:25 tstr/classes-to-component Use `<Spacer>` instead of the `pt-10` class, so the design system styles it in one place.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:141:30 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-6` class, so the design system styles it in one place.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:199:25 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:22:6 tstr/type-placement Move type `SideNavigationItem` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:28:7 tstr/main-component-first Start the file with its exported component `DashboardLayout`. Helpers go after it.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:39:7 tstr/main-component-first `Progress` is 39 lines. Helpers next to a component have at most 30 lines; move it to its own file.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:49:19 tstr/no-literal-comparison Compare against a named value instead of "loading", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:49:9 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:52:15 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:59:10 tstr/no-literal-duration Replace `300` with a named duration from your shared module.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:67:17 tstr/no-literal-comparison Compare against a named value instead of "loading", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:67:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:79:33 tstr/props-above-component Type the props of `DashboardLayout` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:85:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/components/layouts/dashboard-layout.tsx:98:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/react-vite/src/components/layouts/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/react-vite/src/components/seo/head.tsx:10:22 tstr/props-above-component Destructure the props of `Head`: `function Head({ a, b }: Props)`.
+apps/react-vite/src/components/seo/head.tsx:3:6 tstr/type-placement Move type `HeadProps` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/components/seo/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/react-vite/src/components/ui/button/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/react-vite/src/components/ui/dialog/confirmation-dialog/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/react-vite/src/components/ui/dialog/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/react-vite/src/components/ui/drawer/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/react-vite/src/components/ui/dropdown/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/react-vite/src/components/ui/form/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/react-vite/src/components/ui/link/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/react-vite/src/components/ui/md-preview/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/react-vite/src/components/ui/notifications/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/react-vite/src/components/ui/notifications/notifications-store.ts:1:1 tstr/file-kind-placement Files in `components/` are `.tsx` components. Move `notifications-store.ts` to `hooks/`, `lib/` or `data/`.
+apps/react-vite/src/components/ui/spinner/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/react-vite/src/components/ui/table/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
+apps/react-vite/src/config/env.ts:15:34 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/react-vite/src/config/env.ts:8:28 tstr/no-literal-comparison Compare against a named value instead of "true", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/react-vite/src/config/env.ts:8:44 tstr/no-literal-comparison Compare against a named value instead of "false", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/react-vite/src/config/env.ts:9:31 tstr/no-literal-comparison Compare against a named value instead of "true", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/react-vite/src/features/auth/components/login-form.tsx:12:27 tstr/props-above-component Type the props of `LoginForm` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/react-vite/src/features/auth/components/login-form.tsx:53:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-2` class, so the design system styles it in one place.
+apps/react-vite/src/features/auth/components/register-form.tsx:107:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-2` class, so the design system styles it in one place.
+apps/react-vite/src/features/auth/components/register-form.tsx:17:30 tstr/props-above-component Type the props of `RegisterForm` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/react-vite/src/features/auth/components/register-form.tsx:65:28 tstr/classes-to-component Use `<Row/Column>` instead of the `space-x-2` class, so the design system styles it in one place.
+apps/react-vite/src/features/comments/api/create-comment.ts:25:6 tstr/type-placement Move type `UseCreateCommentOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/features/comments/api/delete-comment.ts:12:6 tstr/type-placement Move type `UseDeleteCommentOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/features/comments/api/get-comments.ts:26:48 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/features/comments/api/get-comments.ts:29:11 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/react-vite/src/features/comments/api/get-comments.ts:37:6 tstr/type-placement Move type `UseCommentsOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/features/comments/components/comments-list.tsx:19:30 tstr/props-above-component Type the props of `CommentsList` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/react-vite/src/features/comments/components/comments-list.tsx:47:43 tstr/classes-to-component Use `<Row/Column>` instead of the `space-y-3` class, so the design system styles it in one place.
+apps/react-vite/src/features/comments/components/comments-list.tsx:56:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/features/comments/components/comments.tsx:11:22 tstr/classes-to-component Use `<Spacer>` instead of the `mb-4` class, so the design system styles it in one place.
+apps/react-vite/src/features/comments/components/comments.tsx:8:26 tstr/props-above-component Type the props of `Comments` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/react-vite/src/features/comments/components/create-comment.tsx:16:31 tstr/props-above-component Type the props of `CreateComment` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/react-vite/src/features/comments/components/delete-comment.tsx:14:31 tstr/props-above-component Type the props of `DeleteComment` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/react-vite/src/features/discussions/api/create-discussion.ts:25:6 tstr/type-placement Move type `UseCreateDiscussionOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/features/discussions/api/delete-discussion.ts:16:6 tstr/type-placement Move type `UseDeleteDiscussionOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/features/discussions/api/get-discussion.ts:22:6 tstr/type-placement Move type `UseDiscussionOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/features/discussions/api/get-discussions.ts:29:6 tstr/type-placement Move type `UseDiscussionsOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/features/discussions/api/update-discussion.ts:27:6 tstr/type-placement Move type `UseUpdateDiscussionOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/features/discussions/components/delete-discussion.tsx:14:34 tstr/props-above-component Type the props of `DeleteDiscussion` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/react-vite/src/features/discussions/components/delete-discussion.tsx:1:1 tstr/single-use-file-grouping `delete-discussion.tsx` is only used by `discussions-list.tsx`, so they share a concern. Move both into a folder in `components/`, such as `components/discussions-list/`.
+apps/react-vite/src/features/discussions/components/discussion-view.tsx:35:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-6` class, so the design system styles it in one place.
+apps/react-vite/src/features/discussions/components/discussion-view.tsx:42:30 tstr/classes-to-component Use `<Spacer>` instead of the `mt-1` class, so the design system styles it in one place.
+apps/react-vite/src/features/discussions/components/discussion-view.tsx:8:32 tstr/props-above-component Type the props of `DiscussionView` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/react-vite/src/features/discussions/components/discussions-list.tsx:19:33 tstr/props-above-component Type the props of `DiscussionsList` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/react-vite/src/features/discussions/components/update-discussion.tsx:18:34 tstr/props-above-component Type the props of `UpdateDiscussion` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/react-vite/src/features/discussions/components/update-discussion.tsx:1:1 tstr/single-use-file-grouping `update-discussion.tsx` is only used by `discussion-view.tsx`, so they share a concern. Move both into a folder in `components/`, such as `components/discussion-view/`.
+apps/react-vite/src/features/teams/api/get-teams.ts:18:6 tstr/type-placement Move type `UseTeamsOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/features/users/api/delete-user.ts:16:6 tstr/type-placement Move type `UseDeleteUserOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/features/users/api/delete-user.ts:8:13 tstr/type-placement Move type `DeleteUserDTO` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/features/users/api/get-users.ts:18:6 tstr/type-placement Move type `UseUsersOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/features/users/api/update-profile.ts:21:6 tstr/type-placement Move type `UseUpdateProfileOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/features/users/components/delete-user.tsx:12:28 tstr/props-above-component Type the props of `DeleteUser` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
+apps/react-vite/src/features/users/components/delete-user.tsx:1:1 tstr/single-use-file-grouping `delete-user.tsx` is only used by `users-list.tsx`, so they share a concern. Move both into a folder in `components/`, such as `components/users-list/`.
+apps/react-vite/src/features/users/components/delete-user.tsx:26:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/react-vite/src/lib/api-client.ts:33:9 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/react-vite/src/lib/api-client.ts:3:34 tstr/module-boundaries The shared layer can't import `@/components/ui/notifications` from the ui layer, which builds on it. Move what both need down to shared or below.
+apps/react-vite/src/lib/auth.tsx:78:14 tstr/file-kind-placement `ProtectedRoute` belongs in a `components/` folder, not in `lib/`. Move it next to the code of its kind.
+apps/react-vite/src/lib/authorization.tsx:12:6 tstr/type-placement Move type `RoleTypes` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/lib/authorization.tsx:16:23 tstr/no-literal-comparison Compare against a named value instead of "ADMIN", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/react-vite/src/lib/authorization.tsx:16:9 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/react-vite/src/lib/authorization.tsx:20:23 tstr/no-literal-comparison Compare against a named value instead of "USER", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/react-vite/src/lib/authorization.tsx:20:9 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/react-vite/src/lib/authorization.tsx:28:14 tstr/file-kind-placement `useAuthorization` belongs in a `hooks/` folder, not in `lib/`. Move it next to the code of its kind.
+apps/react-vite/src/lib/authorization.tsx:37:27 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/react-vite/src/lib/authorization.tsx:63:14 tstr/file-kind-placement `Authorization` belongs in a `components/` folder, not in `lib/`. Move it next to the code of its kind.
+apps/react-vite/src/lib/authorization.tsx:7:8 tstr/no-enum Don't use `enum`. Use an `as const` object with a derived union type, or a plain union type.
+apps/react-vite/src/lib/react-query.ts:12:13 tstr/type-placement Move type `ApiFnReturnType` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/lib/react-query.ts:15:13 tstr/type-placement Move type `QueryConfig` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/lib/react-query.ts:15:62 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
+apps/react-vite/src/lib/react-query.ts:20:13 tstr/type-placement Move type `MutationConfig` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/testing/mocks/db.ts:41:13 tstr/type-placement Move type `Model` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/testing/mocks/db.ts:51:14 tstr/no-unvalidated-json Nothing checks that this JSON has the shape the code expects. Pass it to a schema, like `userSchema.parse(…)`, or type it `unknown` and narrow it.
+apps/react-vite/src/testing/mocks/db.ts:53:11 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/react-vite/src/testing/mocks/db.ts:53:27 tstr/no-literal-comparison Compare against a named value instead of "ENOENT", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/react-vite/src/testing/mocks/db.ts:57:14 tstr/no-else-after-guard The `if` block ends in `return`, so the `else` isn't needed. Move its body after the `if`.
+apps/react-vite/src/testing/mocks/db.ts:58:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+apps/react-vite/src/testing/mocks/db.ts:81:32 tstr/no-literal-comparison Compare against a named value instead of "test", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/react-vite/src/testing/mocks/db.ts:81:7 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/react-vite/src/testing/mocks/handlers/auth.ts:107:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/auth.ts:116:27 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/testing/mocks/handlers/auth.ts:131:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/auth.ts:15:6 tstr/type-placement Move type `RegisterBody` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/testing/mocks/handlers/auth.ts:161:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/auth.ts:24:6 tstr/type-placement Move type `LoginBody` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/testing/mocks/handlers/auth.ts:33:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/testing/mocks/handlers/auth.ts:46:21 tstr/no-literal-http-status Replace `400` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/auth.ts:74:23 tstr/no-literal-http-status Replace `400` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/comments.ts:106:66 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/comments.ts:108:27 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/testing/mocks/handlers/comments.ts:114:32 tstr/no-literal-comparison Compare against a named value instead of "USER", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/react-vite/src/testing/mocks/handlers/comments.ts:126:21 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/comments.ts:20:64 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/comments.ts:70:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/comments.ts:81:64 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/comments.ts:83:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/testing/mocks/handlers/comments.ts:8:6 tstr/type-placement Move type `CreateCommentBody` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/testing/mocks/handlers/comments.ts:93:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:106:23 tstr/no-literal-http-status Replace `404` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:127:21 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:139:64 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:13:6 tstr/type-placement Move type `DiscussionBody` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:141:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:153:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:166:66 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:168:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:169:30 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:187:21 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:201:66 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:203:30 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:217:21 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:25:64 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:76:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:89:66 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/discussions.ts:91:30 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/testing/mocks/handlers/teams.ts:18:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/users.ts:100:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/users.ts:13:6 tstr/type-placement Move type `ProfileBody` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+apps/react-vite/src/testing/mocks/handlers/users.ts:27:64 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/users.ts:43:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/users.ts:54:64 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/users.ts:56:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/testing/mocks/handlers/users.ts:70:19 tstr/no-literal-http-status Replace `500` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/users.ts:81:64 tstr/no-literal-http-status Replace `401` with a named HTTP status constant from your shared module.
+apps/react-vite/src/testing/mocks/handlers/users.ts:83:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/testing/mocks/utils.ts:101:5 tstr/no-swallowed-error This `catch` drops the error, so a failure leaves no trace. Log it, return it, rethrow it with a `cause`, or remove the `try` so it reaches the caller.
+apps/react-vite/src/testing/mocks/utils.ts:107:21 tstr/no-literal-comparison Compare against a named value instead of "ADMIN", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/react-vite/src/testing/mocks/utils.ts:107:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/react-vite/src/testing/mocks/utils.ts:19:10 tstr/no-unvalidated-json Nothing checks that this JSON has the shape the code expects. Pass it to a schema, like `userSchema.parse(…)`, or type it `unknown` and narrow it.
+apps/react-vite/src/testing/mocks/utils.ts:33:21 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/react-vite/src/testing/mocks/utils.ts:40:18 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/testing/mocks/utils.ts:68:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/react-vite/src/testing/mocks/utils.ts:78:14 tstr/identifier-casing Name the global constant `AUTH_COOKIE` in camelCase or PascalCase.
+apps/react-vite/src/testing/mocks/utils.ts:86:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/testing/setup-tests.ts:1:1 tstr/no-side-effect-imports `@testing-library/jest-dom/vitest` is imported only for its side effect, which the import line doesn't show. Import a named function and call it.
+apps/react-vite/src/testing/test-utils.tsx:20:16 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+apps/react-vite/src/testing/test-utils.tsx:43:16 tstr/no-literal-duration Replace `4000` with a named duration from your shared module.
+apps/react-vite/src/testing/test-utils.tsx:50:10 tstr/no-else-after-guard The `if` block ends in `return`, so the `else` isn't needed. Move its body after the `if`.
+apps/react-vite/src/testing/test-utils.tsx:52:10 tstr/no-else-after-guard The `if` block ends in `return`, so the `else` isn't needed. Move its body after the `if`.

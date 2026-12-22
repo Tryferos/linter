@@ -1,0 +1,53 @@
+apps/nextjs/src/app/_components/auth-showcase.tsx:37:20 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/nextjs/src/app/_components/posts.tsx:126:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/nextjs/src/app/_components/posts.tsx:139:20 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/nextjs/src/app/_components/posts.tsx:159:30 tstr/no-literal-comparison Compare against a named value instead of "UNAUTHORIZED", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs/src/app/_components/posts.tsx:171:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-2` class, so the design system styles it in one place.
+apps/nextjs/src/app/_components/posts.tsx:201:13 tstr/classes-to-component Use `<Spacer>` instead of the `mt-2` class, so the design system styles it in one place.
+apps/nextjs/src/app/_components/posts.tsx:38:30 tstr/no-literal-comparison Compare against a named value instead of "UNAUTHORIZED", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs/src/app/api/trpc/[trpc]/route.ts:21:13 tstr/no-literal-http-status Replace `204` with a named HTTP status constant from your shared module.
+apps/nextjs/src/app/api/trpc/[trpc]/route.ts:38:7 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+apps/nextjs/src/app/layout.tsx:15:24 tstr/no-literal-comparison Compare against a named value instead of "production", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs/src/app/page.tsx:17:24 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/nextjs/src/app/page.tsx:24:26 tstr/classes-to-component Use `<ScrollArea>` from `@/components/ui/ScrollArea` instead of the `overflow-y-scroll` class, so the design system styles it in one place.
+apps/nextjs/src/app/page.tsx:27:32 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
+apps/nextjs/src/auth/server.ts:12:22 tstr/no-literal-comparison Compare against a named value instead of "production", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs/src/auth/server.ts:14:26 tstr/no-literal-comparison Compare against a named value instead of "preview", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs/src/env.ts:33:15 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs/src/env.ts:38:25 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs/src/env.ts:38:61 tstr/no-literal-comparison Compare against a named value instead of "lint", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs/src/env.ts:38:7 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs/src/trpc/query-client.ts:19:34 tstr/no-literal-comparison Compare against a named value instead of "pending", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs/src/trpc/react.tsx:24:10 tstr/no-else-after-guard The `if` block ends in `return`, so the `else` isn't needed. Move its body after the `if`.
+apps/nextjs/src/trpc/react.tsx:40:30 tstr/no-literal-comparison Compare against a named value instead of "development", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs/src/trpc/react.tsx:41:31 tstr/no-literal-comparison Compare against a named value instead of "down", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs/src/trpc/react.tsx:68:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-restricted-properties -- <reason>`. If there is no reason, fix the code.
+apps/nextjs/src/trpc/react.tsx:69:30 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
+apps/nextjs/src/trpc/server.tsx:43:1 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-explicit-any -- <reason>`. If there is no reason, fix the code.
+apps/nextjs/src/trpc/server.tsx:48:42 tstr/no-literal-comparison Compare against a named value instead of "infinite", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+apps/nextjs/src/trpc/server.tsx:48:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+apps/nextjs/src/trpc/server.tsx:49:5 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-explicit-any -- <reason>`. If there is no reason, fix the code.
+apps/nextjs/src/trpc/server.tsx:50:44 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+packages/api/src/index.ts:11:6 tstr/type-placement Move type `RouterInputs` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+packages/api/src/index.ts:19:6 tstr/type-placement Move type `RouterOutputs` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+packages/api/src/trpc.ts:57:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+packages/api/src/trpc.ts:94:3 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
+packages/ui/src/field.tsx:221:9 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+packages/ui/src/theme.tsx:112:23 tstr/no-literal-comparison Compare against a named value instead of "auto", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+packages/ui/src/theme.tsx:112:9 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+packages/ui/src/theme.tsx:116:39 tstr/no-literal-comparison Compare against a named value instead of "auto", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+packages/ui/src/theme.tsx:20:13 tstr/type-placement Move type `ResolvedTheme` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+packages/ui/src/theme.tsx:20:29 tstr/no-utility-types Avoid `Exclude<...>`. Declare an explicit, named type instead.
+packages/ui/src/theme.tsx:27:5 tstr/no-swallowed-error This `catch` drops the error, so a failure leaves no trace. Log it, return it, rethrow it with a `cause`, or remove the `try` so it reaches the caller.
+packages/ui/src/theme.tsx:36:5 tstr/no-swallowed-error This `catch` drops the error, so a failure leaves no trace. Log it, return it, rethrow it with a `cause`, or remove the `try` so it reaches the caller.
+packages/ui/src/theme.tsx:51:34 tstr/no-literal-comparison Compare against a named value instead of "auto", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+packages/ui/src/theme.tsx:54:21 tstr/no-literal-comparison Compare against a named value instead of "auto", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+packages/ui/src/theme.tsx:54:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+packages/ui/src/theme.tsx:68:26 tstr/no-literal-comparison Compare against a named value instead of "dark", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+packages/ui/src/theme.tsx:71:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- <reason>`. If there is no reason, fix the code.
+packages/ui/src/theme.tsx:79:35 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
+packages/ui/src/theme.tsx:85:24 tstr/no-literal-comparison Compare against a named value instead of "auto", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+packages/ui/src/theme.tsx:85:9 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
+packages/ui/src/theme.tsx:98:11 tstr/type-placement Move type `ThemeContextProps` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
+packages/ui/src/toast.tsx:13:28 tstr/no-literal-comparison Compare against a named value instead of "auto", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
+packages/ui/src/toast.tsx:16:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.

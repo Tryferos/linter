@@ -6,10 +6,23 @@ import { ESLint, type Linter } from "eslint";
 import type { OxlintConfig } from "oxlint";
 import tseslint from "typescript-eslint";
 import { tstrPlugin } from "../src/presets/linters/eslint/tstr-plugin.ts";
+import { tstr } from "../src/presets/linters/oxlint/tstr.ts";
+import { type OxlintReport, parseOxlintReport } from "../test/oxlint-report.ts";
 
 interface Corpus {
   repository: string;
   commit: string;
+  /** The project extends the presets in its own `oxlint.config.ts`. The others get what `tstr()` detects. */
+  hasOwnConfig?: boolean;
+  /** Folders to lint, each with its own config, for monorepos. The whole repository by default. */
+  projects?: string[];
+}
+
+interface Project {
+  dir: string;
+  files: string[];
+  scoped: ScopedRules[];
+  ignorePatterns: string[];
 }
 
 interface ScopedRules {
@@ -17,9 +30,11 @@ interface ScopedRules {
   rules: Linter.RulesRecord;
 }
 
-interface OxlintReport {
-  number_of_rules: number;
-  diagnostics: { message: string; code: string; filename: string; labels: { span: { line: number; column: number } }[] }[];
+interface Results {
+  files: number;
+  rules: number;
+  oxlint: string[];
+  eslint: string[];
 }
 
 const PACKAGE_DIR = join(import.meta.dirname, "..");
@@ -29,17 +44,36 @@ const OXLINT_BIN = join(dirname(createRequire(import.meta.url).resolve("oxlint/p
 const OXLINT_CONFIG = ".oxlintrc.corpus.json";
 const LINTED_FILE = /\.[cm]?[jt]sx?$/;
 const LINTED_GLOB = "**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}";
-const TSTR_RULE = /^tstr\//;
+const RULE_PREFIX = "tstr/";
 const OXLINT_RULE = /^tstr\((.+)\)$/;
-const ESLINT_SEVERITIES = new Set<unknown>(["off", "warn", "error", 0, 1, 2]);
+const ESLINT_SEVERITIES = new Set(["off", "warn", "error", "0", "1", "2"]);
+const MAX_OUTPUT_BYTES = 268_435_456;
+
+function print(text: string): void {
+  process.stdout.write(`${text}\n`);
+}
 
 function run(command: string, args: string[], cwd: string): string {
-  const result = spawnSync(command, args, { cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  const result = spawnSync(command, args, { cwd, encoding: "utf8", maxBuffer: MAX_OUTPUT_BYTES });
   if (result.status !== 0) throw new Error(`${command} ${args.join(" ")} failed:\n${result.stderr}`);
   return result.stdout;
 }
 
-function checkout(name: string, { repository, commit }: Corpus): string {
+/** The Node this script was started with. In a checkout, a version manager would pick the one in its `.nvmrc`. */
+const NODE = run("node", ["-p", "process.execPath"], PACKAGE_DIR).trim();
+
+function isCorpus(value: unknown): value is Corpus {
+  return typeof value === "object" && value !== null && "repository" in value && "commit" in value;
+}
+
+function readCorpus(name: string): Corpus {
+  const corpus: unknown = JSON.parse(readFileSync(join(import.meta.dirname, `${name}.json`), "utf8"));
+  if (!isCorpus(corpus)) throw new TypeError(`${name}.json needs a repository and a commit.`);
+  return corpus;
+}
+
+/** Only a project with its own config is installed, since the rules need nothing but the source. */
+function checkout(name: string, { repository, commit, hasOwnConfig = false }: Corpus): string {
   const dir = join(CHECKOUTS_DIR, name);
   if (!existsSync(join(dir, ".git"))) {
     mkdirSync(dir, { recursive: true });
@@ -50,22 +84,24 @@ function checkout(name: string, { repository, commit }: Corpus): string {
   if (head !== commit) {
     run("git", ["fetch", "-q", "--depth", "1", "origin", commit], dir);
     run("git", ["checkout", "-q", "--force", "FETCH_HEAD"], dir);
-    run("bun", ["install", "--frozen-lockfile"], dir);
+    if (hasOwnConfig) run("bun", ["install", "--frozen-lockfile"], dir);
   }
-  const installed = join(dir, "node_modules/@tstr/linter");
-  rmSync(installed, { recursive: true, force: true });
-  symlinkSync(PACKAGE_DIR, installed, "dir");
+  if (hasOwnConfig) {
+    const installed = join(dir, "node_modules/@tstr/linter");
+    rmSync(installed, { recursive: true, force: true });
+    symlinkSync(PACKAGE_DIR, installed, "dir");
+  }
   return dir;
 }
 
 function isEslintRuleEntry(entry: unknown): entry is Linter.RuleEntry {
-  return ESLINT_SEVERITIES.has(Array.isArray(entry) ? entry[0] : entry);
+  return ESLINT_SEVERITIES.has(String(Array.isArray(entry) ? entry[0] : entry));
 }
 
 function pickTstrRules(rules: OxlintConfig["rules"] = {}): Linter.RulesRecord {
   return Object.fromEntries(
     Object.entries(rules).filter(
-      (pair): pair is [string, Linter.RuleEntry] => TSTR_RULE.test(pair[0]) && isEslintRuleEntry(pair[1]),
+      (pair): pair is [string, Linter.RuleEntry] => pair[0].startsWith(RULE_PREFIX) && isEslintRuleEntry(pair[1]),
     ),
   );
 }
@@ -82,52 +118,81 @@ function collectIgnorePatterns(config: OxlintConfig): string[] {
   return [...extended, ...(config.ignorePatterns ?? [])];
 }
 
-function format(file: string, line: number, column: number, rule: string, message: string): string {
-  return `${file}:${line}:${column} ${rule} ${message}`;
+function isOxlintModule(value: unknown): value is { default: OxlintConfig } {
+  return typeof value === "object" && value !== null && "default" in value;
 }
 
-function lintWithOxlint(dir: string, files: string[], scoped: ScopedRules[], ignorePatterns: string[]): OxlintReport {
+async function readOwnConfig(dir: string): Promise<OxlintConfig> {
+  const module: unknown = await import(join(dir, "oxlint.config.ts"));
+  if (!isOxlintModule(module)) throw new TypeError(`${dir}/oxlint.config.ts has no default export.`);
+  return module.default;
+}
+
+async function readProject(dir: string, hasOwnConfig: boolean): Promise<Project> {
+  process.chdir(dir);
+  const config = hasOwnConfig ? await readOwnConfig(dir) : tstr({ cwd: dir });
+  const tracked = run("git", ["ls-files"], dir).split("\n");
+  return {
+    dir,
+    files: tracked.filter((file) => LINTED_FILE.test(file)),
+    scoped: collectTstrRules(config),
+    ignorePatterns: collectIgnorePatterns(config),
+  };
+}
+
+function lintWithOxlint({ dir, files: linted, scoped, ignorePatterns }: Project): OxlintReport {
+  const shared = scoped.filter(({ files }) => files === undefined).flatMap(({ rules }) => Object.entries(rules));
   const config = {
     jsPlugins: [PLUGIN_SOURCE],
+    plugins: [],
     categories: { correctness: "off" },
     ignorePatterns,
-    rules: Object.assign({}, ...scoped.filter(({ files }) => files === undefined).map(({ rules }) => rules)),
+    rules: Object.fromEntries(shared),
     overrides: scoped.filter(({ files }) => files !== undefined),
   };
   writeFileSync(join(dir, OXLINT_CONFIG), JSON.stringify(config));
-  const result = spawnSync("node", [OXLINT_BIN, "-c", OXLINT_CONFIG, "--format", "json", ...files], {
-    cwd: dir,
-    encoding: "utf8",
-    maxBuffer: 64 * 1024 * 1024,
-  });
-  return JSON.parse(result.stdout);
+  const args = [OXLINT_BIN, "-c", OXLINT_CONFIG, "--format", "json", ...linted];
+  return parseOxlintReport(spawnSync(NODE, args, { cwd: dir, encoding: "utf8", maxBuffer: MAX_OUTPUT_BYTES }));
 }
 
 function formatOxlintReport({ diagnostics }: OxlintReport): string[] {
-  return diagnostics.flatMap(({ code, filename, message, labels: [label] }) => {
+  return diagnostics.flatMap(({ code = "", filename, message, labels: [label] }) => {
     const rule = OXLINT_RULE.exec(code)?.[1];
     if (rule === undefined || label === undefined) return [];
-    return [format(filename, label.span.line, label.span.column, `tstr/${rule}`, message)];
+    return [`${filename}:${label.span.line}:${label.span.column} ${RULE_PREFIX}${rule} ${message}`];
   });
 }
 
-async function lintWithEslint(dir: string, files: string[], scoped: ScopedRules[], ignorePatterns: string[]) {
+async function lintWithEslint({ dir, files: linted, scoped, ignorePatterns }: Project): Promise<string[]> {
   const config: Linter.Config[] = [
     { ignores: ignorePatterns },
     {
       files: [LINTED_GLOB],
       languageOptions: { parser: tseslint.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
+      linterOptions: { reportUnusedDisableDirectives: "off" },
       plugins: { tstr: tstrPlugin },
     },
     ...scoped.map(({ files, rules }) => ({ files: files ?? [LINTED_GLOB], rules })),
   ];
   const eslint = new ESLint({ cwd: dir, overrideConfigFile: true, overrideConfig: config, warnIgnored: false });
-  const results = await eslint.lintFiles(files);
+  const results = await eslint.lintFiles(linted);
   return results.flatMap(({ filePath, messages }) =>
     messages.flatMap(({ ruleId, line, column, message }) =>
-      ruleId === null ? [] : [format(relative(dir, filePath), line, column, ruleId, message)],
+      ruleId?.startsWith(RULE_PREFIX) === true ? [`${relative(dir, filePath)}:${Math.max(line, 1)}:${column} ${ruleId} ${message}`] : [],
     ),
   );
+}
+
+async function lintProject(project: Project, prefix: string): Promise<Results> {
+  const report = lintWithOxlint(project);
+  if (report.number_of_rules === 0) throw new Error(`${project.dir}: oxlint ran no tstr rules.`);
+  const inRepository = (line: string) => `${prefix}${line}`;
+  return {
+    files: project.files.length,
+    rules: report.number_of_rules,
+    oxlint: formatOxlintReport(report).map(inRepository),
+    eslint: (await lintWithEslint(project)).map(inRepository),
+  };
 }
 
 function difference(left: string[], right: string[]): string[] {
@@ -135,48 +200,52 @@ function difference(left: string[], right: string[]): string[] {
   return left.filter((line) => !rightLines.has(line));
 }
 
-async function checkCorpus(name: string, update: boolean): Promise<boolean> {
-  const corpus: Corpus = JSON.parse(readFileSync(join(import.meta.dirname, `${name}.json`), "utf8"));
-  const dir = checkout(name, corpus);
-  process.chdir(dir);
-  const { default: config }: { default: OxlintConfig } = await import(join(dir, "oxlint.config.ts"));
-  const scoped = collectTstrRules(config);
-  const ignorePatterns = collectIgnorePatterns(config);
-  const files = run("git", ["ls-files"], dir)
-    .split("\n")
-    .filter((file) => LINTED_FILE.test(file));
-  const oxlintReport = lintWithOxlint(dir, files, scoped, ignorePatterns);
-  if (oxlintReport.number_of_rules === 0) throw new Error(`${name}: oxlint ran no tstr rules.`);
-  const oxlint = formatOxlintReport(oxlintReport).toSorted();
-  const eslint = (await lintWithEslint(dir, files, scoped, ignorePatterns)).toSorted();
-
-  const onlyOxlint = difference(oxlint, eslint);
-  const onlyEslint = difference(eslint, oxlint);
-  const snapshotFile = join(import.meta.dirname, `${name}.txt`);
-  const snapshot = existsSync(snapshotFile) ? readFileSync(snapshotFile, "utf8").split("\n").filter(Boolean) : [];
-  if (update) writeFileSync(snapshotFile, oxlint.map((line) => `${line}\n`).join(""));
-  const added = update ? [] : difference(oxlint, snapshot);
-  const removed = update ? [] : difference(snapshot, oxlint);
-
-  const sections = [
-    ["Only oxlint reports", onlyOxlint],
-    ["Only ESLint reports", onlyEslint],
-    ["New reports", added],
-    ["Reports that went away", removed],
-  ] as const;
-  const problems = sections.filter(([, lines]) => lines.length > 0);
-  for (const [title, lines] of problems) console.error(`\n${name}: ${title}:\n${lines.map((line) => `  ${line}`).join("\n")}`);
-  console.log(`${name}: ${files.length} files, ${oxlintReport.number_of_rules} rules, ${oxlint.length} reports.`);
-  return problems.length === 0;
+function readSnapshot(file: string): string[] {
+  return existsSync(file) ? readFileSync(file, "utf8").split("\n").filter(Boolean) : [];
 }
 
-const update = process.argv.includes("--update");
+async function lintCorpus(name: string): Promise<Results[]> {
+  const corpus = readCorpus(name);
+  const dir = checkout(name, corpus);
+  const results: Results[] = [];
+  for (const folder of corpus.projects ?? [""]) {
+    const project = await readProject(join(dir, folder), corpus.hasOwnConfig === true);
+    results.push(await lintProject(project, folder === "" ? "" : `${folder}/`));
+  }
+  return results;
+}
+
+async function checkCorpus(name: string, isUpdate: boolean): Promise<boolean> {
+  const results = await lintCorpus(name);
+  const oxlint = results.flatMap((result) => result.oxlint).toSorted();
+  const eslint = results.flatMap((result) => result.eslint).toSorted();
+  const snapshotFile = join(import.meta.dirname, `${name}.txt`);
+  if (isUpdate) writeFileSync(snapshotFile, oxlint.map((line) => `${line}\n`).join(""));
+  const snapshot = readSnapshot(snapshotFile);
+
+  const sections = [
+    { title: "Only oxlint reports", lines: difference(oxlint, eslint) },
+    { title: "Only ESLint reports", lines: difference(eslint, oxlint) },
+    { title: "New reports", lines: difference(oxlint, snapshot) },
+    { title: "Reports that went away", lines: difference(snapshot, oxlint) },
+  ].filter(({ lines }) => lines.length > 0);
+  for (const { title, lines } of sections) print(`\n${name}: ${title}:\n${lines.map((line) => `  ${line}`).join("\n")}`);
+  const files = results.reduce((sum, result) => sum + result.files, 0);
+  const rules = Math.max(...results.map((result) => result.rules));
+  print(`${name}: ${files} files, ${rules} rules, ${oxlint.length} reports.`);
+  return sections.length === 0;
+}
+
+const [, , ...args] = process.argv;
+const isUpdate = args.includes("--update");
+const selected = args.filter((arg) => !arg.startsWith("--"));
 const names = readdirSync(import.meta.dirname)
   .filter((file) => file.endsWith(".json"))
-  .map((file) => file.slice(0, -".json".length));
-let passed = true;
-for (const name of names) passed = (await checkCorpus(name, update)) && passed;
-if (!passed) {
-  console.error("\nFix the rule, or run `bun run corpus --update` when the new reports are right.");
-  process.exit(1);
+  .map((file) => file.slice(0, -".json".length))
+  .filter((name) => selected.length === 0 || selected.includes(name));
+let hasPassed = true;
+for (const name of names) hasPassed = (await checkCorpus(name, isUpdate)) && hasPassed;
+if (!hasPassed) {
+  print("\nFix the rule, or run `bun run corpus --update` when the new reports are right.");
+  process.exitCode = 1;
 }
