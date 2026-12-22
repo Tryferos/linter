@@ -193,7 +193,8 @@
   },
   "scripts": {
     "build": "tsdown",
-    "test": "vitest run"
+    "test": "vitest run",
+    "lint": "bun run build && oxlint"
   },
   "dependencies": {
     "@typescript-eslint/types": "^8.74.0",

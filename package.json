@@ -13,10 +13,11 @@
     "build": "bun run --filter '*' build",
     "test": "bun run --filter '*' test",
     "typecheck": "node node_modules/typescript7/bin/tsc -b",
+    "lint": "bun run --filter '*' lint",
     "check:rules": "bun scripts/check-rules.ts",
     "mutate": "bun scripts/mutate.ts",
     "corpus": "bun packages/linter/corpus/corpus.ts",
-    "check": "bun run typecheck && bun run check:rules && bun run test",
+    "check": "bun run build && bun run typecheck && bun run check:rules && bun run lint && bun run test",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "bun run build && changeset publish"
