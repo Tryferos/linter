@@ -224,461 +224,114 @@ test-d/normalized-options.ts:22:6 tstr/type-placement Move type `ExpectedNormali
 test-d/normalized-options.ts:34:6 tstr/type-placement Move type `ExpectedProgressCallbacks` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
 test-d/normalized-options.ts:90:1 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-restricted-types -- <reason>`. If there is no reason, fix the code.
 test/base-url.ts:102:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/body-size.ts:156:37 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/body-size.ts:225:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
 test/browser.ts:162:4 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
 test/browser.ts:16:2 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- <reason>`. If there is no reason, fix the code.
 test/browser.ts:180:6 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/browser.ts:183:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/browser.ts:22:7 tstr/identifier-casing Name the global constant `DIST_DIR` in camelCase or PascalCase.
 test/browser.ts:319:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
-test/browser.ts:33:7 tstr/identifier-casing Name the object `KY_SCRIPT` in camelCase or PascalCase.
 test/browser.ts:400:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
 test/browser.ts:538:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
 test/browser.ts:570:29 tstr/no-param-mutation `Object.defineProperty` changes the parameter `request`, which the caller still holds. Return a new value, like `{ ...request, key: value }`.
-test/browser.ts:579:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/browser.ts:643:4 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line max-params -- <reason>`. If there is no reason, fix the code.
 test/browser.ts:648:29 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-line @typescript-eslint/restrict-plus-operands -- <reason>`. If there is no reason, fix the code.
-test/browser.ts:80:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/browser.ts:820:2 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable unicorn/prefer-global-this -- <reason>`. If there is no reason, fix the code.
 test/browser.ts:858:4 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/bytes.ts:6:31 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/bytes.ts:6:31 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/context.ts:230:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/context.ts:284:17 tstr/no-param-mutation `Reflect.set` changes the parameter `options`, which the caller still holds. Return a new value, like `{ ...options, key: value }`.
-test/context.ts:309:6 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/context.ts:350:14 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/context.ts:358:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/error-data.ts:321:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/errors.ts:175:3 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/errors.ts:178:45 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/errors.ts:253:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/errors.ts:273:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/errors.ts:300:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/errors.ts:73:3 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/errors.ts:92:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/fetch.ts:11:4 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/fetch.ts:235:5 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/fetch.ts:303:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
-test/fetch.ts:360:12 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/fetch.ts:405:12 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/fetch.ts:579:45 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/fetch.ts:579:45 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/fetch.ts:582:4 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/only-throw-error -- <reason>`. If there is no reason, fix the code.
 test/fetch.ts:596:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/promise-function-async -- <reason>`. If there is no reason, fix the code.
 test/fetch.ts:618:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/promise-function-async -- <reason>`. If there is no reason, fix the code.
 test/fetch.ts:683:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/promise-function-async -- <reason>`. If there is no reason, fix the code.
-test/fetch.ts:693:36 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/fetch.ts:711:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/promise-function-async -- <reason>`. If there is no reason, fix the code.
-test/fetch.ts:718:21 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/fetch.ts:772:35 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/fetch.ts:925:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/fetch.ts:938:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/fetch.ts:948:8 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/fetch.ts:953:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/fetch.ts:954:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/fetch.ts:955:65 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/fetch.ts:978:55 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/fetch.ts:978:55 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/formdata-searchparams.ts:124:30 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-line @typescript-eslint/restrict-plus-operands -- <reason>`. If there is no reason, fix the code.
 test/formdata-searchparams.ts:13:19 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-line @typescript-eslint/restrict-plus-operands -- <reason>`. If there is no reason, fix the code.
 test/formdata-searchparams.ts:155:30 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-line @typescript-eslint/restrict-plus-operands -- <reason>`. If there is no reason, fix the code.
 test/formdata-searchparams.ts:72:30 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-line @typescript-eslint/restrict-plus-operands -- <reason>`. If there is no reason, fix the code.
-test/headers.ts:1058:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/headers.ts:1074:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/headers.ts:235:2 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line ava/assertion-arguments -- <reason>`. If there is no reason, fix the code.
 test/headers.ts:273:2 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line ava/assertion-arguments -- <reason>`. If there is no reason, fix the code.
-test/headers.ts:663:33 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/headers.ts:688:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/headers.ts:727:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/headers.ts:927:16 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/headers.ts:958:12 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/headers.ts:959:27 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/headers.ts:960:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/helpers/create-http-test-server.ts:11:13 tstr/type-placement Move type `ExtendedHttpTestServer` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
-test/helpers/create-http-test-server.ts:25:37 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/helpers/create-http-test-server.ts:26:33 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/helpers/create-http-test-server.ts:27:58 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/helpers/create-http-test-server.ts:29:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/helpers/create-http-test-server.ts:45:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/helpers/create-http-test-server.ts:7:13 tstr/type-placement Move type `HttpServerOptions` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
 test/helpers/create-large-file.ts:4:2 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line unicorn/no-new-array -- <reason>`. If there is no reason, fix the code.
 test/helpers/index.ts:1:1 tstr/no-barrel-file This file only re-exports other modules. Import from them directly.
-test/helpers/parse-body.ts:4:79 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/helpers/with-page.ts:11:6 tstr/type-placement Move type `Run` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
-test/helpers/with-page.ts:14:7 tstr/identifier-casing Name the global constant `DEFAULT_BROWSERS` in camelCase or PascalCase.
-test/helpers/with-page.ts:15:7 tstr/identifier-casing Name the global constant `BROWSER_TEST_TIMEOUT_MS` in camelCase or PascalCase.
-test/helpers/with-page.ts:16:7 tstr/identifier-casing Name the global constant `BROWSER_CLEANUP_TIMEOUT_MS` in camelCase or PascalCase.
-test/helpers/with-page.ts:17:7 tstr/identifier-casing Name the global constant `BROWSER_TOTAL_TIMEOUT_MS` in camelCase or PascalCase.
 test/helpers/with-performance.ts:5:6 tstr/type-placement Move type `Argument` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
-test/hooks.ts:1033:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:1436:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:1437:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:1479:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:1480:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:1481:16 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:1520:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:1779:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:1779:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:1813:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:1856:8 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:1886:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:2013:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:2039:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:2179:21 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:219:35 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:2208:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:2208:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:2208:6 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:2292:21 tstr/no-param-mutation `Object.assign` changes the parameter `options`, which the caller still holds. Return a new value, like `{ ...options, key: value }`.
-test/hooks.ts:2618:8 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:2663:5 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/only-throw-error -- <reason>`. If there is no reason, fix the code.
-test/hooks.ts:304:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:3120:2 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
-test/hooks.ts:3153:5 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:3177:5 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:3198:2 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
 test/hooks.ts:3220:2 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
-test/hooks.ts:3390:5 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:363:31 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:371:8 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:390:35 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:4476:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:4517:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:4525:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:4538:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:4556:41 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:4561:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:4876:7 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/only-throw-error -- <reason>`. If there is no reason, fix the code.
 test/hooks.ts:4932:7 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/only-throw-error -- <reason>`. If there is no reason, fix the code.
 test/hooks.ts:5036:7 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/only-throw-error -- <reason>`. If there is no reason, fix the code.
 test/hooks.ts:5075:7 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/only-throw-error -- <reason>`. If there is no reason, fix the code.
-test/hooks.ts:510:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:5116:7 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/only-throw-error -- <reason>`. If there is no reason, fix the code.
 test/hooks.ts:5150:7 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/only-throw-error -- <reason>`. If there is no reason, fix the code.
-test/hooks.ts:5898:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6068:12 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6088:34 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6152:31 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6183:39 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6202:31 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6232:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6272:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6302:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6404:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6432:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6455:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6478:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6503:25 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6522:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6545:25 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6629:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6658:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6684:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6689:34 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6716:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6740:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6757:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6760:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6816:12 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6847:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6866:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6883:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6901:8 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6920:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6966:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:6983:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7003:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7022:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7041:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7056:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7073:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7387:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7388:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7389:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:7487:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/hooks.ts:7497:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7504:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7548:14 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7591:39 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:7690:4 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
 test/hooks.ts:7701:5 tstr/no-swallowed-error This `catch` drops the error, so a failure leaves no trace. Log it, return it, rethrow it with a `cause`, or remove the `try` so it reaches the caller.
-test/hooks.ts:7739:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:7752:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/hooks.ts:7753:57 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7761:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:7762:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/hooks.ts:7763:85 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7773:18 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7789:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:7790:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/hooks.ts:7791:57 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7800:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:7801:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/hooks.ts:7802:57 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7831:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7850:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7870:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:7884:6 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/only-throw-error -- <reason>`. If there is no reason, fix the code.
-test/hooks.ts:7943:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7945:32 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:7951:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/hooks.ts:7972:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:7999:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:8024:14 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/hooks.ts:8048:14 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/hooks.ts:900:2 tstr/no-redundant-comments This comment repeats the code below it. Delete it, or say why the code is there.
-test/hooks.ts:90:32 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/http-error.ts:15:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/http-error.ts:161:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/http-error.ts:182:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/http-error.ts:204:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/http-error.ts:222:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/http-error.ts:907:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/http-error.ts:917:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/http-metadata.ts:45:4 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/main.ts:1048:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:1057:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:1089:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:1098:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:1465:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:1499:17 tstr/no-silent-catch This handler drops the error, so a failure leaves no trace. Handle it, log it, or let it reach the caller.
-test/main.ts:1606:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:1617:42 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:1617:88 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:1618:50 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/main.ts:2095:15 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
 test/main.ts:2118:15 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
-test/main.ts:2142:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/main.ts:2417:2 tstr/no-redundant-comments This comment repeats the code below it. Delete it, or say why the code is there.
 test/main.ts:2499:2 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
-test/main.ts:2725:4 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:2726:4 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/main.ts:2736:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
 test/main.ts:3420:2 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
 test/main.ts:3456:2 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
 test/main.ts:3600:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-restricted-types -- <reason>`. If there is no reason, fix the code.
 test/main.ts:3603:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-restricted-types -- <reason>`. If there is no reason, fix the code.
-test/main.ts:3857:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:4232:38 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:4236:58 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:4248:58 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:4249:63 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/main.ts:4252:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/main.ts:4256:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/main.ts:4268:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/main.ts:4269:57 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/main.ts:4271:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/main.ts:4275:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:4288:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:4315:18 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:4352:18 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/main.ts:45:6 tstr/type-placement Move type `TestSchemaResult` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
 test/main.ts:650:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/main.ts:690:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:690:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:704:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:704:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/main.ts:923:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/merge.ts:177:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/merge.ts:217:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/merge.ts:218:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/merge.ts:22:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/merge.ts:242:43 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/merge.ts:243:64 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/merge.ts:251:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/merge.ts:252:65 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/merge.ts:266:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/merge.ts:267:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/merge.ts:280:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/merge.ts:333:50 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/merge.ts:390:4 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/merge.ts:53:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/merge.ts:74:14 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/normalize.ts:18:39 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/normalize.ts:24:40 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/normalize.ts:45:46 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/request-body-serialization.ts:159:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/request-body-serialization.ts:6:6 tstr/type-placement Move type `ReceivedBody` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
-test/request-construction.ts:15:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/request-construction.ts:15:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/request-construction.ts:167:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/request-construction.ts:168:16 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/request-construction.ts:23:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/request-construction.ts:343:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/request-construction.ts:383:25 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/request-stream-support-runtimes.ts:13:36 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/request-stream-support-runtimes.ts:17:18 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/request-stream-support-runtimes.ts:24:3 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/request-stream-support-runtimes.ts:27:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/resilience.ts:1109:16 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/resilience.ts:24:6 tstr/type-placement Move type `Step` to a file in a `types/` folder. Outside it, a file declares only types read from its own values, and a `.tsx` file the props type of each of its components.
-test/resilience.ts:343:8 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/resilience.ts:35:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/resilience.ts:36:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/resilience.ts:500:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/resilience.ts:70:53 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/resilience.ts:70:61 tstr/no-utility-types Avoid `Exclude<...>`. Declare an explicit, named type instead.
-test/resilience.ts:901:93 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-consumption.ts:192:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/response-consumption.ts:365:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/response-consumption.ts:372:14 tstr/no-silent-catch This handler drops the error, so a failure leaves no trace. Handle it, log it, or let it reach the caller.
-test/response-handling.ts:130:32 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-handling.ts:148:33 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-handling.ts:163:46 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-handling.ts:179:33 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-handling.ts:187:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-handling.ts:187:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-handling.ts:218:14 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-handling.ts:263:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-handling.ts:268:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-handling.ts:300:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-handling.ts:59:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-size.ts:24:21 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-size.ts:345:49 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-size.ts:355:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-size.ts:481:32 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-size.ts:512:32 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/response-size.ts:540:32 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry-decisions.ts:17:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry-decisions.ts:187:18 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry-decisions.ts:210:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry-decisions.ts:225:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry-decisions.ts:259:4 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/only-throw-error -- <reason>`. If there is no reason, fix the code.
-test/retry-decisions.ts:276:8 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry-options.ts:293:21 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry-options.ts:313:32 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry-timing.ts:76:46 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:1031:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
 test/retry.ts:1041:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
 test/retry.ts:1051:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:1054:12 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:1072:12 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:1186:12 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:1214:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:1215:57 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:1220:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:1222:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:153:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:1642:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:1658:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:1675:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:1691:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:1705:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:1715:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:1722:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:2086:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:2088:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:2091:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:2093:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:2178:34 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:2199:34 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:3024:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:3156:5 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/promise-function-async -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:3634:8 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:3653:8 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:3728:6 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/only-throw-error -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:3738:12 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:3879:8 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:3920:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:4030:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:4052:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:4074:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:4285:18 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:4846:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:4849:4 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:4850:58 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:4864:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:4870:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:4882:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:4890:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:4891:57 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:4899:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:4900:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:4905:55 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:4927:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:4937:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:4938:57 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:4954:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5008:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5013:33 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5019:33 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5028:36 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5036:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5081:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5128:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:5129:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:5133:51 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5168:37 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5177:45 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5187:48 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5200:83 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5227:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5247:80 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5271:8 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5305:8 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5317:21 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5331:8 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:5339:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/retry.ts:5342:54 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/retry.ts:5365:34 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/retry.ts:5417:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/stream.ts:1078:18 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/stream.ts:1211:8 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/stream.ts:1371:32 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/stream.ts:1515:45 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/stream.ts:265:18 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/stream.ts:312:21 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/stream.ts:350:21 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/stream.ts:392:21 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/stream.ts:434:21 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/stream.ts:474:21 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/stream.ts:578:21 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/stream.ts:645:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
 test/stream.ts:691:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
 test/stream.ts:717:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line @typescript-eslint/no-empty-function -- <reason>`. If there is no reason, fix the code.
-test/subclassed-request.ts:123:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/subclassed-request.ts:123:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/subclassed-request.ts:128:25 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/subclassed-request.ts:128:25 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/subclassed-request.ts:27:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/subclassed-request.ts:32:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/subclassed-request.ts:38:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/subclassed-request.ts:50:68 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/subclassed-request.ts:78:68 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/subclassed-request.ts:92:43 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:103:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/validation.ts:109:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/validation.ts:10:59 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:110:49 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:123:39 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:128:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/validation.ts:129:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/validation.ts:130:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:143:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:181:25 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/validation.ts:184:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
 test/validation.ts:188:4 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/validation.ts:195:14 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:195:14 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:208:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:209:36 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:215:22 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:216:36 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:21:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:222:81 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/validation.ts:22:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
 test/validation.ts:230:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/validation.ts:231:49 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:239:31 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:23:64 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/validation.ts:240:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/validation.ts:241:74 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/validation.ts:40:4 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/validation.ts:62:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:73:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/validation.ts:83:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.
-test/validation.ts:84:49 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:8:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-test/validation.ts:94:18 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 test/validation.ts:9:3 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line no-await-in-loop -- <reason>`. If there is no reason, fix the code.

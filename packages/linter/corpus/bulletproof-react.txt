@@ -24,35 +24,17 @@ apps/nextjs-app/src/app/app/_components/dashboard-layout.tsx:59:24 tstr/classes-
 apps/nextjs-app/src/app/app/_components/dashboard-layout.tsx:88:22 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
 apps/nextjs-app/src/app/app/_components/dashboard-layout.tsx:89:27 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
 apps/nextjs-app/src/app/app/discussions/[discussionId]/_components/discussion.tsx:16:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
-apps/nextjs-app/src/app/app/discussions/[discussionId]/_components/discussion.tsx:6:26 tstr/module-boundaries Import `features/comments` through its entry (`index`), not its internal files.
-apps/nextjs-app/src/app/app/discussions/[discussionId]/_components/discussion.tsx:7:31 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
-apps/nextjs-app/src/app/app/discussions/[discussionId]/_components/discussion.tsx:8:32 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
-apps/nextjs-app/src/app/app/discussions/[discussionId]/page.tsx:11:8 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
-apps/nextjs-app/src/app/app/discussions/[discussionId]/page.tsx:7:49 tstr/module-boundaries Import `features/comments` through its entry (`index`), not its internal files.
 apps/nextjs-app/src/app/app/discussions/__tests__/discussions.test.tsx:21:4 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-apps/nextjs-app/src/app/app/discussions/__tests__/discussions.test.tsx:21:4 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 apps/nextjs-app/src/app/app/discussions/_components/discussions.tsx:18:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-4` class, so the design system styles it in one place.
-apps/nextjs-app/src/app/app/discussions/_components/discussions.tsx:6:49 tstr/module-boundaries Import `features/comments` through its entry (`index`), not its internal files.
-apps/nextjs-app/src/app/app/discussions/_components/discussions.tsx:7:34 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
-apps/nextjs-app/src/app/app/discussions/_components/discussions.tsx:8:33 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
-apps/nextjs-app/src/app/app/discussions/page.tsx:7:44 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
 apps/nextjs-app/src/app/app/profile/_components/profile.tsx:11:18 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
 apps/nextjs-app/src/app/app/profile/_components/profile.tsx:13:19 tstr/classes-to-component Use `<Spacer>` instead of the `mt-1` class, so the design system styles it in one place.
 apps/nextjs-app/src/app/app/profile/_components/profile.tsx:33:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-1` class, so the design system styles it in one place.
 apps/nextjs-app/src/app/app/profile/_components/profile.tsx:37:22 tstr/classes-to-component Use `<Separator>` from `@/components/ui/Separator` instead of the `border-t` class, so the design system styles it in one place.
-apps/nextjs-app/src/app/app/profile/_components/profile.tsx:3:31 tstr/module-boundaries Import `features/users` through its entry (`index`), not its internal files.
-apps/nextjs-app/src/app/app/users/_components/users.tsx:7:38 tstr/module-boundaries Import `features/users` through its entry (`index`), not its internal files.
-apps/nextjs-app/src/app/app/users/_components/users.tsx:8:27 tstr/module-boundaries Import `features/users` through its entry (`index`), not its internal files.
 apps/nextjs-app/src/app/auth/_components/auth-layout.tsx:46:23 tstr/classes-to-component Use `<Spacer>` instead of the `mt-3` class, so the design system styles it in one place.
 apps/nextjs-app/src/app/auth/_components/auth-layout.tsx:51:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
-apps/nextjs-app/src/app/auth/login/page.tsx:6:27 tstr/module-boundaries Import `features/auth` through its entry (`index`), not its internal files.
-apps/nextjs-app/src/app/auth/register/page.tsx:7:30 tstr/module-boundaries Import `features/auth` through its entry (`index`), not its internal files.
-apps/nextjs-app/src/app/auth/register/page.tsx:8:26 tstr/module-boundaries Import `features/teams` through its entry (`index`), not its internal files.
 apps/nextjs-app/src/app/not-found.tsx:6:20 tstr/classes-to-component Use `<Spacer>` instead of the `mt-52` class, so the design system styles it in one place.
 apps/nextjs-app/src/app/page.tsx:17:24 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
 apps/nextjs-app/src/app/provider.tsx:27:10 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
-apps/nextjs-app/src/app/public/discussions/[discussionId]/page.tsx:12:8 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
-apps/nextjs-app/src/app/public/discussions/[discussionId]/page.tsx:8:49 tstr/module-boundaries Import `features/comments` through its entry (`index`), not its internal files.
 apps/nextjs-app/src/components/errors/main.tsx:11:19 tstr/classes-to-component Use `<Spacer>` instead of the `mt-4` class, so the design system styles it in one place.
 apps/nextjs-app/src/components/errors/main.tsx:3:14 tstr/main-component-first Start the file with its exported component `Main`. Helpers go after it.
 apps/nextjs-app/src/components/layouts/content-layout.tsx:1:1 tstr/concern-folder-size The concern folder `layouts/` holds one file. Move it back to `components/`, or add the files that share its concern.
@@ -119,15 +101,6 @@ apps/nextjs-app/src/features/users/api/update-profile.ts:21:6 tstr/type-placemen
 apps/nextjs-app/src/features/users/components/delete-user.tsx:14:28 tstr/props-above-component Type the props of `DeleteUser` with a type named `Props`. The file's main component uses `Props`; other components use `<Name>Props`.
 apps/nextjs-app/src/features/users/components/delete-user.tsx:1:1 tstr/single-use-file-grouping `delete-user.tsx` is only used by `users-list.tsx`, so they share a concern. Move both into a folder in `components/`, such as `components/users-list/`.
 apps/nextjs-app/src/features/users/components/delete-user.tsx:28:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
-apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:12:27 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:17:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:52:27 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:57:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:62:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:68:30 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:77:30 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:86:30 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-apps/nextjs-app/src/lib/__tests__/authorization.test.tsx:95:30 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 apps/nextjs-app/src/lib/api-client.ts:1:34 tstr/module-boundaries The shared layer can't import `@/components/ui/notifications` from the ui layer, which builds on it. Move what both need down to shared or below.
 apps/nextjs-app/src/lib/api-client.ts:26:5 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 apps/nextjs-app/src/lib/api-client.ts:44:7 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
@@ -212,14 +185,12 @@ apps/nextjs-app/src/testing/mocks/utils.ts:19:10 tstr/no-unvalidated-json Nothin
 apps/nextjs-app/src/testing/mocks/utils.ts:33:21 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
 apps/nextjs-app/src/testing/mocks/utils.ts:40:18 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 apps/nextjs-app/src/testing/mocks/utils.ts:68:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
-apps/nextjs-app/src/testing/mocks/utils.ts:78:14 tstr/identifier-casing Name the global constant `AUTH_COOKIE` in camelCase or PascalCase.
 apps/nextjs-app/src/testing/mocks/utils.ts:86:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 apps/nextjs-app/src/testing/setup-tests.ts:1:1 tstr/no-side-effect-imports `@testing-library/jest-dom/vitest` is imported only for its side effect, which the import line doesn't show. Import a named function and call it.
 apps/nextjs-app/src/testing/test-utils.tsx:24:16 tstr/no-literal-duration Replace `4000` with a named duration from your shared module.
 apps/nextjs-app/src/testing/test-utils.tsx:28:16 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 apps/nextjs-app/src/testing/test-utils.tsx:49:10 tstr/no-else-after-guard The `if` block ends in `return`, so the `else` isn't needed. Move its body after the `if`.
 apps/nextjs-app/src/testing/test-utils.tsx:51:10 tstr/no-else-after-guard The `if` block ends in `return`, so the `else` isn't needed. Move its body after the `if`.
-apps/nextjs-app/src/utils/auth.ts:3:14 tstr/identifier-casing Name the global constant `AUTH_TOKEN_COOKIE_NAME` in camelCase or PascalCase.
 apps/react-vite/__mocks__/zustand.ts:21:23 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 apps/react-vite/__mocks__/zustand.ts:38:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 apps/react-vite/generators/component/index.cjs:30:54 tstr/no-literal-comparison Compare against a named value instead of "components", like `status === statuses.draft`, and name the condition: `const isDraft = …`.
@@ -233,29 +204,14 @@ apps/react-vite/playwright.config.ts:54:27 tstr/no-process-env Read environment 
 apps/react-vite/playwright.config.ts:9:1 tstr/no-redundant-comments Delete this commented-out code. Git keeps the old version.
 apps/react-vite/src/app/provider.tsx:36:14 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
 apps/react-vite/src/app/routes/app/discussions/__tests__/discussions.test.tsx:20:4 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-apps/react-vite/src/app/routes/app/discussions/__tests__/discussions.test.tsx:20:4 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-apps/react-vite/src/app/routes/app/discussions/discussion.tsx:12:8 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
-apps/react-vite/src/app/routes/app/discussions/discussion.tsx:13:32 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
 apps/react-vite/src/app/routes/app/discussions/discussion.tsx:18:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 apps/react-vite/src/app/routes/app/discussions/discussion.tsx:40:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 apps/react-vite/src/app/routes/app/discussions/discussion.tsx:61:24 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
-apps/react-vite/src/app/routes/app/discussions/discussion.tsx:7:49 tstr/module-boundaries Import `features/comments` through its entry (`index`), not its internal files.
-apps/react-vite/src/app/routes/app/discussions/discussion.tsx:8:26 tstr/module-boundaries Import `features/comments` through its entry (`index`), not its internal files.
 apps/react-vite/src/app/routes/app/discussions/discussions.tsx:32:22 tstr/classes-to-component Use `<Spacer>` instead of the `mt-4` class, so the design system styles it in one place.
-apps/react-vite/src/app/routes/app/discussions/discussions.tsx:5:49 tstr/module-boundaries Import `features/comments` through its entry (`index`), not its internal files.
-apps/react-vite/src/app/routes/app/discussions/discussions.tsx:6:44 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
-apps/react-vite/src/app/routes/app/discussions/discussions.tsx:7:34 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
-apps/react-vite/src/app/routes/app/discussions/discussions.tsx:8:33 tstr/module-boundaries Import `features/discussions` through its entry (`index`), not its internal files.
 apps/react-vite/src/app/routes/app/profile.tsx:10:18 tstr/classes-to-component Use `<Row/Column>` instead of the `gap-4` class, so the design system styles it in one place.
 apps/react-vite/src/app/routes/app/profile.tsx:12:19 tstr/classes-to-component Use `<Spacer>` instead of the `mt-1` class, so the design system styles it in one place.
-apps/react-vite/src/app/routes/app/profile.tsx:2:31 tstr/module-boundaries Import `features/users` through its entry (`index`), not its internal files.
 apps/react-vite/src/app/routes/app/profile.tsx:33:24 tstr/classes-to-component Use `<Spacer>` instead of the `mt-1` class, so the design system styles it in one place.
 apps/react-vite/src/app/routes/app/profile.tsx:37:24 tstr/classes-to-component Use `<Separator>` from `@/components/ui/Separator` instead of the `border-t` class, so the design system styles it in one place.
-apps/react-vite/src/app/routes/app/users.tsx:4:38 tstr/module-boundaries Import `features/users` through its entry (`index`), not its internal files.
-apps/react-vite/src/app/routes/app/users.tsx:5:27 tstr/module-boundaries Import `features/users` through its entry (`index`), not its internal files.
-apps/react-vite/src/app/routes/auth/login.tsx:5:27 tstr/module-boundaries Import `features/auth` through its entry (`index`), not its internal files.
-apps/react-vite/src/app/routes/auth/register.tsx:6:30 tstr/module-boundaries Import `features/auth` through its entry (`index`), not its internal files.
-apps/react-vite/src/app/routes/auth/register.tsx:7:26 tstr/module-boundaries Import `features/teams` through its entry (`index`), not its internal files.
 apps/react-vite/src/app/routes/landing.tsx:31:26 tstr/classes-to-component Use `<Spacer>` instead of the `mt-8` class, so the design system styles it in one place.
 apps/react-vite/src/app/routes/not-found.tsx:6:20 tstr/classes-to-component Use `<Spacer>` instead of the `mt-52` class, so the design system styles it in one place.
 apps/react-vite/src/components/errors/main.tsx:11:19 tstr/classes-to-component Use `<Spacer>` instead of the `mt-4` class, so the design system styles it in one place.
@@ -418,7 +374,6 @@ apps/react-vite/src/testing/mocks/utils.ts:19:10 tstr/no-unvalidated-json Nothin
 apps/react-vite/src/testing/mocks/utils.ts:33:21 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
 apps/react-vite/src/testing/mocks/utils.ts:40:18 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 apps/react-vite/src/testing/mocks/utils.ts:68:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
-apps/react-vite/src/testing/mocks/utils.ts:78:14 tstr/identifier-casing Name the global constant `AUTH_COOKIE` in camelCase or PascalCase.
 apps/react-vite/src/testing/mocks/utils.ts:86:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 apps/react-vite/src/testing/setup-tests.ts:1:1 tstr/no-side-effect-imports `@testing-library/jest-dom/vitest` is imported only for its side effect, which the import line doesn't show. Import a named function and call it.
 apps/react-vite/src/testing/test-utils.tsx:20:16 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.

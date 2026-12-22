@@ -220,60 +220,13 @@ src/vanilla/shallow.ts:18:7 tstr/named-conditions Name this condition before the
 src/vanilla/shallow.ts:60:7 tstr/named-conditions Name this condition before the `if`, like `const isDraft = trip.status === statuses.draft`.
 tests/basic.test.tsx:16:22 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/basic.test.tsx:19:3 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/basic.test.tsx:277:33 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/basic.test.tsx:322:3 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/basic.test.tsx:344:7 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line testing-library/no-node-access -- <reason>`. If there is no reason, fix the code.
 tests/basic.test.tsx:371:3 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/basic.test.tsx:394:7 tstr/no-unjustified-disable Say why the rule doesn't apply here: `eslint-disable-next-line testing-library/no-node-access -- <reason>`. If there is no reason, fix the code.
-tests/devtools.test.tsx:123:3 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1301:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1302:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1303:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1304:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1324:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1324:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1327:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1327:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1330:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1330:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1334:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1334:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1338:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1338:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1344:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1344:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1348:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1348:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1352:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1352:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1352:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1352:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/devtools.test.tsx:146:24 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:147:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/devtools.test.tsx:148:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1512:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1513:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1514:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/devtools.test.tsx:151:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/devtools.test.tsx:152:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1536:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1537:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1538:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1557:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1558:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1559:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1560:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1561:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1562:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1584:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1587:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1590:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1611:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1612:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1613:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1614:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1615:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1616:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/devtools.test.tsx:1620:38 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:1621:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:1638:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
@@ -283,9 +236,6 @@ tests/devtools.test.tsx:1664:16 tstr/no-console Don't use `console` directly. Lo
 tests/devtools.test.tsx:1677:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:1688:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:1699:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/devtools.test.tsx:1711:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1712:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:1713:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/devtools.test.tsx:1715:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:1914:38 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:1915:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
@@ -310,17 +260,6 @@ tests/devtools.test.tsx:2632:11 tstr/no-console Don't use `console` directly. Lo
 tests/devtools.test.tsx:2643:18 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:2653:18 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:2661:11 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/devtools.test.tsx:2689:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:2690:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:2708:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:2709:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:2736:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:2737:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:2738:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:2739:13 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:2757:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:2760:19 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:2947:33 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/devtools.test.tsx:2959:25 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:2960:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:2963:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
@@ -332,36 +271,18 @@ tests/devtools.test.tsx:3136:7 tstr/no-console Don't use `console` directly. Log
 tests/devtools.test.tsx:3139:7 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:3163:14 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:3216:14 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/devtools.test.tsx:3226:29 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/devtools.test.tsx:3232:14 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:3245:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/devtools.test.tsx:3254:14 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:3401:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/devtools.test.tsx:3403:14 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:3417:14 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:3440:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:3475:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:3515:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/devtools.test.tsx:379:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:379:26 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:42:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:433:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:433:24 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:501:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:512:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:518:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:519:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:530:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:538:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:539:9 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:53:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/devtools.test.tsx:541:36 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:542:7 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:552:14 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:565:14 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/devtools.test.tsx:572:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/devtools.test.tsx:574:7 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/devtools.test.tsx:61:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/devtools.test.tsx:642:38 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:643:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:655:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
@@ -370,32 +291,17 @@ tests/devtools.test.tsx:695:38 tstr/no-console Don't use `console` directly. Log
 tests/devtools.test.tsx:696:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:707:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:720:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/devtools.test.tsx:72:10 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/devtools.test.tsx:746:38 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:747:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:758:16 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:771:9 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/devtools.test.tsx:913:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:914:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:923:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:923:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:926:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:926:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:930:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:930:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:934:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:934:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/devtools.test.tsx:943:33 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:944:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/devtools.test.tsx:945:36 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:945:7 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/devtools.test.tsx:946:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:951:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:958:24 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:959:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/devtools.test.tsx:962:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/devtools.test.tsx:967:25 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/devtools.test.tsx:978:25 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/middlewareTypes.test.tsx:239:20 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/middlewareTypes.test.tsx:27:20 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
 tests/middlewareTypes.test.tsx:31:5 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
@@ -405,31 +311,21 @@ tests/middlewareTypes.test.tsx:586:22 tstr/no-console Don't use `console` direct
 tests/middlewareTypes.test.tsx:622:22 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/middlewareTypes.test.tsx:664:22 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/middlewareTypes.test.tsx:695:18 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/middlewareTypes.test.tsx:710:11 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/middlewareTypes.test.tsx:721:18 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/middlewareTypes.test.tsx:798:22 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/middlewareTypes.test.tsx:86:31 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/middlewareTypes.test.tsx:96:32 tstr/no-utility-types Avoid `Exclude<...>`. Declare an explicit, named type instead.
-tests/persistAsync.test.tsx:1001:15 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
-tests/persistAsync.test.tsx:1045:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/persistAsync.test.tsx:335:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/persistAsync.test.tsx:371:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/persistAsync.test.tsx:376:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/persistAsync.test.tsx:44:24 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/persistAsync.test.tsx:52:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/persistAsync.test.tsx:541:34 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/persistPromiseLike.test.ts:36:12 tstr/no-utility-types Avoid `Omit<...>`. Declare an explicit, named type instead.
 tests/persistSync.test.tsx:174:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/persistSync.test.tsx:196:12 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/persistSync.test.tsx:316:34 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/persistSync.test.tsx:36:24 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/persistSync.test.tsx:38:5 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/persistSync.test.tsx:454:28 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/setup.ts:1:1 tstr/no-side-effect-imports `@testing-library/jest-dom/vitest` is imported only for its side effect, which the import line doesn't show. Import a named function and call it.
-tests/shallow.test.tsx:11:17 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/test-utils.ts:15:10 tstr/no-else-after-guard The `if` block ends in `return`, so the `else` isn't needed. Move its body after the `if`.
-tests/types.test.tsx:235:5 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 tests/vanilla/basic.test.ts:10:3 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
 tests/vanilla/basic.test.ts:8:22 tstr/no-console Don't use `console` directly. Log through the logger in `logger.ts`.
-tests/vanilla/shallow.test.tsx:126:20 tstr/no-type-casts Don't cast types. Narrow with a type guard, validate with a schema, or use `satisfies`.
 vitest.config.mts:18:16 tstr/no-process-env Read environment variables only in `environment.ts`, then import the typed values from there.
