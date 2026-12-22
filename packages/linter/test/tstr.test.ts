@@ -8,13 +8,12 @@ import type { OxlintConfig } from "oxlint";
 import { afterEach, describe, expect, it } from "vitest";
 import { tstr as eslintTstr } from "../src/presets/linters/eslint/tstr.ts";
 import { tstr as oxlintTstr } from "../src/presets/linters/oxlint/tstr.ts";
+import { type Diagnostic, parseOxlintReport } from "./oxlint-report.ts";
 
 const PACKAGE_ROOT = join(import.meta.dirname, "..");
 const PROJECTS = join(PACKAGE_ROOT, "fixtures/projects");
 const TSTR_SOURCE = join(PACKAGE_ROOT, "src/index.ts");
 const OXLINT_BIN = join(dirname(createRequire(import.meta.url).resolve("oxlint/package.json")), "bin/oxlint");
-
-type Diagnostic = { code: string; filename: string };
 
 const project = (name: string) => join(PROJECTS, name);
 
@@ -25,12 +24,21 @@ function jsPluginsOf(config: OxlintConfig): string[] {
 }
 
 function rulesOf(config: OxlintConfig): Record<string, unknown> {
-  return Object.assign({}, ...(config.extends ?? []).map((preset) => (typeof preset === "string" ? {} : preset.rules)));
+  const entries = (config.extends ?? []).flatMap((preset) => (typeof preset === "string" ? [] : Object.entries(preset.rules ?? {})));
+  return Object.fromEntries(entries);
 }
 
 function vendoredOverride(config: OxlintConfig) {
   const last = config.extends?.findLast((preset) => typeof preset !== "string" && preset.overrides !== undefined);
   return typeof last === "string" ? undefined : last?.overrides?.[0];
+}
+
+function codesIn(diagnostics: Diagnostic[], file: string) {
+  return diagnostics.filter(({ filename }) => filename === file).map(({ code }) => code);
+}
+
+function nextRules(config: Linter.Config[]) {
+  return config.find(({ name }) => name === "tstr/next")?.rules;
 }
 
 describe("oxlint tstr", () => {
@@ -122,17 +130,9 @@ describe("oxlint tstr on example projects", () => {
     const config = oxlintTstr({ cwd: dir, strictTypes: false });
     const json = JSON.stringify(config).replaceAll('"@tstr/linter"', JSON.stringify(TSTR_SOURCE));
     writeFileSync(join(dir, "oxlint.config.ts"), `export default ${json};`);
-    const { stdout, stderr } = spawnSync(process.execPath, [OXLINT_BIN, "--format", "json", ...files], {
-      cwd: dir,
-      encoding: "utf8",
-    });
-    if (!stdout.startsWith("{")) throw new Error(`oxlint failed:\n${stdout}${stderr}`);
-    const report: { diagnostics: Diagnostic[] } = JSON.parse(stdout);
-    return report.diagnostics;
+    const output = spawnSync(process.execPath, [OXLINT_BIN, "--format", "json", ...files], { cwd: dir, encoding: "utf8" });
+    return parseOxlintReport(output).diagnostics;
   }
-
-  const codesIn = (diagnostics: Diagnostic[], file: string) =>
-    diagnostics.filter(({ filename }) => filename === file).map(({ code }) => code);
 
   it.each([
     ["next-shadcn", "src/app/page.tsx", "src/components/ui/button.tsx"],
@@ -214,7 +214,6 @@ describe("ESLint tstr", () => {
   });
 
   it("turns Next's warnings into errors and its redundant rules off", async () => {
-    const nextRules = (config: Linter.Config[]) => config.find(({ name }) => name === "tstr/next")?.rules;
     const rules = nextRules(await eslintTstr({ cwd: project("next-shadcn") }));
     expect(rules).toMatchObject({
       "@next/next/no-img-element": "error",
@@ -238,9 +237,9 @@ describe("ESLint tstr", () => {
     });
     const eslint = new ESLint({ cwd: project("next-shadcn"), overrideConfigFile: true, overrideConfig: config });
     const results = await eslint.lintFiles(["src/app/page.tsx", "src/components/ui/button.tsx"]);
-    const rulesOf = (file: string) =>
+    const rulesIn = (file: string) =>
       results.find(({ filePath }) => filePath.endsWith(file))?.messages.map(({ ruleId }) => ruleId) ?? [];
-    expect(rulesOf("page.tsx")).toContain("@typescript-eslint/no-magic-numbers");
-    expect(rulesOf("button.tsx")).not.toContain("@typescript-eslint/no-magic-numbers");
+    expect(rulesIn("page.tsx")).toContain("@typescript-eslint/no-magic-numbers");
+    expect(rulesIn("button.tsx")).not.toContain("@typescript-eslint/no-magic-numbers");
   });
 });

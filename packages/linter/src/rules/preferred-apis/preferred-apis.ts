@@ -135,7 +135,7 @@ export const preferredApis = createRule<Options, MessageIds>({
   create(context, [{ preferred }]) {
     if (preferred === undefined) return {};
     const path = normalizePath(relative(context.cwd, context.filename));
-    const active = preferred.filter(({ allowedFiles }) => !allowedFiles?.some((glob) => matches(glob, path)));
+    const active = preferred.filter(({ allowedFiles }) => allowedFiles?.some((glob) => matches(glob, path)) !== true);
     const imports = ofKind(active, "import");
     const calls = ofKind(active, "call");
     const constructs = ofKind(active, "construct");

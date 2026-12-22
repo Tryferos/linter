@@ -75,8 +75,8 @@ const KIND_LABELS: Record<Kind, string> = {
 };
 
 const CASING_CHECKS: Record<Casing, (name: string) => boolean> = {
-  camelCase: (name) => !name.includes("_") && name.charAt(0) === name.charAt(0).toLowerCase(),
-  PascalCase: (name) => !name.includes("_") && name.charAt(0) === name.charAt(0).toUpperCase(),
+  camelCase: (name) => !name.includes("_") && name.startsWith(name.charAt(0).toLowerCase()),
+  PascalCase: (name) => !name.includes("_") && name.startsWith(name.charAt(0).toUpperCase()),
   UPPER_CASE: (name) => name === name.toUpperCase(),
   snake_case: (name) => name === name.toLowerCase(),
 };
@@ -151,7 +151,7 @@ export const identifierCasing = createRule<Options, MessageIds>({
     ],
   },
   defaultOptions: [{}],
-  create(context, [options]) {
+  create(context, [{ ...options }]) {
     const casingsByKind = { ...DEFAULT_CASINGS, ...options };
 
     function check(kind: Kind, identifier: TSESTree.Identifier | null): void {
@@ -168,7 +168,7 @@ export const identifierCasing = createRule<Options, MessageIds>({
     return {
       VariableDeclarator(node) {
         const kind = valueKind(node);
-        getBoundIdentifiers(node.id).forEach((identifier) => check(kind, identifier));
+        for (const identifier of getBoundIdentifiers(node.id)) check(kind, identifier);
       },
       FunctionDeclaration(node) {
         check("function", node.id);

@@ -57,7 +57,7 @@ function isRenderTarget(element: TSESTree.JSXOpeningElement): boolean {
 }
 
 function primitiveFiles(component: string): string[] {
-  return [`${component.replace(WORD_START, "$1-$2").toLowerCase()}.tsx`, `${component}.tsx`];
+  return [`${component.replaceAll(WORD_START, "$1-$2").toLowerCase()}.tsx`, `${component}.tsx`];
 }
 
 export const preferUiPrimitives = createRule<Options, MessageIds>({

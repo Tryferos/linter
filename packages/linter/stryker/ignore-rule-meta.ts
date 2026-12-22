@@ -6,10 +6,10 @@ const METADATA_KEYS = new Set(["name", "meta"]);
 const META_REASON = "Rule metadata is declarative; the case coverage checks guard it.";
 const NO_OPTIONS_REASON = "An option-less rule passes `[]` only because RuleCreator requires it.";
 const SCHEMA_REASON = "Option schemas are declarative; the case coverage checks guard them.";
-const SCHEMA_NAME = /Schema$/;
+const SCHEMA_SUFFIX = "Schema";
 
 function isSchemaDeclaration(path: NodePath): boolean {
-  return path.isVariableDeclarator() && path.node.id.type === "Identifier" && SCHEMA_NAME.test(path.node.id.name);
+  return path.isVariableDeclarator() && path.node.id.type === "Identifier" && path.node.id.name.endsWith(SCHEMA_SUFFIX);
 }
 
 function isCreateRuleArgument(path: NodePath): boolean {

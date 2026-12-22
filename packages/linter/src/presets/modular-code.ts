@@ -33,6 +33,15 @@ export interface ModularCodeOptions {
   maxLinesPerFunction?: number;
 }
 
+const DEFAULT_LIMITS = {
+  complexity: 10,
+  depth: 3,
+  nestedCallbacks: 3,
+  params: 4,
+  linesPerFile: 300,
+  linesPerFunction: 100,
+};
+
 /**
  * WHAT: Limits complexity, nesting, parameters and length, and bans nested ternaries, `else` after a block that ends
  * in `return`, `throw`, `continue` or `break`, and parameter reassignment, also through calls like `Object.assign`.
@@ -40,12 +49,12 @@ export interface ModularCodeOptions {
  * WHY: Small, flat functions can be understood, tested and changed one at a time.
  */
 export function modularCodeRules({
-  maxComplexity = 10,
-  maxDepth = 3,
-  maxNestedCallbacks = 3,
-  maxParams = 4,
-  maxLinesPerFile = 300,
-  maxLinesPerFunction = 100,
+  maxComplexity = DEFAULT_LIMITS.complexity,
+  maxDepth = DEFAULT_LIMITS.depth,
+  maxNestedCallbacks = DEFAULT_LIMITS.nestedCallbacks,
+  maxParams = DEFAULT_LIMITS.params,
+  maxLinesPerFile = DEFAULT_LIMITS.linesPerFile,
+  maxLinesPerFunction = DEFAULT_LIMITS.linesPerFunction,
 }: ModularCodeOptions = {}): PresetRules {
   return {
     "tstr/cognitive-complexity": ["error", { max: maxComplexity }],

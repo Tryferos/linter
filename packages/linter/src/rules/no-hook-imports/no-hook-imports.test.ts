@@ -12,6 +12,7 @@ function hookImport(source: string, folder = "lib", hooks = "hooks") {
 
 const cases: RuleCasesFor<typeof noHookImports> = {
   valid: [
+    "export const total = 1;",
     { filename: resolve("src/hooks/use-card.ts"), code: useTrip, options: [{ sourceRoot }] },
     { filename: resolve("src/components/Card.tsx"), code: useTrip, options: [{ sourceRoot }] },
     { filename: resolve("src/features/trip/index.tsx"), code: useTrip, options: [{ sourceRoot }] },

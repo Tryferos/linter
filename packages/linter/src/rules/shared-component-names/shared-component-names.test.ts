@@ -9,6 +9,7 @@ const buttonError = { messageId: "markShared", data: { file: "button.tsx", count
 
 const cases: RuleCasesFor<typeof sharedComponentNames> = {
   valid: [
+    "export const total = 1;",
     { filename: fixtureFile("components/Logo.test.tsx"), code, options: [{ sourceRoot }] },
     { filename: fixtureFile("components/shared/Row.tsx"), code, options: [{ sourceRoot }] },
     { filename: fixtureFile("components/Avatar.shared.tsx"), code, options: [{ sourceRoot }] },

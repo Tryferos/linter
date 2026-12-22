@@ -24,13 +24,13 @@ const OFF_RULES = [
 const STRUCTURE_RULES = ["import/no-anonymous-default-export"];
 
 /** Style rules that vendored components, like shadcn's `Avatar`, break on purpose. */
-const VENDORED_STYLE_RULES = [
+const VENDORED_STYLE_RULES = new Set([
   "@next/next/google-font-display",
   "@next/next/google-font-preconnect",
   "@next/next/no-css-tags",
   "@next/next/no-img-element",
   "@next/next/no-page-custom-font",
-];
+]);
 
 const A11Y_PREFIX = "jsx-a11y/";
 
@@ -46,7 +46,9 @@ function isWarning(entry: Linter.RuleEntry): boolean {
 }
 
 function asError(entry: Linter.RuleEntry): Linter.RuleEntry {
-  return Array.isArray(entry) ? ["error", ...entry.slice(1)] : "error";
+  if (!Array.isArray(entry)) return "error";
+  const [, ...options]: unknown[] = entry;
+  return ["error", ...options];
 }
 
 function turnOff(rules: string[]): Linter.RulesRecord {
@@ -59,16 +61,20 @@ function turnOff(rules: string[]): Linter.RulesRecord {
  */
 export async function next({ layout, structure }: NextOptions): Promise<Linter.Config[]> {
   const { default: coreWebVitals } = await import("eslint-config-next/core-web-vitals");
-  const rules: Linter.RulesRecord = Object.assign({}, ...coreWebVitals.map((config) => config.rules));
-  const errors = Object.entries(rules).flatMap(([rule, entry]) =>
-    (entry !== undefined && isWarning(entry) ? [[rule, asError(entry)]] : []));
+  const rules = new Map(
+    coreWebVitals.flatMap((config) =>
+      Object.entries(config.rules ?? {}).flatMap(([rule, entry]) => (entry === undefined ? [] : [[rule, entry] as const])),
+    ),
+  );
+  const warnings = [...rules].filter(([, entry]) => isWarning(entry));
+  const errors: Linter.RulesRecord = Object.fromEntries(warnings.map(([rule, entry]) => [rule, asError(entry)]));
   const off = structure ? [...OFF_RULES, ...STRUCTURE_RULES] : OFF_RULES;
-  const vendoredOff = Object.keys(rules).filter(
-    (rule) => rule.startsWith(A11Y_PREFIX) || VENDORED_STYLE_RULES.includes(rule),
+  const vendoredOff = [...rules.keys()].filter(
+    (rule) => rule.startsWith(A11Y_PREFIX) || VENDORED_STYLE_RULES.has(rule),
   );
   return [
     ...coreWebVitals,
-    { name: "tstr/next", files: NEXT_FILES, rules: { ...Object.fromEntries(errors), ...turnOff(off) } },
+    { name: "tstr/next", files: NEXT_FILES, rules: { ...errors, ...turnOff(off) } },
     { name: "tstr/next/vendored", files: vendoredFiles(layout), rules: turnOff(vendoredOff) },
   ];
 }

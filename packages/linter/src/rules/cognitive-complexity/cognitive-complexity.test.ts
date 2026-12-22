@@ -6,8 +6,8 @@ function tooComplex(complexity: number, max = 0) {
   return { messageId: "tooComplex", data: { complexity: String(complexity), max: String(max) } } as const;
 }
 
-const zero = [{ max: 0 }] as [{ max: number }];
-const one = [{ max: 1 }] as [{ max: number }];
+const zero: [{ max: number }] = [{ max: 0 }];
+const one: [{ max: number }] = [{ max: 1 }];
 
 const switchMachine = `function next(state, event) {
   switch (state) {
@@ -91,7 +91,7 @@ const cases: RuleCasesFor<typeof cognitiveComplexity> = {
       errors: [tooComplex(3, 2)],
     },
     {
-      code: `${switchMachine.replace('case "idle": if', 'case "idle": if (event) { if (a) {} } if')}`,
+      code: switchMachine.replace('case "idle": if', 'case "idle": if (event) { if (a) {} } if'),
       errors: [tooComplex(12, 10)],
     },
   ],

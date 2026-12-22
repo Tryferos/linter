@@ -30,8 +30,6 @@ import { naming as oxlintNaming } from "../src/presets/linters/oxlint/naming.ts"
 import { structure as oxlintStructure } from "../src/presets/linters/oxlint/structure.ts";
 import { tests as oxlintTests } from "../src/presets/linters/oxlint/tests.ts";
 import { types as oxlintTypes } from "../src/presets/linters/oxlint/types.ts";
-import { strictTypes as eslintStrictTypes } from "../src/presets/linters/eslint/strict-types.ts";
-import { strictTypes as oxlintStrictTypes } from "../src/presets/linters/oxlint/strict-types.ts";
 import { vendored as eslintVendored } from "../src/presets/linters/eslint/vendored.ts";
 import { vendored as oxlintVendored } from "../src/presets/linters/oxlint/vendored.ts";
 import { defineLayout } from "../src/presets/layout.ts";
@@ -104,7 +102,7 @@ describe("intent presets", () => {
 
   it.each(Object.entries(eslintPresets))("load the tstr plugin in ESLint %s", (name, preset) => {
     expect(preset[0]?.name).toBe(`${TSTR_PREFIX}${name}`);
-    expect(preset[0]?.plugins?.["tstr"]).toBe(tstr);
+    expect(preset[0]?.plugins?.tstr).toBe(tstr);
   });
 });
 
@@ -124,7 +122,7 @@ describe("design-system preset", () => {
 
   it("enables every @shadcn/lint rule and the design-system tstr rules in ESLint", () => {
     expect(Object.keys(eslintDesignSystem()[0]?.rules ?? {}).toSorted()).toEqual(designSystemRules);
-    expect(eslintDesignSystem()[0]?.plugins?.["shadcn"]).toBe(shadcn);
+    expect(eslintDesignSystem()[0]?.plugins?.shadcn).toBe(shadcn);
   });
 });
 
@@ -190,8 +188,8 @@ describe("layout", () => {
   });
 
   it("gives way to options passed for a rule", () => {
-    const rules = oxlintStructure({ layout, "concern-folder-size": { sourceRoot: "lib" } }).rules;
-    expect(rules?.["tstr/concern-folder-size"]).toEqual(["error", { sourceRoot: "lib" }]);
+    const structure = oxlintStructure({ layout, "concern-folder-size": { sourceRoot: "lib" } });
+    expect(structure.rules?.["tstr/concern-folder-size"]).toEqual(["error", { sourceRoot: "lib" }]);
   });
 
   it("leaves rules on their defaults when absent", () => {

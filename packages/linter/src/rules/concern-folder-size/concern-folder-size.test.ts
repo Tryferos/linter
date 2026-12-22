@@ -8,6 +8,7 @@ const sourceRoot = FIXTURE_ROOT;
 
 const cases: RuleCasesFor<typeof concernFolderSize> = {
   valid: [
+    "export const total = 1;",
     { filename: fixtureFile("components/menu/Menu.tsx"), code, options: [{ sourceRoot }] },
     { filename: fixtureFile("components/Logo.tsx"), code, options: [{ sourceRoot }] },
     { filename: fixtureFile("components/ui/button.tsx"), code, options: [{ sourceRoot }] },

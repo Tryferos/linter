@@ -1,5 +1,6 @@
 import * as parser from "@typescript-eslint/parser";
 import type { TSESTree } from "@typescript-eslint/utils";
+import type { JSONSchema4 } from "@typescript-eslint/utils/json-schema";
 import type { ReportDescriptor, RuleContext, RuleModule } from "@typescript-eslint/utils/ts-eslint";
 import { Linter, type Rule } from "eslint";
 import { describe, expect, it } from "vitest";
@@ -18,7 +19,8 @@ function placeholders(message: string): string[] {
 
 function optionKeys(rule: AnyRule): string[] {
   const { schema } = rule.meta;
-  const [first] = Array.isArray(schema) ? schema : [schema];
+  const schemas: readonly JSONSchema4[] = Array.isArray(schema) ? schema : [schema];
+  const [first] = schemas;
   if (first?.type !== "object" || first.properties === undefined) return [];
   return Object.keys(first.properties).toSorted();
 }
@@ -110,6 +112,11 @@ function rejectsUnknownOption(name: string, rule: AnyRule): boolean {
   }
 }
 
+function lacksData(error: CaseError<string>, messages: Record<string, string>): boolean {
+  const expected = placeholders(messages[error.messageId] ?? "");
+  return JSON.stringify(Object.keys(error.data ?? {}).toSorted()) !== JSON.stringify(expected);
+}
+
 export function checkCaseCoverage(name: string, rule: AnyRule, cases: RuleCases<string, JsonValue[]>): void {
   const messages = rule.meta.messages;
   const errors = cases.invalid.flatMap((testCase) => testCase.errors);
@@ -121,11 +128,7 @@ export function checkCaseCoverage(name: string, rule: AnyRule, cases: RuleCases<
     });
 
     it("gives every error the data its message needs", () => {
-      const lacksData = (error: CaseError<string>) => {
-        const expected = placeholders(messages[error.messageId] ?? "");
-        return JSON.stringify(Object.keys(error.data ?? {}).toSorted()) !== JSON.stringify(expected);
-      };
-      const mismatched = cases.invalid.filter((testCase) => testCase.errors.some(lacksData));
+      const mismatched = cases.invalid.filter((testCase) => testCase.errors.some((error) => lacksData(error, messages)));
       expect(mismatched, describeActual(name, rule, mismatched)).toEqual([]);
     });
 

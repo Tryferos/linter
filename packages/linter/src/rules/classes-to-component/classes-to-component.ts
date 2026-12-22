@@ -41,7 +41,7 @@ export type PresetComponentOption =
       importPath?: string;
     };
 
-const PRESET_COMPONENTS = Object.keys(PRESET_REPLACEMENTS) as PresetComponent[];
+const PRESET_COMPONENTS: PresetComponent[] = ["Row/Column", "ScrollArea", "Separator", "Spacer"];
 
 const presetNameSchema = { type: "string" as const, enum: [...PRESET_COMPONENTS] };
 

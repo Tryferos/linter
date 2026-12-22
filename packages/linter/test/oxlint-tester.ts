@@ -34,7 +34,12 @@ function isOxlintRule(rule: unknown): rule is OxlintRule {
   return typeof rule === "object" && rule !== null && "create" in rule && typeof rule.create === "function";
 }
 
-function collectInto(results: CaseResult[], name: string, rule: OxlintRule, cases: RuleCases<string, JsonValue[]>): void {
+function isCaseResults(value: unknown): value is CaseResult[] {
+  return Array.isArray(value) && value.every((result) => typeof result === "object" && result !== null && "title" in result);
+}
+
+function collect(name: string, rule: OxlintRule, cases: RuleCases<string, JsonValue[]>): CaseResult[] {
+  const results: CaseResult[] = [];
   const titles: string[] = [];
   RuleTester.describe = (title, run) => {
     titles.push(title);
@@ -51,6 +56,7 @@ function collectInto(results: CaseResult[], name: string, rule: OxlintRule, case
     }
   };
   new RuleTester(testerConfig).run(name, rule, cases);
+  return results;
 }
 
 function runInProcess(name: string, rule: OxlintRule, cases: RuleCases<string, JsonValue[]>): void {
@@ -64,7 +70,8 @@ function runInNode(name: string): void {
   const testFile = join(RULES_DIR, name, `${name}.test.ts`);
   const child = spawnSync("node", [RUNNER, testFile], { encoding: "utf8" });
   if (child.status !== 0) throw new Error(`oxlint runner failed for ${name}:\n${child.stderr}`);
-  const results: CaseResult[] = JSON.parse(child.stdout);
+  const results: unknown = JSON.parse(child.stdout);
+  if (!isCaseResults(results)) throw new TypeError(`Not the results of ${name}:\n${child.stdout}`);
   for (const { title, error } of results) {
     it(title, () => {
       if (error !== null) throw new Error(error);
@@ -79,7 +86,7 @@ export function runOxlintCases<MessageIds extends string, Options extends JsonVa
 ): void {
   if (!isOxlintRule(rule)) throw new TypeError(`${name} is not a valid rule module`);
   if (collectedResults !== null) {
-    collectInto(collectedResults, name, rule, cases);
+    collectedResults.push(...collect(name, rule, cases));
     return;
   }
   describe("oxlint", () => {

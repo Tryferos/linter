@@ -96,7 +96,7 @@ export const listItemChildren = createRule<[], MessageIds>({
           .filter(isElement)
           .map((element) => ({ element, root: getRoot(element) }));
         if (!branches.some(({ root }) => root.tag === LIST_ITEM)) continue;
-        for (const { element, root } of branches.filter(({ root }) => isKnownNotListItem(root))) {
+        for (const { element, root } of branches.filter((branch) => isKnownNotListItem(branch.root))) {
           const data = { component, element: root.tag };
           context.report({ node: element.openingElement, messageId: "missingListItem", data });
         }

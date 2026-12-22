@@ -92,7 +92,7 @@ export const noAnonymousDefaultExport = createRule<Options, MessageIds>({
     ],
   },
   defaultOptions: [{}],
-  create(context, [options]) {
+  create(context, [{ ...options }]) {
     const allowed = { ...DEFAULT_OPTIONS, ...options };
     return {
       ExportDefaultDeclaration(node) {

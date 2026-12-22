@@ -16,6 +16,7 @@ export function withOptions(options: object | undefined): RuleEntry {
 
 /** Rule options from the layout, overridden by the ones passed for the rule. Unset values are left to the rule. */
 export function withLayoutOptions(fromLayout: object, explicit: object | undefined): RuleEntry {
-  const merged: object = JSON.parse(JSON.stringify({ ...fromLayout, ...explicit }));
+  const options = Object.entries<unknown>({ ...fromLayout, ...explicit }).filter(([, value]) => value !== undefined);
+  const merged = Object.fromEntries(options);
   return Object.keys(merged).length === 0 ? "error" : ["error", merged];
 }

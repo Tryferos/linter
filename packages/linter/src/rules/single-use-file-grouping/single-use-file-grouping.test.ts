@@ -12,6 +12,7 @@ function groupWithHeader(file: string) {
 
 const cases: RuleCasesFor<typeof singleUseFileGrouping> = {
   valid: [
+    "export const total = 1;",
     { filename: fixtureFile("components/Logo.test.tsx"), code, options: [{ sourceRoot }] },
     { filename: fixtureFile("components/Divider.tsx"), code, options: [{ sourceRoot }] },
     { filename: fixtureFile("components/Banner.tsx"), code, options: [{ sourceRoot }] },

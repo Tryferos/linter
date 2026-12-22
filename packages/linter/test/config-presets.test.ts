@@ -23,6 +23,7 @@ import { components as oxlintComponents } from "../src/presets/linters/oxlint/co
 import { reactEffects as oxlintReactEffects } from "../src/presets/linters/oxlint/react-effects.ts";
 import { compilerCoveredRules, strictTypesRules } from "../src/presets/strict-types.ts";
 import { strictTypes as oxlintStrictTypes } from "../src/presets/linters/oxlint/strict-types.ts";
+import { parseOxlintReport } from "./oxlint-report.ts";
 
 interface PresetCase {
   name: string;
@@ -303,14 +304,12 @@ function runOxlint(preset: OxlintConfig): string[] {
   const jsPlugins = preset.jsPlugins?.map((plugin) => (plugin === "@tstr/linter" ? TSTR_SOURCE : plugin));
   const config = { ...preset, jsPlugins, categories: { correctness: "off" } };
   writeFileSync(join(projectDir, "oxlintrc.json"), JSON.stringify(config));
-  const { stdout, stderr } = spawnSync(
+  const output = spawnSync(
     process.execPath,
     [OXLINT_BIN, "-c", "oxlintrc.json", "--format", "json", FIXTURE],
     { cwd: projectDir, encoding: "utf8" },
   );
-  if (!stdout.startsWith("{")) throw new Error(`oxlint failed:\n${stdout}${stderr}`);
-  const report: { diagnostics: { code: string }[] } = JSON.parse(stdout);
-  return uniqueSorted(report.diagnostics.map(({ code }) => code));
+  return uniqueSorted(parseOxlintReport(output).diagnostics.map(({ code, message }) => code ?? message));
 }
 
 async function runEslint(preset: Linter.Config[]): Promise<string[]> {
@@ -341,9 +340,13 @@ describe.each(presetCases)("$name preset", ({ oxlint, eslint, code, oxlintRules,
   });
 });
 
+function baseName(rule: string): string {
+  return rule.replace(/^(@typescript-eslint|typescript)\//, "");
+}
+
 describe("strict-types rule list for oxlint", () => {
-  const RULES_ONLY_OFF_IN_ESLINT = ["no-dupe-args", "no-new-symbol", "no-return-await"];
-  const PROJECT_CHOICES = ["consistent-type-definitions", "consistent-indexed-object-style"];
+  const RULES_ONLY_OFF_IN_ESLINT = new Set(["no-dupe-args", "no-new-symbol", "no-return-await"]);
+  const PROJECT_CHOICES = new Set(["consistent-type-definitions", "consistent-indexed-object-style"]);
   const ADDED_RULES = [
     "consistent-return",
     "consistent-type-imports",
@@ -354,13 +357,11 @@ describe("strict-types rule list for oxlint", () => {
     "switch-exhaustiveness-check",
   ];
 
-  const baseName = (rule: string) => rule.replace(/^(@typescript-eslint|typescript)\//, "");
-
   it("matches typescript-eslint's strict and stylistic presets", () => {
     const upstream = [...tseslint.configs.strictTypeChecked, ...tseslint.configs.stylisticTypeChecked]
       .flatMap((config) => Object.keys(config.rules ?? {}))
       .map(baseName)
-      .filter((rule) => !PROJECT_CHOICES.includes(rule) && !RULES_ONLY_OFF_IN_ESLINT.includes(rule));
+      .filter((rule) => !PROJECT_CHOICES.has(rule) && !RULES_ONLY_OFF_IN_ESLINT.has(rule));
     const listed = Object.keys({ ...strictTypesRules.oxlint, ...compilerCoveredRules }).map(baseName);
     expect(uniqueSorted(listed)).toEqual(uniqueSorted([...upstream, ...ADDED_RULES]));
   });
