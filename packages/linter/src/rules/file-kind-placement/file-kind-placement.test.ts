@@ -16,8 +16,10 @@ function misplaced(name: string, home: string, folder: string) {
 
 const cases: RuleCasesFor<typeof fileKindPlacement> = {
   valid: [
+    "export const total = 1;",
     { filename: resolve("src/lib/reuse.ts"), code: "export function reuseCard() {}", options: [{ sourceRoot }] },
     { filename: resolve("src/components/Card.tsx"), code: `${component} ${value}`, options: [{ sourceRoot }] },
+    { filename: resolve("src/components/index.ts"), code: "export * from './Card';", options: [{ sourceRoot }] },
     { filename: resolve("src/hooks/useCard.ts"), code: `${hook} ${value}`, options: [{ sourceRoot }] },
     { filename: resolve("src/lib/format-card.ts"), code: `${helper} ${value}`, options: [{ sourceRoot }] },
     { filename: resolve("src/data/card-sizes.ts"), code: value, options: [{ sourceRoot }] },

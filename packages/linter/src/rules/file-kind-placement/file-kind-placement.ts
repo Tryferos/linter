@@ -1,4 +1,5 @@
 import { basename, dirname } from "node:path";
+import { findBarrelExport } from "../../utils/barrels.ts";
 import { createRule } from "../../utils/create-rule.ts";
 import { DEFAULT_SOURCE_ROOT, getSourcePath, sourceRootSchema } from "../../utils/source-files.ts";
 import { getTopLevelFunctions } from "../../utils/top-level-declarations.ts";
@@ -89,6 +90,7 @@ export const fileKindPlacement = createRule<Options, MessageIds>({
     if (fileKind === "components" && !sourcePath.endsWith(".tsx")) {
       return {
         Program(node) {
+          if (findBarrelExport(node) !== undefined) return;
           context.report({ node, messageId: "componentsNeedJsx", data: { ...folders, folder, file: basename(sourcePath) } });
         },
       };
